@@ -1,7 +1,6 @@
-/* Liquid Glass buttons
-   Shared material for every button and button-like link.
-   Loaded after each page stylesheet so size, padding, and placement stay as they are.
-   Only the surface changes: translucent fill, backdrop blur, specular rim, soft shadow. */
+/* Liquid Glass for labeled buttons and pills.
+   Icon-only controls (social links, chat, player, and close icons) are not
+   targeted here, so each page's own styles draw them. */
 
 :root {
   --lg-ink: #ffffff;
@@ -24,26 +23,18 @@
   --lg-blur: blur(18px) saturate(1.65);
 }
 
-button,
-button.toggle,
-button.btn,
-button.btn.btn-ghost,
-button.tab,
 button.ctab,
 a.ctab,
-a.btn,
 a.platform-btn,
 a.epk-download-btn,
 a.somos-cta,
 button.somos-submit,
-button.chat-fab,
-button.chat-send,
-button.player-reopen-btn,
-button.player-close,
 button.platform-cancel,
-button.photo-lb-close,
-button.video-modal-close,
+button.btn,
+button.btn.btn-ghost,
+button.tab,
 button.btn-primary,
+button.toggle,
 button.accordion-toggle,
 .gate button,
 .filters button,
@@ -66,35 +57,6 @@ button.accordion-toggle,
     color 0.18s ease;
 }
 
-/* Social icons were square (radius 0). A squircle reads as glass without resizing them. */
-a.btn {
-  border-radius: 16px;
-}
-
-button.player-close,
-button.photo-lb-close,
-button.video-modal-close {
-  border-radius: 50%;
-  padding: 0;
-  opacity: 1;
-  line-height: 1;
-}
-
-button.player-close {
-  width: 22px;
-  height: 22px;
-  font-size: 12px;
-}
-
-button.photo-lb-close,
-button.video-modal-close {
-  width: 40px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* Secondary actions stay glass, a little quieter, text still white. */
 button.btn.btn-ghost,
 button.platform-cancel,
@@ -104,26 +66,19 @@ button.toggle {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  button:hover,
-  button.toggle:hover,
-  button.btn:hover,
-  button.btn.btn-ghost:hover,
-  button.tab:hover,
   button.ctab:hover,
   a.ctab:hover,
-  a.btn:hover,
   a.platform-btn:hover,
   a.epk-download-btn:hover,
   a.somos-cta:hover,
   button.somos-submit:hover,
-  button.chat-fab:hover,
-  button.chat-send:hover,
-  button.player-reopen-btn:hover,
-  button.player-close:hover,
   button.platform-cancel:hover,
-  button.photo-lb-close:hover,
-  button.video-modal-close:hover,
+  button.btn:hover,
+  button.btn.btn-ghost:hover,
+  button.tab:hover,
   button.btn-primary:hover,
+  button.toggle:hover,
+  button.accordion-toggle:hover,
   .gate button:hover,
   .filters button:hover,
   .play-pill:hover {
@@ -174,12 +129,19 @@ a.ctab.active:hover {
   color: var(--accent, #fff);
 }
 
-button:active:not(:disabled),
-a.btn:active,
+button.ctab:active,
 a.ctab:active,
 a.platform-btn:active,
 a.epk-download-btn:active,
-a.somos-cta:active {
+a.somos-cta:active,
+button.somos-submit:active,
+button.platform-cancel:active,
+button.btn:active:not(:disabled),
+button.tab:active,
+button.btn-primary:active:not(:disabled),
+button.toggle:active,
+.gate button:active,
+.filters button:active {
   background-color: var(--lg-fill-strong);
   border-top-color: rgba(255, 255, 255, 0.4);
   box-shadow:
@@ -189,47 +151,43 @@ a.somos-cta:active {
   transform: scale(0.98);
 }
 
-button:disabled,
 button.btn:disabled,
-button.btn-primary:disabled,
-button.chat-send:disabled {
+button.btn-primary:disabled {
   opacity: 0.48;
   cursor: not-allowed;
   transform: none;
 }
 
-button:focus-visible,
-a.btn:focus-visible,
+button.ctab:focus-visible,
 a.ctab:focus-visible,
 a.platform-btn:focus-visible,
 a.epk-download-btn:focus-visible,
-a.somos-cta:focus-visible {
+a.somos-cta:focus-visible,
+button.somos-submit:focus-visible,
+button.btn:focus-visible,
+button.tab:focus-visible,
+button.btn-primary:focus-visible,
+.gate button:focus-visible,
+.filters button:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.9);
   outline-offset: 2px;
 }
 
 /* Solid scrim where backdrop blur is unavailable or the user asked for less transparency. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  button,
-  button.toggle,
-  button.btn,
-  button.btn.btn-ghost,
-  button.tab,
   button.ctab,
   a.ctab,
-  a.btn,
   a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
   button.somos-submit,
-  button.chat-fab,
-  button.chat-send,
-  button.player-reopen-btn,
-  button.player-close,
   button.platform-cancel,
-  button.photo-lb-close,
-  button.video-modal-close,
+  button.btn,
+  button.btn.btn-ghost,
+  button.tab,
   button.btn-primary,
+  button.toggle,
+  button.accordion-toggle,
   .gate button,
   .filters button,
   .play-pill {
@@ -240,26 +198,19 @@ a.somos-cta:focus-visible {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  button,
-  button.toggle,
-  button.btn,
-  button.btn.btn-ghost,
-  button.tab,
   button.ctab,
   a.ctab,
-  a.btn,
   a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
   button.somos-submit,
-  button.chat-fab,
-  button.chat-send,
-  button.player-reopen-btn,
-  button.player-close,
   button.platform-cancel,
-  button.photo-lb-close,
-  button.video-modal-close,
+  button.btn,
+  button.btn.btn-ghost,
+  button.tab,
   button.btn-primary,
+  button.toggle,
+  button.accordion-toggle,
   .gate button,
   .filters button,
   .play-pill {
@@ -270,22 +221,33 @@ a.somos-cta:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button,
-  a.btn,
+  button.ctab,
   a.ctab,
   a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
+  button.somos-submit,
+  button.platform-cancel,
+  button.btn,
+  button.tab,
+  button.btn-primary,
+  button.toggle,
+  .gate button,
+  .filters button,
   .play-pill {
     transition: none;
   }
 
-  button:active:not(:disabled),
-  a.btn:active,
+  button.ctab:active,
   a.ctab:active,
   a.platform-btn:active,
   a.epk-download-btn:active,
-  a.somos-cta:active {
+  a.somos-cta:active,
+  button.somos-submit:active,
+  button.btn:active,
+  button.tab:active,
+  .gate button:active,
+  .filters button:active {
     transform: none;
   }
 }
