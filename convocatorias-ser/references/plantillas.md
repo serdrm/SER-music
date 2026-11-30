@@ -27,7 +27,7 @@ Toda la cadena creativa es propia: composición, producción, grabación, mezcla
 
 La trayectoria relevante empieza con **Los Colores**, banda alternativa venezolana en la que Romero tocó la batería y con la que apareció en el Top 10 Young Latin Promises de Billboard en 2013 y actuó en el Teatro Teresa Carreño de Caracas. En Barcelona también ha formado parte de **Animales de Papel**. SER es el paso siguiente: el proyecto en el que asume la voz y la autoría integral.
 
-En 2025 publicó **CICLOS**, su primer álbum, diez canciones construidas alrededor de historias reales sobre el amor, la parálisis y el tiempo. En mayo de 2026 lo presentó en directo como **SOMOS** —él en batería y voz, con Jerry Maneiro en guitarra y David Rojas en bajo— con un sold out en Santuari (Barcelona), sala de aforo íntimo, sin apoyo de sello ni promotora.
+En 2025 publicó **CICLOS**, su primer álbum, diez canciones construidas alrededor de historias reales sobre el amor, la parálisis y el tiempo. En mayo de 2026 lo presentó en directo como **SOMOS** —él en batería y voz, con Gennaro Di Luca en guitarra y David Rojas en bajo— con un sold out en Santuari (Barcelona), sala de aforo íntimo, sin apoyo de sello ni promotora.
 
 ---
 

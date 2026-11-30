@@ -36,7 +36,7 @@ Todo el catálogo es obra propia, autoproducida.
 
 ## 4. Trayectoria y directo
 
-- **Debut en directo como SER: 15 de mayo de 2026, Santuari (Barcelona) — SOLD OUT.** Trío SOMOS con Jerry Maneiro (guitarra) y David Rojas (bajo). Setlist de nueve temas como arco narrativo sobre el amor, con monólogo de apertura escrito por él.
+- **Debut en directo como SER: 15 de mayo de 2026, Santuari (Barcelona) — SOLD OUT.** Trío SOMOS con Gennaro Di Luca (guitarra) y David Rojas (bajo). Setlist de nueve temas como arco narrativo sobre el amor, con monólogo de apertura escrito por él.
 - Campaña de booking activa en salas de Barcelona (Craft, Casa Astor, Velvet Room, New Fizz) para finales de agosto/septiembre.
 - Serie documental propia "Cómo pasó SOMOS" en Instagram sobre el proceso del debut.
 - Convocatoria previa: **Radar Madrid 2026**, enviada vía Groover antes del 30 de junio.
@@ -44,7 +44,7 @@ Todo el catálogo es obra propia, autoproducida.
 
 ## 5. Equipo y colaboradores
 
-- Jerry Maneiro — guitarra (SOMOS)
+- Gennaro Di Luca — guitarra (SOMOS)
 - David Rojas — bajo (SOMOS)
 - NENX — colaboración artística (co-autoría en *Verte*)
 - Amigo Bueno — colaboración artística (*No hice nada*)
