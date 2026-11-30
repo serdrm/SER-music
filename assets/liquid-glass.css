@@ -1,0 +1,291 @@
+/* Liquid Glass buttons
+   Shared material for every button and button-like link.
+   Loaded after each page stylesheet so size, padding, and placement stay as they are.
+   Only the surface changes: translucent fill, backdrop blur, specular rim, soft shadow. */
+
+:root {
+  --lg-ink: #ffffff;
+  --lg-fill: rgba(9, 11, 16, 0.58);
+  --lg-fill-strong: rgba(9, 11, 16, 0.72);
+  --lg-line: rgba(255, 255, 255, 0.34);
+  --lg-line-top: rgba(255, 255, 255, 0.78);
+  --lg-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.1) 38%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  --lg-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 10px 16px rgba(255, 255, 255, 0.06),
+    0 8px 22px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  --lg-blur: blur(18px) saturate(1.65);
+}
+
+button,
+button.toggle,
+button.btn,
+button.btn.btn-ghost,
+button.tab,
+button.ctab,
+a.ctab,
+a.btn,
+a.platform-btn,
+a.epk-download-btn,
+a.somos-cta,
+button.somos-submit,
+button.chat-fab,
+button.chat-send,
+button.player-reopen-btn,
+button.player-close,
+button.platform-cancel,
+button.photo-lb-close,
+button.video-modal-close,
+button.btn-primary,
+button.accordion-toggle,
+.gate button,
+.filters button,
+.play-pill {
+  color: var(--lg-ink);
+  background-color: var(--lg-fill);
+  background-image: var(--lg-sheen);
+  border: 1px solid var(--lg-line);
+  border-top-color: var(--lg-line-top);
+  box-shadow: var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.78);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.14s ease,
+    color 0.18s ease;
+}
+
+/* Social icons were square (radius 0). A squircle reads as glass without resizing them. */
+a.btn {
+  border-radius: 16px;
+}
+
+button.player-close,
+button.photo-lb-close,
+button.video-modal-close {
+  border-radius: 50%;
+  padding: 0;
+  opacity: 1;
+  line-height: 1;
+}
+
+button.player-close {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+button.photo-lb-close,
+button.video-modal-close {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Secondary actions stay glass, a little quieter, text still white. */
+button.btn.btn-ghost,
+button.platform-cancel,
+button.toggle {
+  background-color: rgba(9, 11, 16, 0.42);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover,
+  button.toggle:hover,
+  button.btn:hover,
+  button.btn.btn-ghost:hover,
+  button.tab:hover,
+  button.ctab:hover,
+  a.ctab:hover,
+  a.btn:hover,
+  a.platform-btn:hover,
+  a.epk-download-btn:hover,
+  a.somos-cta:hover,
+  button.somos-submit:hover,
+  button.chat-fab:hover,
+  button.chat-send:hover,
+  button.player-reopen-btn:hover,
+  button.player-close:hover,
+  button.platform-cancel:hover,
+  button.photo-lb-close:hover,
+  button.video-modal-close:hover,
+  button.btn-primary:hover,
+  .gate button:hover,
+  .filters button:hover,
+  .play-pill:hover {
+    color: #fff;
+    background-color: rgba(14, 16, 22, 0.48);
+    border-color: rgba(255, 255, 255, 0.55);
+    border-top-color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 12px 18px rgba(255, 255, 255, 0.1),
+      0 12px 28px rgba(0, 0, 0, 0.34),
+      0 1px 2px rgba(0, 0, 0, 0.22);
+    opacity: 1;
+  }
+}
+
+/* Selected / current controls: brighter rim, still a dark scrim so the label stays readable. */
+button.ctab.active,
+a.ctab.active,
+button.tab.active,
+.filters button[aria-pressed="true"],
+button.ctab.active:hover,
+a.ctab.active:hover,
+button.tab.active:hover,
+.filters button[aria-pressed="true"]:hover {
+  color: #fff;
+  background-color: rgba(9, 11, 16, 0.66);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.72);
+  border-top-color: #fff;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+/* Homepage keeps the daily accent on the active tab, over the same dark glass. */
+button.ctab.active,
+a.ctab.active,
+button.ctab.active:hover,
+a.ctab.active:hover {
+  color: var(--accent, #fff);
+}
+
+button:active:not(:disabled),
+a.btn:active,
+a.ctab:active,
+a.platform-btn:active,
+a.epk-download-btn:active,
+a.somos-cta:active {
+  background-color: var(--lg-fill-strong);
+  border-top-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  transform: scale(0.98);
+}
+
+button:disabled,
+button.btn:disabled,
+button.btn-primary:disabled,
+button.chat-send:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:focus-visible,
+a.btn:focus-visible,
+a.ctab:focus-visible,
+a.platform-btn:focus-visible,
+a.epk-download-btn:focus-visible,
+a.somos-cta:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+/* Solid scrim where backdrop blur is unavailable or the user asked for less transparency. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  button,
+  button.toggle,
+  button.btn,
+  button.btn.btn-ghost,
+  button.tab,
+  button.ctab,
+  a.ctab,
+  a.btn,
+  a.platform-btn,
+  a.epk-download-btn,
+  a.somos-cta,
+  button.somos-submit,
+  button.chat-fab,
+  button.chat-send,
+  button.player-reopen-btn,
+  button.player-close,
+  button.platform-cancel,
+  button.photo-lb-close,
+  button.video-modal-close,
+  button.btn-primary,
+  .gate button,
+  .filters button,
+  .play-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(16, 18, 24, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  button,
+  button.toggle,
+  button.btn,
+  button.btn.btn-ghost,
+  button.tab,
+  button.ctab,
+  a.ctab,
+  a.btn,
+  a.platform-btn,
+  a.epk-download-btn,
+  a.somos-cta,
+  button.somos-submit,
+  button.chat-fab,
+  button.chat-send,
+  button.player-reopen-btn,
+  button.player-close,
+  button.platform-cancel,
+  button.photo-lb-close,
+  button.video-modal-close,
+  button.btn-primary,
+  .gate button,
+  .filters button,
+  .play-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(16, 18, 24, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a.btn,
+  a.ctab,
+  a.platform-btn,
+  a.epk-download-btn,
+  a.somos-cta,
+  .play-pill {
+    transition: none;
+  }
+
+  button:active:not(:disabled),
+  a.btn:active,
+  a.ctab:active,
+  a.platform-btn:active,
+  a.epk-download-btn:active,
+  a.somos-cta:active {
+    transform: none;
+  }
+}
