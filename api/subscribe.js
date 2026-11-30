@@ -15,24 +15,28 @@ async function guardar(email, origen) {
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) return { ok: false, motivo: 'sin configurar' };
 
-  const res = await fetch(`${url}/rest/v1/suscriptores`, {
-    method: 'POST',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify({ email, origen }),
-  });
+  try {
+    const res = await fetch(`${url}/rest/v1/suscriptores`, {
+      method: 'POST',
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({ email, origen }),
+    });
 
-  if (res.ok) return { ok: true, nuevo: true };
+    if (res.ok) return { ok: true, nuevo: true };
 
-  const detalle = await res.text();
-  // 23505 = violación de índice único → el correo ya estaba en la lista
-  if (res.status === 409 || detalle.includes('23505')) return { ok: true, nuevo: false };
+    const detalle = await res.text();
+    // 23505 = violación de índice único → el correo ya estaba en la lista
+    if (res.status === 409 || detalle.includes('23505')) return { ok: true, nuevo: false };
 
-  return { ok: false, motivo: `${res.status} ${detalle.slice(0, 120)}` };
+    return { ok: false, motivo: String(res.status) };
+  } catch (_) {
+    return { ok: false, motivo: 'sin conexion' };
+  }
 }
 
 // Se sigue enviando a Formspree para conservar las notificaciones por correo
@@ -176,11 +180,18 @@ export default async function handler(req) {
   }
 
   const [guardado] = await Promise.all([guardar(email, 'web'), avisarFormspree(email)]);
+
+  // Un fallo real no se disfraza de alta: la web muestra el error y el formulario sigue ahí.
+  // Un correo repetido sí es éxito (nuevo: false → "ya estabas").
+  if (!guardado.ok) {
+    console.error('Subscribe save failed:', guardado.motivo);
+    return json({ error: 'No se pudo guardar tu correo. Intenta de nuevo.' }, 502);
+  }
+
   const esNuevo = guardado.nuevo === true;
 
   // Solo se manda la bienvenida en el alta real, no si ya estaba suscrito
   if (esNuevo) await enviarBienvenida(email);
 
-  // El alta se considera correcta si al menos un destino la recibió
-  return json({ ok: true, guardado: guardado.ok, nuevo: esNuevo });
+  return json({ ok: true, guardado: true, nuevo: esNuevo });
 }
