@@ -133,7 +133,7 @@
 
   .filters.saltos { margin: 18px 0 8px; }
   #redes, #sitio, #subsCard { scroll-margin-top: 12px; }
-  #sitio { margin-top: 36px; }
+  #sitio { margin-top: 20px; }
   .section-head {
     display: flex; align-items: baseline; justify-content: space-between;
     gap: 16px; flex-wrap: wrap; margin-bottom: 6px;
@@ -143,11 +143,65 @@
     box-shadow: inset 3px 0 0 var(--series-1); padding-left: 10px;
   }
   .section-note { color: var(--muted); font-size: 13px; max-width: 68ch; margin-bottom: 14px; }
-  #redes .tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  #redes .platform-title { font-size: 16px; font-weight: 600; margin: 28px 0 4px; }
+  #redes .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  #redes .platform-title { font-size: 15px; font-weight: 600; margin: 16px 0 4px; }
   #redes .platform-title:first-child { margin-top: 0; }
-  #redes .card { margin-top: 16px; }
+  #redes .card { margin-top: 12px; }
   #redes .grid2 .card { margin-top: 0; }
+  #redes .kpi, #redes .act {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  }
+  #redes .act { margin-top: 10px; }
+  #redes .kpi .tile { padding: 10px 12px; }
+  #redes .kpi .tile .value { font-size: 22px; }
+  #redes .kpi .tile .hint { font-size: 11px; }
+  #redes .mini {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; min-width: 0;
+  }
+  #redes .mini .plat {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  #redes .mini .rango { font-size: 11px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+  #redes .mets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
+  #redes .mets b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+  #redes .mets span {
+    display: block; font-size: 10px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.3;
+  }
+  #redes .que { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+  #redes .folds { margin-top: 12px; }
+  details.fold {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  }
+  details.fold + details.fold { margin-top: 8px; }
+  details.fold > summary {
+    cursor: pointer; list-style: none; padding: 10px 12px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    font-size: 14px; font-weight: 600;
+  }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::before {
+    content: ""; flex: 0 0 auto; align-self: center;
+    border-style: solid; border-width: 5px 0 5px 6px;
+    border-color: transparent transparent transparent var(--series-1);
+  }
+  details.fold[open] > summary::before {
+    border-width: 6px 5px 0 5px;
+    border-color: var(--series-1) transparent transparent transparent;
+  }
+  details.fold > summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  details.fold .sum-hint { font-size: 12px; font-weight: 400; color: var(--muted); text-align: right; }
+  details.fold .inner { padding: 0 12px 12px; }
+  details.fold details.fold { margin-top: 12px; }
+  @media (max-width: 980px) {
+    #redes .kpi, #redes .act { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    details.fold > summary { flex-wrap: wrap; }
+    details.fold .sum-hint { text-align: left; }
+  }
   .kicker {
     display: block; font-size: 12px; font-weight: 600; color: var(--muted);
     text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
@@ -198,7 +252,7 @@
       <h2>Redes</h2>
       <span class="updated" id="redesFecha"></span>
     </div>
-    <p class="section-note">Foto fija de los paneles del artista. No sale de una conexión en directo con las plataformas.</p>
+    <p class="section-note">Foto fija de los paneles del artista. No es una lectura en directo.</p>
     <div id="redesBody"><p class="empty">Cargando cifras…</p></div>
   </section>
 
@@ -694,6 +748,22 @@ function graficaEdad(id, edad) {
   new ResizeObserver(render).observe(cont);
 }
 
+function mini(nombre, rango, mets, que) {
+  return `<article class="mini">
+    <div class="plat">${esc(nombre)}</div>
+    <div class="rango">${esc(rango)}</div>
+    <div class="mets">${mets.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+    ${que ? `<p class="que"><strong class="kicker">Qué funcionó</strong>${esc(que)}</p>` : ''}
+  </article>`;
+}
+
+function fold(titulo, rango, inner, draw) {
+  return `<details class="fold"${draw ? ` data-draw="${draw}"` : ''}>
+    <summary><span>${esc(titulo)}</span><span class="sum-hint">${esc(rango)}</span></summary>
+    <div class="inner">${inner}</div>
+  </details>`;
+}
+
 function pintarRedes(d) {
   const ig = d.instagram;
   const tt = d.tiktok_28d;
@@ -712,7 +782,7 @@ function pintarRedes(d) {
 
   el('redesBody').innerHTML = `
     <h3 class="platform-title">Seguidores y suscriptores</h3>
-    <div class="tiles">
+    <div class="kpi">
       ${tile('Instagram', fmt(ig.seguidores_mbs), 'seguidores · Meta Business Suite', ig.mbs_rango)}
       ${tile('TikTok', fmt(tt.seguidores), 'seguidores', 'panel al ' + paneles)}
       ${tile('YouTube', fmt(yt.suscriptores), 'suscriptores', 'cambio ' + fmtDelta(yt.suscriptores_cambio) + ' en ' + R.youtube)}
@@ -721,120 +791,174 @@ function pintarRedes(d) {
     </div>
     <p class="fine">Instagram en Insights, al ${esc(paneles)}: ${fmt(ig.seguidores_insights_30nov)} seguidores. La ficha usa los ${fmt(ig.seguidores_mbs)} de Meta Business Suite (${esc(ig.mbs_rango)}).</p>
 
-    <h3 class="platform-title">Instagram · actividad</h3>
-    <p class="section-note">Cifras de ${esc(R.instagram_actividad_30)}. Donde pone «90 días», es la de ${esc(R.instagram_actividad_90)}.</p>
-    <div class="tiles">
-      ${tile('Vistas', fmt(ig.vistas_30d), '90 días: ' + fmt(ig.vistas_90d))}
-      ${tile('Alcance', fmt(ig.alcance_30d), '90 días: ' + fmt(ig.alcance_90d))}
-      ${tile('Cuentas que interactuaron', fmt(ig.cuentas_interactuaron_30d), '90 días: ' + fmt(ig.cuentas_interactuaron_90d))}
-      ${tile('Interacciones', fmt(ig.interacciones_30d), '90 días: ' + fmt(ig.interacciones_90d))}
-      ${tile('Visitas al perfil', fmt(ig.visitas_perfil_30d), '90 días: ' + fmt(ig.visitas_perfil_90d))}
-      ${tile('Toques en el enlace', fmt(ig.toques_enlace_30d), '90 días: ' + fmt(ig.toques_enlace_90d))}
-      ${tile('Vistas de no seguidores', fmtShare(ig.vistas_no_seguidores_30d_pct), R.instagram_actividad_30)}
-    </div>
-    <p class="callout"><span class="kicker">Qué funcionó</span>${esc(ig.top)}</p>
-
-    <h3 class="platform-title">Instagram · audiencia</h3>
-    <p class="section-note">${esc(ig.mbs_rango)}. Reparto de los ${fmt(ig.seguidores_mbs)} seguidores en Meta Business Suite. No es los últimos 28 días.</p>
-    <div class="tiles">
-      ${tile('Hombres', fmtShare(ig.genero.hombres), ig.mbs_rango)}
-      ${tile('Mujeres', fmtShare(ig.genero.mujeres), ig.mbs_rango)}
-    </div>
-    ${barraGenero(ig.genero.hombres, ig.genero.mujeres, fmtShare(ig.genero.hombres), fmtShare(ig.genero.mujeres))}
-    ${cardConLeyenda('ig-edad', 'Edad', esc(ig.mbs_rango), leyenda)}
-    <div class="grid2">
-      ${card('ig-ciudades', 'Ciudades', esc(ig.mbs_rango), ig.ciudades_pct.length)}
-      ${card('ig-paises', 'Países', esc(ig.mbs_rango), ig.paises_pct.length)}
-    </div>
-
-    <h3 class="platform-title">TikTok</h3>
-    <p class="section-note">${esc(R.tiktok)}.</p>
-    <div class="tiles">
-      ${tile('Vistas', fmt(tt.vistas), 'variación ' + fmtVar(tt.vistas_pct))}
-      ${tile('Visitas al perfil', fmt(tt.visitas_perfil))}
-      ${tile('Me gusta', fmt(tt.likes))}
-      ${tile('Comentarios', fmt(tt.comentarios))}
-      ${tile('Compartidos', fmt(tt.compartidos))}
-      ${tile('Para ti', fmtShare(tt.for_you_pct))}
-      ${tile('Vistas en 365 días', fmt(tt.vistas_365d), R.tiktok_365)}
-    </div>
-    <p class="callout"><span class="kicker">Qué funcionó</span>${esc(tt.top)}</p>
-
-    <h3 class="platform-title">TikTok · audiencia</h3>
-    <p class="section-note">Solo los cortes que vienen en la foto (${esc(R.tiktok)}).</p>
-    <div class="tiles">
-      ${tile('Mujeres', fmtShare(tt.mujeres_pct))}
-      ${tile('25–34 años', fmtShare(tt.edad_25_34_pct))}
-    </div>
-    ${card('tt-paises', 'Países de los seguidores', esc(R.tiktok), tt.paises_seguidores_pct.length)}
-
-    <h3 class="platform-title">YouTube</h3>
-    <p class="section-note">${esc(R.youtube)}.</p>
-    <div class="tiles">
-      ${tile('Vistas', fmt(yt.vistas), 'variación ' + fmtVar(yt.vistas_pct))}
-      ${tile('Horas', fmtHoras(yt.horas))}
-      ${tile('Audiencia mensual', fmt(yt.audiencia_mensual))}
-    </div>
-    <div class="card">
-      <div class="card-head"><div><h2>Geografía y tráfico</h2><div class="sub">${esc(R.youtube)}</div></div></div>
-      <p>${esc(yt.geo)}</p>
-      <p class="fine">${esc(yt.trafico)}</p>
-    </div>
-    <div class="grid2">
-      ${card('yt-top', 'Qué funcionó · vídeos', esc(R.youtube), yt.top.length)}
-      ${card('yt-shorts', 'Qué funcionó · Shorts', esc(R.youtube), yt.shorts.length)}
+    <h3 class="platform-title">Actividad reciente</h3>
+    <div class="act">
+      ${mini('Instagram', R.instagram_actividad_30, [
+        [fmt(ig.vistas_30d), 'Vistas'],
+        [fmt(ig.vistas_90d), 'Vistas, 90 días'],
+        [fmt(ig.alcance_30d), 'Alcance'],
+        [fmt(ig.interacciones_30d), 'Interacciones'],
+      ], ig.top)}
+      ${mini('TikTok', R.tiktok, [
+        [fmt(tt.vistas), 'Vistas'],
+        [fmtVar(tt.vistas_pct), 'Variación'],
+        [fmtShare(tt.for_you_pct), 'Para ti'],
+        [fmt(tt.vistas_365d), 'Vistas, 365 días'],
+      ], tt.top)}
+      ${mini('YouTube', R.youtube, [
+        [fmt(yt.vistas), 'Vistas'],
+        [fmtVar(yt.vistas_pct), 'Variación'],
+        [fmtHoras(yt.horas), 'Horas'],
+        [fmt(yt.audiencia_mensual), 'Audiencia mensual'],
+      ], yt.top[0][0] + ' · ' + fmt(yt.top[0][1]) + ' vistas')}
+      ${mini('Spotify', R.spotify, [
+        [fmt(sp.oyentes), 'Oyentes'],
+        [fmtVar(sp.oyentes_pct), 'Variación'],
+        [fmt(sp.streams), 'Streams'],
+        [sp.pais, 'País'],
+      ], sp.canciones[0][0] + ' · ' + fmt(sp.canciones[0][1]) + ' streams')}
+      ${mini('Apple Music', R.apple_4s, [
+        [fmt(ap.plays_4s), '4 semanas'],
+        [fmtVar(ap.plays_4s_pct), 'Variación'],
+        [fmt(ap.ytd_plays), 'Año 2026'],
+        [fmt(ap.plays_historico), 'Histórico'],
+      ], ap.ytd_canciones[0][0] + ' · ' + fmt(ap.ytd_canciones[0][1]) + ' en el año')}
     </div>
 
-    <h3 class="platform-title">Spotify</h3>
-    <p class="section-note">${esc(R.spotify)}.</p>
-    <div class="tiles">
-      ${tile('Oyentes', fmt(sp.oyentes), 'variación ' + fmtVar(sp.oyentes_pct))}
-      ${tile('Streams', fmt(sp.streams), 'variación ' + fmtVar(sp.streams_pct))}
-      ${tile('Activos', fmt(sp.activos))}
-      ${tile('Nuevos', fmt(sp.nuevos))}
-      ${tile('Guardados', fmt(sp.saves))}
-      ${tile('En playlists', fmt(sp.playlist_adds))}
-    </div>
-    <p class="fine">País: ${esc(sp.pais)}</p>
-    ${card('sp-canciones', 'Qué funcionó', esc(R.spotify), sp.canciones.length)}
-
-    <h3 class="platform-title">Apple Music</h3>
-    <p class="section-note">Panel al ${esc(paneles)}. Cada bloque lleva el rango de la foto.</p>
-    <div class="tiles">
-      ${tile('4 semanas', fmt(ap.plays_4s), R.apple_4s, 'variación ' + fmtVar(ap.plays_4s_pct))}
-      ${tile('Año 2026', fmt(ap.ytd_plays), R.apple_ytd, 'variación ' + fmtVar(ap.ytd_pct))}
-      ${tile('Histórico', fmt(ap.plays_historico), R.apple_historico)}
-      ${tile('Shazams', fmt(ap.shazams), 'panel al ' + paneles)}
-      ${tile('Radio', fmt(ap.radio), 'panel al ' + paneles)}
-      ${tile('Compras', fmt(ap.compras), 'panel al ' + paneles)}
-    </div>
-    <p class="fine">Shazams, radio y compras no traen otro rango en la foto.</p>
-    <div class="grid2">
-      ${card('ap-ciudades-4s', 'Ciudades', esc(R.apple_4s), ap.ciudades_4s.length)}
-      ${card('ap-canciones', 'Qué funcionó', esc(R.apple_ytd), ap.ytd_canciones.length)}
-      ${card('ap-paises', 'Países', esc(R.apple_historico), ap.paises_historico.length)}
-      ${card('ap-ciudades', 'Ciudades', esc(R.apple_historico), ap.ciudades_historico.length)}
-    </div>
-    <div class="card">
-      <div class="card-head"><div><h2>Género</h2><div class="sub">${esc(R.apple_historico)}. Cifras del panel, no un porcentaje.</div></div></div>
-      <div class="tiles">
-        ${tile('Hombres', fmt(ap.genero_historico.hombres), R.apple_historico)}
-        ${tile('Mujeres', fmt(ap.genero_historico.mujeres), R.apple_historico)}
-      </div>
-      ${barraGenero(ap.genero_historico.hombres, ap.genero_historico.mujeres, fmt(ap.genero_historico.hombres), fmt(ap.genero_historico.mujeres))}
+    <p class="fine">El desglose completo está cerrado. Ábrelo para ver el resto de cifras, tablas y la audiencia.</p>
+    <div class="folds">
+      ${fold('Instagram', R.instagram_actividad_30 + ' · ' + R.instagram_actividad_90, `
+        <p class="section-note">Cifras de ${esc(R.instagram_actividad_30)}. Donde pone «90 días», es la de ${esc(R.instagram_actividad_90)}.</p>
+        <div class="tiles">
+          ${tile('Vistas', fmt(ig.vistas_30d), '90 días: ' + fmt(ig.vistas_90d))}
+          ${tile('Alcance', fmt(ig.alcance_30d), '90 días: ' + fmt(ig.alcance_90d))}
+          ${tile('Cuentas que interactuaron', fmt(ig.cuentas_interactuaron_30d), '90 días: ' + fmt(ig.cuentas_interactuaron_90d))}
+          ${tile('Interacciones', fmt(ig.interacciones_30d), '90 días: ' + fmt(ig.interacciones_90d))}
+          ${tile('Visitas al perfil', fmt(ig.visitas_perfil_30d), '90 días: ' + fmt(ig.visitas_perfil_90d))}
+          ${tile('Toques en el enlace', fmt(ig.toques_enlace_30d), '90 días: ' + fmt(ig.toques_enlace_90d))}
+          ${tile('Vistas de no seguidores', fmtShare(ig.vistas_no_seguidores_30d_pct), R.instagram_actividad_30)}
+        </div>
+        <p class="callout"><span class="kicker">Qué funcionó</span>${esc(ig.top)}</p>
+        ${fold('Audiencia de seguidores', ig.mbs_rango + ' · no es los últimos 28 días', `
+          <p class="section-note">${esc(ig.mbs_rango)}. Reparto de los ${fmt(ig.seguidores_mbs)} seguidores en Meta Business Suite. No es los últimos 28 días.</p>
+          <div class="tiles">
+            ${tile('Hombres', fmtShare(ig.genero.hombres), ig.mbs_rango)}
+            ${tile('Mujeres', fmtShare(ig.genero.mujeres), ig.mbs_rango)}
+          </div>
+          ${barraGenero(ig.genero.hombres, ig.genero.mujeres, fmtShare(ig.genero.hombres), fmtShare(ig.genero.mujeres))}
+          ${cardConLeyenda('ig-edad', 'Edad', esc(ig.mbs_rango), leyenda)}
+          <div class="grid2">
+            ${card('ig-ciudades', 'Ciudades', esc(ig.mbs_rango), ig.ciudades_pct.length)}
+            ${card('ig-paises', 'Países', esc(ig.mbs_rango), ig.paises_pct.length)}
+          </div>
+        `, 'ig')}
+      `)}
+      ${fold('TikTok', R.tiktok, `
+        <p class="section-note">${esc(R.tiktok)}.</p>
+        <div class="tiles">
+          ${tile('Vistas', fmt(tt.vistas), 'variación ' + fmtVar(tt.vistas_pct))}
+          ${tile('Visitas al perfil', fmt(tt.visitas_perfil))}
+          ${tile('Me gusta', fmt(tt.likes))}
+          ${tile('Comentarios', fmt(tt.comentarios))}
+          ${tile('Compartidos', fmt(tt.compartidos))}
+          ${tile('Para ti', fmtShare(tt.for_you_pct))}
+          ${tile('Vistas en 365 días', fmt(tt.vistas_365d), R.tiktok_365)}
+        </div>
+        <p class="callout"><span class="kicker">Qué funcionó</span>${esc(tt.top)}</p>
+        <h3 class="platform-title">Audiencia</h3>
+        <p class="section-note">Solo los cortes que vienen en la foto (${esc(R.tiktok)}).</p>
+        <div class="tiles">
+          ${tile('Mujeres', fmtShare(tt.mujeres_pct))}
+          ${tile('25–34 años', fmtShare(tt.edad_25_34_pct))}
+        </div>
+        ${card('tt-paises', 'Países de los seguidores', esc(R.tiktok), tt.paises_seguidores_pct.length)}
+      `, 'tt')}
+      ${fold('YouTube', R.youtube, `
+        <div class="tiles">
+          ${tile('Vistas', fmt(yt.vistas), 'variación ' + fmtVar(yt.vistas_pct))}
+          ${tile('Horas', fmtHoras(yt.horas))}
+          ${tile('Audiencia mensual', fmt(yt.audiencia_mensual))}
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>Geografía y tráfico</h2><div class="sub">${esc(R.youtube)}</div></div></div>
+          <p>${esc(yt.geo)}</p>
+          <p class="fine">${esc(yt.trafico)}</p>
+        </div>
+        <div class="grid2">
+          ${card('yt-top', 'Qué funcionó · vídeos', esc(R.youtube), yt.top.length)}
+          ${card('yt-shorts', 'Qué funcionó · Shorts', esc(R.youtube), yt.shorts.length)}
+        </div>
+      `, 'yt')}
+      ${fold('Spotify', R.spotify, `
+        <div class="tiles">
+          ${tile('Oyentes', fmt(sp.oyentes), 'variación ' + fmtVar(sp.oyentes_pct))}
+          ${tile('Streams', fmt(sp.streams), 'variación ' + fmtVar(sp.streams_pct))}
+          ${tile('Activos', fmt(sp.activos))}
+          ${tile('Nuevos', fmt(sp.nuevos))}
+          ${tile('Guardados', fmt(sp.saves))}
+          ${tile('En playlists', fmt(sp.playlist_adds))}
+        </div>
+        <p class="fine">País: ${esc(sp.pais)}</p>
+        ${card('sp-canciones', 'Qué funcionó', esc(R.spotify), sp.canciones.length)}
+      `, 'sp')}
+      ${fold('Apple Music', 'Panel al ' + paneles, `
+        <p class="section-note">Cada bloque lleva el rango de la foto.</p>
+        <div class="tiles">
+          ${tile('4 semanas', fmt(ap.plays_4s), R.apple_4s, 'variación ' + fmtVar(ap.plays_4s_pct))}
+          ${tile('Año 2026', fmt(ap.ytd_plays), R.apple_ytd, 'variación ' + fmtVar(ap.ytd_pct))}
+          ${tile('Histórico', fmt(ap.plays_historico), R.apple_historico)}
+          ${tile('Shazams', fmt(ap.shazams), 'panel al ' + paneles)}
+          ${tile('Radio', fmt(ap.radio), 'panel al ' + paneles)}
+          ${tile('Compras', fmt(ap.compras), 'panel al ' + paneles)}
+        </div>
+        <p class="fine">Shazams, radio y compras no traen otro rango en la foto.</p>
+        <div class="grid2">
+          ${card('ap-ciudades-4s', 'Ciudades', esc(R.apple_4s), ap.ciudades_4s.length)}
+          ${card('ap-canciones', 'Qué funcionó', esc(R.apple_ytd), ap.ytd_canciones.length)}
+          ${card('ap-paises', 'Países', esc(R.apple_historico), ap.paises_historico.length)}
+          ${card('ap-ciudades', 'Ciudades', esc(R.apple_historico), ap.ciudades_historico.length)}
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>Género</h2><div class="sub">${esc(R.apple_historico)}. Cifras del panel, no un porcentaje.</div></div></div>
+          <div class="tiles">
+            ${tile('Hombres', fmt(ap.genero_historico.hombres), R.apple_historico)}
+            ${tile('Mujeres', fmt(ap.genero_historico.mujeres), R.apple_historico)}
+          </div>
+          ${barraGenero(ap.genero_historico.hombres, ap.genero_historico.mujeres, fmt(ap.genero_historico.hombres), fmt(ap.genero_historico.mujeres))}
+        </div>
+      `, 'ap')}
     </div>`;
 
-  graficaEdad('ig-edad', ig.edad_h_m);
-  barras('ig-ciudades', ig.ciudades_pct, x => x[0], x => x[1], 'Ciudad', '%', pct);
-  barras('ig-paises', ig.paises_pct, x => x[0], x => x[1], 'País', '%', pct);
-  barras('tt-paises', tt.paises_seguidores_pct, x => x[0], x => x[1], 'País', '%', pct);
-  barras('yt-top', yt.top, x => x[0], x => x[1], 'Vídeo', 'Vistas', nom);
-  barras('yt-shorts', yt.shorts, x => x[0], x => x[1], 'Short', 'Vistas', nom);
-  barras('sp-canciones', sp.canciones, x => x[0], x => x[1], 'Canción', 'Streams', nom);
-  barras('ap-ciudades-4s', ap.ciudades_4s, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
-  barras('ap-canciones', ap.ytd_canciones, x => x[0], x => x[1], 'Canción', 'Reproducciones', nom);
-  barras('ap-paises', ap.paises_historico, x => x[0], x => x[1], 'País', 'Reproducciones', nom);
-  barras('ap-ciudades', ap.ciudades_historico, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
+  const dibujos = {
+    ig() {
+      graficaEdad('ig-edad', ig.edad_h_m);
+      barras('ig-ciudades', ig.ciudades_pct, x => x[0], x => x[1], 'Ciudad', '%', pct);
+      barras('ig-paises', ig.paises_pct, x => x[0], x => x[1], 'País', '%', pct);
+    },
+    tt() {
+      barras('tt-paises', tt.paises_seguidores_pct, x => x[0], x => x[1], 'País', '%', pct);
+    },
+    yt() {
+      barras('yt-top', yt.top, x => x[0], x => x[1], 'Vídeo', 'Vistas', nom);
+      barras('yt-shorts', yt.shorts, x => x[0], x => x[1], 'Short', 'Vistas', nom);
+    },
+    sp() {
+      barras('sp-canciones', sp.canciones, x => x[0], x => x[1], 'Canción', 'Streams', nom);
+    },
+    ap() {
+      barras('ap-ciudades-4s', ap.ciudades_4s, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
+      barras('ap-canciones', ap.ytd_canciones, x => x[0], x => x[1], 'Canción', 'Reproducciones', nom);
+      barras('ap-paises', ap.paises_historico, x => x[0], x => x[1], 'País', 'Reproducciones', nom);
+      barras('ap-ciudades', ap.ciudades_historico, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
+    },
+  };
+  el('redesBody').querySelectorAll('details[data-draw]').forEach(det => {
+    det.addEventListener('toggle', () => {
+      if (!det.open || det.dataset.listo) return;
+      det.dataset.listo = '1';
+      dibujos[det.dataset.draw]();
+    });
+  });
 }
 
 /* ---------------- Filtros ---------------- */
