@@ -815,10 +815,15 @@
     .chat-fab {
       position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px;
       width: 50px; height: 50px; border-radius: 50%;
-      background: var(--accent); border: none; cursor: pointer;
+      background: rgba(13,9,4,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(var(--accent-rgb),0.4);
+      color: var(--accent);
+      cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       z-index: 1900;
-      box-shadow: 0 4px 18px rgba(var(--accent-rgb),0.5);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
       transition: transform 0.18s;
     }
     .chat-fab:hover { transform: scale(1.08); }
@@ -1523,7 +1528,7 @@
 <!-- Chat widget -->
 <button class="chat-fab" onclick="toggleChat()" title="Booking & Fechas" aria-label="Abrir chat de booking">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-    <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="white"/>
+    <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/>
   </svg>
 </button>
 
