@@ -1,6 +1,8 @@
 /* Liquid Glass for labeled buttons and pills.
    Icon-only controls (social links, chat, player, and close icons) are not
-   targeted here, so each page's own styles draw them. */
+   targeted here, so each page's own styles draw them.
+   Release linktrees keep their own solid platform rows and ESCUCHAR pills.
+   Only the homepage picker (inside #platformOverlay .platform-sheet) stays glass. */
 
 :root {
   --lg-ink: #ffffff;
@@ -25,7 +27,7 @@
 
 button.ctab,
 a.ctab,
-a.platform-btn,
+#platformOverlay .platform-sheet a.platform-btn,
 a.epk-download-btn,
 a.somos-cta,
 button.somos-submit,
@@ -37,8 +39,7 @@ button.btn-primary,
 button.toggle,
 button.accordion-toggle,
 .gate button,
-.filters button,
-.play-pill {
+.filters button {
   color: var(--lg-ink);
   background-color: var(--lg-fill);
   background-image: var(--lg-sheen);
@@ -68,7 +69,7 @@ button.toggle {
 @media (hover: hover) and (pointer: fine) {
   button.ctab:hover,
   a.ctab:hover,
-  a.platform-btn:hover,
+  #platformOverlay .platform-sheet a.platform-btn:hover,
   a.epk-download-btn:hover,
   a.somos-cta:hover,
   button.somos-submit:hover,
@@ -80,8 +81,7 @@ button.toggle {
   button.toggle:hover,
   button.accordion-toggle:hover,
   .gate button:hover,
-  .filters button:hover,
-  .play-pill:hover {
+  .filters button:hover {
     color: #fff;
     background-color: rgba(14, 16, 22, 0.48);
     border-color: rgba(255, 255, 255, 0.55);
@@ -131,7 +131,7 @@ a.ctab.active:hover {
 
 button.ctab:active,
 a.ctab:active,
-a.platform-btn:active,
+#platformOverlay .platform-sheet a.platform-btn:active,
 a.epk-download-btn:active,
 a.somos-cta:active,
 button.somos-submit:active,
@@ -160,7 +160,7 @@ button.btn-primary:disabled {
 
 button.ctab:focus-visible,
 a.ctab:focus-visible,
-a.platform-btn:focus-visible,
+#platformOverlay .platform-sheet a.platform-btn:focus-visible,
 a.epk-download-btn:focus-visible,
 a.somos-cta:focus-visible,
 button.somos-submit:focus-visible,
@@ -177,7 +177,7 @@ button.btn-primary:focus-visible,
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   button.ctab,
   a.ctab,
-  a.platform-btn,
+  #platformOverlay .platform-sheet a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
   button.somos-submit,
@@ -189,8 +189,7 @@ button.btn-primary:focus-visible,
   button.toggle,
   button.accordion-toggle,
   .gate button,
-  .filters button,
-  .play-pill {
+  .filters button {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background-color: rgba(16, 18, 24, 0.94);
@@ -200,7 +199,7 @@ button.btn-primary:focus-visible,
 @media (prefers-reduced-transparency: reduce) {
   button.ctab,
   a.ctab,
-  a.platform-btn,
+  #platformOverlay .platform-sheet a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
   button.somos-submit,
@@ -212,8 +211,7 @@ button.btn-primary:focus-visible,
   button.toggle,
   button.accordion-toggle,
   .gate button,
-  .filters button,
-  .play-pill {
+  .filters button {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background-color: rgba(16, 18, 24, 0.94);
@@ -223,7 +221,7 @@ button.btn-primary:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   button.ctab,
   a.ctab,
-  a.platform-btn,
+  #platformOverlay .platform-sheet a.platform-btn,
   a.epk-download-btn,
   a.somos-cta,
   button.somos-submit,
@@ -233,14 +231,13 @@ button.btn-primary:focus-visible,
   button.btn-primary,
   button.toggle,
   .gate button,
-  .filters button,
-  .play-pill {
+  .filters button {
     transition: none;
   }
 
   button.ctab:active,
   a.ctab:active,
-  a.platform-btn:active,
+  #platformOverlay .platform-sheet a.platform-btn:active,
   a.epk-download-btn:active,
   a.somos-cta:active,
   button.somos-submit:active,
