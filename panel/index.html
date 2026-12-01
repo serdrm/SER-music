@@ -130,6 +130,38 @@
     border: none; border-radius: 8px; cursor: pointer;
   }
   .btn-primary:disabled { opacity: 0.5; cursor: default; }
+
+  .filters.saltos { margin: 18px 0 8px; }
+  #redes, #sitio, #subsCard { scroll-margin-top: 12px; }
+  #sitio { margin-top: 36px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .section-head h2 {
+    font-size: 18px; font-weight: 600; letter-spacing: -0.01em;
+    box-shadow: inset 3px 0 0 var(--series-1); padding-left: 10px;
+  }
+  .section-note { color: var(--muted); font-size: 13px; max-width: 68ch; margin-bottom: 14px; }
+  #redes .tiles { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  #redes .platform-title { font-size: 16px; font-weight: 600; margin: 28px 0 4px; }
+  #redes .platform-title:first-child { margin-top: 0; }
+  #redes .card { margin-top: 16px; }
+  #redes .grid2 .card { margin-top: 0; }
+  .kicker {
+    display: block; font-size: 12px; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .callout { margin-top: 14px; font-size: 14px; }
+  .fine { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-2); margin: 8px 0 10px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .swatch.h, .stackbar .h { background: var(--series-1); }
+  .swatch.m, .stackbar .m { background: var(--ink-2); }
+  .stackbar {
+    display: flex; height: 14px; border-radius: 999px; overflow: hidden;
+    background: var(--grid); margin-top: 12px;
+  }
 </style>
   <link rel="stylesheet" href="../assets/liquid-glass.css" />
 </head>
@@ -152,17 +184,38 @@
 <div class="wrap" id="panel" hidden>
   <header>
     <h1 class="title">Panel de SER</h1>
-    <span class="updated" id="updated"></span>
+    <span class="updated" id="redesUpdated"></span>
   </header>
 
-  <div class="filters" id="filters" role="group" aria-label="Periodo">
-    <button type="button" data-days="7">7 días</button>
-    <button type="button" data-days="30" aria-pressed="true">30 días</button>
-    <button type="button" data-days="90">90 días</button>
-    <button type="button" data-days="365">1 año</button>
-  </div>
+  <nav class="filters saltos" id="saltos" aria-label="Secciones">
+    <button type="button" data-goto="redes">Redes</button>
+    <button type="button" data-goto="sitio">Sitio web</button>
+    <button type="button" data-goto="subsCard">Lista SOMOS</button>
+  </nav>
 
-  <div id="content"></div>
+  <section id="redes">
+    <div class="section-head">
+      <h2>Redes</h2>
+      <span class="updated" id="redesFecha"></span>
+    </div>
+    <p class="section-note">Foto fija de los paneles del artista. No sale de una conexión en directo con las plataformas.</p>
+    <div id="redesBody"><p class="empty">Cargando cifras…</p></div>
+  </section>
+
+  <section id="sitio">
+    <div class="section-head">
+      <h2>Sitio web</h2>
+      <span class="updated" id="updated"></span>
+    </div>
+    <p class="section-note">Este periodo solo cambia las cifras de la web.</p>
+    <div class="filters" id="filters" role="group" aria-label="Periodo">
+      <button type="button" data-days="7">7 días</button>
+      <button type="button" data-days="30" aria-pressed="true">30 días</button>
+      <button type="button" data-days="90">90 días</button>
+      <button type="button" data-days="365">1 año</button>
+    </div>
+    <div id="content"></div>
+  </section>
 
   <div class="card" id="subsCard" style="margin-top:16px">
     <div class="card-head">
@@ -196,10 +249,27 @@
 
 <script>
 const fmt = n => (n || 0).toLocaleString('es-ES');
+const fmtDec = n => Number(n || 0).toLocaleString('es-ES', { maximumFractionDigits: 1 });
+const fmtShare = n => fmtDec(n) + ' %';
+const fmtFirmado = (n, dec) => Number(n).toLocaleString('es-ES', {
+  maximumFractionDigits: dec, signDisplay: 'exceptZero',
+});
+const fmtVar = n => fmtFirmado(n, 1) + ' %';
+const fmtDelta = n => fmtFirmado(n, 0);
+const fmtHoras = n => fmtDec(n) + ' h';
 const el = (id) => document.getElementById(id);
+
+function fechaCorta(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return String(iso || '');
+  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  return Number(m[3]) + ' ' + meses[Number(m[2]) - 1] + ' ' + m[1];
+}
 
 let clave = sessionStorage.getItem('panelKey') || '';
 let dias = 30;
+let redesListas = false;
+let redesEnCurso = false;
 
 /* ---------------- Acceso ---------------- */
 function entrar(e) {
@@ -239,9 +309,10 @@ async function cargar(desdeGate) {
   sessionStorage.setItem('panelKey', clave);
   el('gate').hidden = true;
   el('panel').hidden = false;
-  el('updated').textContent = data.rango.since + ' → ' + data.rango.until;
+  el('updated').textContent = 'Web: ' + data.rango.since + ' → ' + data.rango.until;
   pintar(data);
   cont.style.opacity = '1';
+  cargarRedes();
   cargarSubs();
 }
 
@@ -290,9 +361,11 @@ function proCard(titulo) {
   </div>`;
 }
 
-function tile(label, value, hint) {
-  return `<div class="tile"><div class="label">${label}</div>
-          <div class="value">${value}</div><div class="hint">${hint}</div></div>`;
+function tile(label, value, hint, extra) {
+  return `<div class="tile"><div class="label">${esc(label)}</div>
+          <div class="value">${esc(value)}</div>
+          ${hint ? `<div class="hint">${esc(hint)}</div>` : ''}
+          ${extra ? `<div class="hint">${esc(extra)}</div>` : ''}</div>`;
 }
 
 function card(id, titulo, sub, n) {
@@ -313,10 +386,11 @@ function verTabla(id) {
   btn.textContent = verTab ? 'Ver gráfica' : 'Ver tabla';
 }
 
-function tabla(id, filas, colA, colB) {
+function tabla(id, filas, colA, colB, fmtVal) {
+  const f = fmtVal || fmt;
   el('tab-' + id).innerHTML = `<div class="table-wrap"><table>
     <thead><tr><th>${colA}</th><th class="num">${colB}</th></tr></thead>
-    <tbody>${filas.map(f => `<tr><td>${esc(f[0])}</td><td class="num">${fmt(f[1])}</td></tr>`).join('')}</tbody>
+    <tbody>${filas.map(fila => `<tr><td>${esc(fila[0])}</td><td class="num">${esc(f(fila[1]))}</td></tr>`).join('')}</tbody>
   </table></div>`;
 }
 
@@ -337,21 +411,28 @@ const ocultarTip = () => { tip.style.opacity = '0'; };
 
 /* ---------------- Barras horizontales ----------------
    Una sola serie ⇒ un solo color para todas las barras.  */
-function barras(id, datos, fLabel, fValor, colA, colB) {
+function barras(id, datos, fLabel, fValor, colA, colB, opts) {
   if (!datos.length) return;
+  const o = opts || {};
+  const fmtVal = o.fmtVal || fmt;
+  const anchoEtiq = o.anchoEtiq || 132;
+  const anchoVal = o.anchoVal || 52;
+  const truncN = o.truncN || 20;
   const filas = datos.map(d => [fLabel(d), fValor(d)]).sort((a, b) => b[1] - a[1]);
-  tabla(id, filas, colA, colB);
+  tabla(id, filas, colA, colB, fmtVal);
 
-  const alto = 30, gap = 6, anchoEtiq = 132, anchoVal = 52;
+  const alto = 30, gap = 6;
   const max = Math.max(...filas.map(f => f[1]), 1);
 
   // Se dibuja midiendo el ancho real del contenedor, y se redibuja al redimensionar
-  ajustarBarras(id, filas, max, alto, gap, anchoEtiq, anchoVal, colA, colB);
+  ajustarBarras(id, filas, max, alto, gap, anchoEtiq, anchoVal, colA, colB, fmtVal, truncN);
 }
 
 function trunc(s, n = 20) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
-function ajustarBarras(id, filas, max, alto, gap, anchoEtiq, anchoVal, colA, colB) {
+function ajustarBarras(id, filas, max, alto, gap, anchoEtiq, anchoVal, colA, colB, fmtVal, truncN) {
+  const pintarValor = fmtVal || fmt;
+  const nTrunc = truncN || 20;
   const cont = el('fig-' + id);
   const render = () => {
     const W = cont.clientWidth || 320;
@@ -360,11 +441,12 @@ function ajustarBarras(id, filas, max, alto, gap, anchoEtiq, anchoVal, colA, col
     const g = filas.map((f, i) => {
       const y = i * (alto + gap);
       const w = Math.max((f[1] / max) * zona, 2);
-      return `<g class="row" data-label="${esc(f[0])}" data-value="${fmt(f[1])}">
+      const valor = pintarValor(f[1]);
+      return `<g class="row" data-label="${esc(f[0])}" data-value="${esc(valor)}">
         <rect x="0" y="${y}" width="${W}" height="${alto}" fill="transparent"></rect>
-        <text class="bar-label" x="0" y="${y + alto / 2}" dominant-baseline="central">${esc(trunc(f[0]))}</text>
+        <text class="bar-label" x="0" y="${y + alto / 2}" dominant-baseline="central">${esc(trunc(f[0], nTrunc))}</text>
         <rect x="${anchoEtiq}" y="${y + 7}" width="${w}" height="${alto - 14}" rx="4" fill="var(--series-1)"></rect>
-        <text class="bar-value" x="${W}" y="${y + alto / 2}" text-anchor="end" dominant-baseline="central">${fmt(f[1])}</text>
+        <text class="bar-value" x="${W}" y="${y + alto / 2}" text-anchor="end" dominant-baseline="central">${esc(valor)}</text>
       </g>`;
     }).join('');
     cont.innerHTML = `<svg viewBox="0 0 ${W} ${h}" style="height:${h}px" role="img"
@@ -529,6 +611,232 @@ function exportarCsv() {
   URL.revokeObjectURL(a.href);
 }
 
+/* ---------------- Redes (foto fija) ---------------- */
+async function cargarRedes() {
+  if (redesListas || redesEnCurso) return;
+  redesEnCurso = true;
+  const body = el('redesBody');
+  try {
+    const res = await fetch('/api/redes', { headers: { 'x-panel-key': clave } });
+    const d = await res.json();
+    if (!res.ok) {
+      body.innerHTML = `<div class="card"><p class="empty">${esc(d.error || ('Error ' + res.status))}</p></div>`;
+      return;
+    }
+    pintarRedes(d);
+    redesListas = true;
+  } catch (_) {
+    body.innerHTML = '<div class="card"><p class="empty">No se pudieron cargar las redes.</p></div>';
+  } finally {
+    redesEnCurso = false;
+  }
+}
+
+function cardConLeyenda(id, titulo, sub, leyenda) {
+  return `<div class="card">
+    <div class="card-head">
+      <div><h2>${titulo}</h2><div class="sub">${sub}</div></div>
+      <button type="button" class="toggle" onclick="verTabla('${id}')" id="tg-${id}">Ver tabla</button>
+    </div>
+    ${leyenda || ''}
+    <div id="fig-${id}"></div>
+    <div id="tab-${id}" hidden></div>
+  </div>`;
+}
+
+function barraGenero(h, m, textoH, textoM) {
+  const total = Number(h) + Number(m);
+  const wH = total ? (Number(h) / total) * 100 : 0;
+  const wM = total ? (Number(m) / total) * 100 : 0;
+  return `<div class="stackbar" role="img" aria-label="Hombres ${esc(textoH)}, mujeres ${esc(textoM)}">
+      <div class="h" style="width:${wH.toFixed(2)}%"></div>
+      <div class="m" style="width:${wM.toFixed(2)}%"></div>
+    </div>
+    <div class="legend"><span><i class="swatch h"></i>Hombres</span><span><i class="swatch m"></i>Mujeres</span></div>`;
+}
+
+// edad_h_m: cada grupo es [hombres, mujeres], en porcentaje de la audiencia.
+function graficaEdad(id, edad) {
+  const filas = Object.entries(edad);
+  el('tab-' + id).innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Edad</th><th class="num">Hombres</th><th class="num">Mujeres</th></tr></thead>
+    <tbody>${filas.map(([grupo, par]) => `<tr><td>${esc(grupo)}</td><td class="num">${fmtShare(par[0])}</td><td class="num">${fmtShare(par[1])}</td></tr>`).join('')}</tbody>
+  </table></div>`;
+
+  const cont = el('fig-' + id);
+  const render = () => {
+    const W = cont.clientWidth || 320;
+    const alto = 30, gap = 6, anchoEtiq = 64, anchoVal = 132;
+    const max = Math.max(...filas.map(([, par]) => par[0] + par[1]), 1);
+    const h = filas.length * (alto + gap);
+    const zona = Math.max(W - anchoEtiq - anchoVal, 40);
+    const g = filas.map(([grupo, par], i) => {
+      const y = i * (alto + gap);
+      const wH = (par[0] / max) * zona;
+      const wM = (par[1] / max) * zona;
+      const detalle = 'Hombres ' + fmtShare(par[0]) + ', mujeres ' + fmtShare(par[1]);
+      return `<g class="row" data-label="${esc(grupo)}" data-value="${esc(detalle)}">
+        <rect x="0" y="${y}" width="${W}" height="${alto}" fill="transparent"></rect>
+        <text class="bar-label" x="0" y="${y + alto / 2}" dominant-baseline="central">${esc(grupo)}</text>
+        <rect x="${anchoEtiq}" y="${y + 7}" width="${Math.max(wH, 1)}" height="${alto - 14}" fill="var(--series-1)"></rect>
+        <rect x="${anchoEtiq + wH}" y="${y + 7}" width="${Math.max(wM, 1)}" height="${alto - 14}" fill="var(--ink-2)"></rect>
+        <text class="bar-value" x="${W}" y="${y + alto / 2}" text-anchor="end" dominant-baseline="central">${esc(fmtShare(par[0]) + ' · ' + fmtShare(par[1]))}</text>
+      </g>`;
+    }).join('');
+    cont.innerHTML = `<svg viewBox="0 0 ${W} ${h}" style="height:${h}px" role="img" aria-label="Edad por género">${g}</svg>`;
+    cont.querySelectorAll('.row').forEach(row => {
+      row.style.cursor = 'default';
+      row.addEventListener('mousemove', e => mostrarTip(e, row.dataset.label, row.dataset.value));
+      row.addEventListener('mouseleave', ocultarTip);
+    });
+  };
+  render();
+  new ResizeObserver(render).observe(cont);
+}
+
+function pintarRedes(d) {
+  const ig = d.instagram;
+  const tt = d.tiktok_28d;
+  const yt = d.youtube_2_29_nov;
+  const sp = d.spotify_1_28_nov;
+  const ap = d.apple_music;
+  const R = d.rangos;
+  const paneles = fechaCorta(d.paneles_al);
+  const act = 'Actualizado: ' + fechaCorta(d.actualizado);
+  el('redesUpdated').textContent = act;
+  el('redesFecha').textContent = act;
+
+  const leyenda = `<div class="legend"><span><i class="swatch h"></i>Hombres</span><span><i class="swatch m"></i>Mujeres</span></div>`;
+  const pct = { fmtVal: fmtShare, anchoEtiq: 156, anchoVal: 72, truncN: 24 };
+  const nom = { anchoEtiq: 168, truncN: 26 };
+
+  el('redesBody').innerHTML = `
+    <h3 class="platform-title">Seguidores y suscriptores</h3>
+    <div class="tiles">
+      ${tile('Instagram', fmt(ig.seguidores_mbs), 'seguidores · Meta Business Suite', ig.mbs_rango)}
+      ${tile('TikTok', fmt(tt.seguidores), 'seguidores', 'panel al ' + paneles)}
+      ${tile('YouTube', fmt(yt.suscriptores), 'suscriptores', 'cambio ' + fmtDelta(yt.suscriptores_cambio) + ' en ' + R.youtube)}
+      ${tile('Spotify', fmt(sp.seguidores), 'seguidores', 'panel del ' + R.spotify)}
+      ${tile('Apple Music', '—', 'sin cifra de seguidores en esta foto', 'panel al ' + paneles)}
+    </div>
+    <p class="fine">Instagram en Insights, al ${esc(paneles)}: ${fmt(ig.seguidores_insights_30nov)} seguidores. La ficha usa los ${fmt(ig.seguidores_mbs)} de Meta Business Suite (${esc(ig.mbs_rango)}).</p>
+
+    <h3 class="platform-title">Instagram · actividad</h3>
+    <p class="section-note">Cifras de ${esc(R.instagram_actividad_30)}. Donde pone «90 días», es la de ${esc(R.instagram_actividad_90)}.</p>
+    <div class="tiles">
+      ${tile('Vistas', fmt(ig.vistas_30d), '90 días: ' + fmt(ig.vistas_90d))}
+      ${tile('Alcance', fmt(ig.alcance_30d), '90 días: ' + fmt(ig.alcance_90d))}
+      ${tile('Cuentas que interactuaron', fmt(ig.cuentas_interactuaron_30d), '90 días: ' + fmt(ig.cuentas_interactuaron_90d))}
+      ${tile('Interacciones', fmt(ig.interacciones_30d), '90 días: ' + fmt(ig.interacciones_90d))}
+      ${tile('Visitas al perfil', fmt(ig.visitas_perfil_30d), '90 días: ' + fmt(ig.visitas_perfil_90d))}
+      ${tile('Toques en el enlace', fmt(ig.toques_enlace_30d), '90 días: ' + fmt(ig.toques_enlace_90d))}
+      ${tile('Vistas de no seguidores', fmtShare(ig.vistas_no_seguidores_30d_pct), R.instagram_actividad_30)}
+    </div>
+    <p class="callout"><span class="kicker">Qué funcionó</span>${esc(ig.top)}</p>
+
+    <h3 class="platform-title">Instagram · audiencia</h3>
+    <p class="section-note">${esc(ig.mbs_rango)}. Reparto de los ${fmt(ig.seguidores_mbs)} seguidores en Meta Business Suite. No es los últimos 28 días.</p>
+    <div class="tiles">
+      ${tile('Hombres', fmtShare(ig.genero.hombres), ig.mbs_rango)}
+      ${tile('Mujeres', fmtShare(ig.genero.mujeres), ig.mbs_rango)}
+    </div>
+    ${barraGenero(ig.genero.hombres, ig.genero.mujeres, fmtShare(ig.genero.hombres), fmtShare(ig.genero.mujeres))}
+    ${cardConLeyenda('ig-edad', 'Edad', esc(ig.mbs_rango), leyenda)}
+    <div class="grid2">
+      ${card('ig-ciudades', 'Ciudades', esc(ig.mbs_rango), ig.ciudades_pct.length)}
+      ${card('ig-paises', 'Países', esc(ig.mbs_rango), ig.paises_pct.length)}
+    </div>
+
+    <h3 class="platform-title">TikTok</h3>
+    <p class="section-note">${esc(R.tiktok)}.</p>
+    <div class="tiles">
+      ${tile('Vistas', fmt(tt.vistas), 'variación ' + fmtVar(tt.vistas_pct))}
+      ${tile('Visitas al perfil', fmt(tt.visitas_perfil))}
+      ${tile('Me gusta', fmt(tt.likes))}
+      ${tile('Comentarios', fmt(tt.comentarios))}
+      ${tile('Compartidos', fmt(tt.compartidos))}
+      ${tile('Para ti', fmtShare(tt.for_you_pct))}
+      ${tile('Vistas en 365 días', fmt(tt.vistas_365d), R.tiktok_365)}
+    </div>
+    <p class="callout"><span class="kicker">Qué funcionó</span>${esc(tt.top)}</p>
+
+    <h3 class="platform-title">TikTok · audiencia</h3>
+    <p class="section-note">Solo los cortes que vienen en la foto (${esc(R.tiktok)}).</p>
+    <div class="tiles">
+      ${tile('Mujeres', fmtShare(tt.mujeres_pct))}
+      ${tile('25–34 años', fmtShare(tt.edad_25_34_pct))}
+    </div>
+    ${card('tt-paises', 'Países de los seguidores', esc(R.tiktok), tt.paises_seguidores_pct.length)}
+
+    <h3 class="platform-title">YouTube</h3>
+    <p class="section-note">${esc(R.youtube)}.</p>
+    <div class="tiles">
+      ${tile('Vistas', fmt(yt.vistas), 'variación ' + fmtVar(yt.vistas_pct))}
+      ${tile('Horas', fmtHoras(yt.horas))}
+      ${tile('Audiencia mensual', fmt(yt.audiencia_mensual))}
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Geografía y tráfico</h2><div class="sub">${esc(R.youtube)}</div></div></div>
+      <p>${esc(yt.geo)}</p>
+      <p class="fine">${esc(yt.trafico)}</p>
+    </div>
+    <div class="grid2">
+      ${card('yt-top', 'Qué funcionó · vídeos', esc(R.youtube), yt.top.length)}
+      ${card('yt-shorts', 'Qué funcionó · Shorts', esc(R.youtube), yt.shorts.length)}
+    </div>
+
+    <h3 class="platform-title">Spotify</h3>
+    <p class="section-note">${esc(R.spotify)}.</p>
+    <div class="tiles">
+      ${tile('Oyentes', fmt(sp.oyentes), 'variación ' + fmtVar(sp.oyentes_pct))}
+      ${tile('Streams', fmt(sp.streams), 'variación ' + fmtVar(sp.streams_pct))}
+      ${tile('Activos', fmt(sp.activos))}
+      ${tile('Nuevos', fmt(sp.nuevos))}
+      ${tile('Guardados', fmt(sp.saves))}
+      ${tile('En playlists', fmt(sp.playlist_adds))}
+    </div>
+    <p class="fine">País: ${esc(sp.pais)}</p>
+    ${card('sp-canciones', 'Qué funcionó', esc(R.spotify), sp.canciones.length)}
+
+    <h3 class="platform-title">Apple Music</h3>
+    <p class="section-note">Panel al ${esc(paneles)}. Cada bloque lleva el rango de la foto.</p>
+    <div class="tiles">
+      ${tile('4 semanas', fmt(ap.plays_4s), R.apple_4s, 'variación ' + fmtVar(ap.plays_4s_pct))}
+      ${tile('Año 2026', fmt(ap.ytd_plays), R.apple_ytd, 'variación ' + fmtVar(ap.ytd_pct))}
+      ${tile('Histórico', fmt(ap.plays_historico), R.apple_historico)}
+      ${tile('Shazams', fmt(ap.shazams), 'panel al ' + paneles)}
+      ${tile('Radio', fmt(ap.radio), 'panel al ' + paneles)}
+      ${tile('Compras', fmt(ap.compras), 'panel al ' + paneles)}
+    </div>
+    <p class="fine">Shazams, radio y compras no traen otro rango en la foto.</p>
+    <div class="grid2">
+      ${card('ap-ciudades-4s', 'Ciudades', esc(R.apple_4s), ap.ciudades_4s.length)}
+      ${card('ap-canciones', 'Qué funcionó', esc(R.apple_ytd), ap.ytd_canciones.length)}
+      ${card('ap-paises', 'Países', esc(R.apple_historico), ap.paises_historico.length)}
+      ${card('ap-ciudades', 'Ciudades', esc(R.apple_historico), ap.ciudades_historico.length)}
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>Género</h2><div class="sub">${esc(R.apple_historico)}. Cifras del panel, no un porcentaje.</div></div></div>
+      <div class="tiles">
+        ${tile('Hombres', fmt(ap.genero_historico.hombres), R.apple_historico)}
+        ${tile('Mujeres', fmt(ap.genero_historico.mujeres), R.apple_historico)}
+      </div>
+      ${barraGenero(ap.genero_historico.hombres, ap.genero_historico.mujeres, fmt(ap.genero_historico.hombres), fmt(ap.genero_historico.mujeres))}
+    </div>`;
+
+  graficaEdad('ig-edad', ig.edad_h_m);
+  barras('ig-ciudades', ig.ciudades_pct, x => x[0], x => x[1], 'Ciudad', '%', pct);
+  barras('ig-paises', ig.paises_pct, x => x[0], x => x[1], 'País', '%', pct);
+  barras('tt-paises', tt.paises_seguidores_pct, x => x[0], x => x[1], 'País', '%', pct);
+  barras('yt-top', yt.top, x => x[0], x => x[1], 'Vídeo', 'Vistas', nom);
+  barras('yt-shorts', yt.shorts, x => x[0], x => x[1], 'Short', 'Vistas', nom);
+  barras('sp-canciones', sp.canciones, x => x[0], x => x[1], 'Canción', 'Streams', nom);
+  barras('ap-ciudades-4s', ap.ciudades_4s, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
+  barras('ap-canciones', ap.ytd_canciones, x => x[0], x => x[1], 'Canción', 'Reproducciones', nom);
+  barras('ap-paises', ap.paises_historico, x => x[0], x => x[1], 'País', 'Reproducciones', nom);
+  barras('ap-ciudades', ap.ciudades_historico, x => x[0], x => x[1], 'Ciudad', 'Reproducciones', nom);
+}
+
 /* ---------------- Filtros ---------------- */
 el('filters').addEventListener('click', e => {
   const b = e.target.closest('button[data-days]');
@@ -536,6 +844,13 @@ el('filters').addEventListener('click', e => {
   dias = parseInt(b.dataset.days, 10);
   [...el('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   cargar(false);
+});
+
+el('saltos').addEventListener('click', e => {
+  const b = e.target.closest('button[data-goto]');
+  if (!b) return;
+  const destino = el(b.dataset.goto);
+  if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 // Si ya hay clave en la sesión, entra directo
