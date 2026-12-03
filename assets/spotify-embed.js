@@ -5,20 +5,20 @@
  *     <div class="spotify-embed-box" aria-hidden="true">Spotify</div>
  *   </div>
  *
- * Add class "platform-btn-spotify" on that page's Spotify link, and keep
- * the existing "platform-btn" class plus a .platform-name of "Spotify"
- * so Meta Lead / PlatformClick stay unchanged.
+ * Keep the Spotify link as a normal .platform-btn whose .platform-name
+ * text is "Spotify", so Meta Lead / PlatformClick stay unchanged.
  *
- * The iframe is created after window load, when the slot is near the
- * viewport. A tap is Vercel Analytics "spotify_embed_interact" and, only
- * after Meta consent, the custom pixel event SpotifyEmbedClick. Not a Lead.
+ * The compact iframe (80px, or data-spotify-height) is created after the
+ * page load event, when the slot is near the viewport. A tap is Vercel
+ * Analytics "spotify_embed_interact" and, only after Meta consent, the
+ * custom pixel event SpotifyEmbedClick. Not a Lead.
  */
 (function () {
   if (window.__serSpotifyEmbed) return;
   window.__serSpotifyEmbed = true;
 
   var TRACK_RE = /^[A-Za-z0-9]{10,40}$/;
-  var EMBED_HEIGHT = '152';
+  var EMBED_HEIGHT = '80';
 
   function trackIdFrom(value) {
     var raw = (value || '').trim();
@@ -128,10 +128,14 @@
     el.setAttribute('data-spotify-ready', '1');
 
     var iframe = document.createElement('iframe');
+    var height = el.getAttribute('data-spotify-height') || EMBED_HEIGHT;
+    if (!/^\d{2,3}$/.test(height)) height = EMBED_HEIGHT;
+
     iframe.className = 'spotify-embed-frame';
     iframe.title = 'Spotify Embed: ' + (contentName() || 'SER');
     iframe.width = '100%';
-    iframe.height = EMBED_HEIGHT;
+    iframe.height = height;
+    iframe.style.height = height + 'px';
     iframe.loading = 'lazy';
     iframe.setAttribute('frameborder', '0');
     iframe.setAttribute('allowfullscreen', '');
