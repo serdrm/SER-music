@@ -184,30 +184,121 @@
     return Math.ceil(banner.getBoundingClientRect().height);
   }
 
-  // The bar is fixed, so it does not take space in the page. While it is
-  // open, add its height (which already includes the iOS safe area) to the
-  // body's existing bottom padding. Content can then scroll clear of it.
+  // The bar sits in normal flow under a viewport-sized column, so the page
+  // scrolls in the space above it and the bar cannot paint over a button.
+  // Fixed widgets (player, chat) still need the bar's height as an offset.
+  function mountScroller() {
+    if (document.getElementById('ser-consent-scroll')) return;
+    var banner = document.getElementById('ser-consent');
+    var body = document.body;
+    var scroller = document.createElement('div');
+    scroller.id = 'ser-consent-scroll';
+    var cs = window.getComputedStyle(body);
+    // Keep the page's own padding inside the scroller so the bar can sit
+    // edge to edge. The padding still scrolls away with the content.
+    scroller.style.paddingTop = cs.paddingTop;
+    scroller.style.paddingRight = cs.paddingRight;
+    scroller.style.paddingBottom = cs.paddingBottom;
+    scroller.style.paddingLeft = cs.paddingLeft;
+    if (cs.display === 'flex' || cs.display === 'inline-flex') {
+      scroller.style.display = 'flex';
+      scroller.style.flexDirection = cs.flexDirection;
+      scroller.style.alignItems = cs.alignItems;
+      scroller.style.justifyContent = cs.justifyContent;
+      scroller.style.flexWrap = cs.flexWrap;
+    }
+    while (body.firstChild && body.firstChild !== banner) {
+      scroller.appendChild(body.firstChild);
+    }
+    body.insertBefore(scroller, banner);
+  }
+
+  function unmountScroller() {
+    var scroller = document.getElementById('ser-consent-scroll');
+    if (!scroller || !scroller.parentNode) return;
+    var parent = scroller.parentNode;
+    while (scroller.firstChild) parent.insertBefore(scroller.firstChild, scroller);
+    parent.removeChild(scroller);
+  }
+
+  function clearArtworkFit() {
+    var wrap = document.querySelector('.artwork-wrap');
+    var img = wrap && wrap.querySelector('.artwork');
+    if (wrap) {
+      wrap.style.width = '';
+      wrap.style.height = '';
+      wrap.style.maxWidth = '';
+      wrap.style.flex = '';
+      wrap.style.overflow = '';
+    }
+    if (img) {
+      img.style.width = '';
+      img.style.height = '';
+      img.style.aspectRatio = '';
+    }
+  }
+
+  function sizeArtwork(wrap, img, px) {
+    wrap.style.width = px + 'px';
+    wrap.style.height = px + 'px';
+    wrap.style.maxWidth = '100%';
+    wrap.style.flex = '0 0 auto';
+    wrap.style.overflow = 'hidden';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.aspectRatio = 'auto';
+  }
+
+  // Release pages are built as one screen. If a platform button still meets
+  // the bar, shorten the cover — not the buttons — so the row sits above it.
+  // On a tall phone the cover usually stays full size. On a short phone, or
+  // a release with six links, it shrinks only as far as it needs to.
+  function fitReleaseAboveBar() {
+    clearArtworkFit();
+    var scroller = document.getElementById('ser-consent-scroll');
+    var wrap = document.querySelector('.artwork-wrap');
+    var img = wrap && wrap.querySelector('.artwork');
+    var buttons = document.querySelectorAll('.platforms > a.platform-btn');
+    if (!scroller || !img || !buttons.length) return;
+    var edge = scroller.getBoundingClientRect().bottom;
+    var limit = edge - 8;
+    var last = buttons[buttons.length - 1].getBoundingClientRect();
+    var current = img.getBoundingClientRect().height;
+    var phone = window.innerWidth <= 720;
+    var minH = phone ? 200 : Math.round(current * 0.85);
+    if (phone && last.bottom > limit) {
+      var fitted = Math.max(minH, Math.floor(current - (last.bottom - limit)));
+      if (fitted < current - 1) sizeArtwork(wrap, img, fitted);
+    }
+    var sliced = null;
+    for (var i = 0; i < buttons.length; i++) {
+      var rect = buttons[i].getBoundingClientRect();
+      if (rect.top < limit && rect.bottom > edge + 0.5) {
+        sliced = rect;
+        break;
+      }
+    }
+    if (!sliced) return;
+    if (edge - sliced.top < sliced.height * 0.45) return;
+    var h = img.getBoundingClientRect().height;
+    var next = Math.max(minH, Math.floor(h - (sliced.bottom - limit)));
+    if (next < h - 1) sizeArtwork(wrap, img, next);
+  }
+
   function applyPageOffset() {
     var height = measuredBarHeight();
     if (!height) return;
     document.documentElement.style.setProperty('--ser-consent-h', height + 'px');
+    mountScroller();
     document.documentElement.classList.add('ser-consent-open');
-    if (!document.body.hasAttribute('data-ser-consent-pad')) {
-      var basePx = parseFloat(window.getComputedStyle(document.body).paddingBottom);
-      if (isNaN(basePx)) basePx = 0;
-      document.body.setAttribute('data-ser-consent-pad', String(basePx));
-    }
-    var basePad = parseFloat(document.body.getAttribute('data-ser-consent-pad')) || 0;
-    document.body.style.paddingBottom = (basePad + height) + 'px';
+    fitReleaseAboveBar();
   }
 
   function clearPageOffset() {
+    clearArtworkFit();
+    unmountScroller();
     document.documentElement.classList.remove('ser-consent-open');
     document.documentElement.style.removeProperty('--ser-consent-h');
-    if (document.body.hasAttribute('data-ser-consent-pad')) {
-      document.body.style.paddingBottom = '';
-      document.body.removeAttribute('data-ser-consent-pad');
-    }
     if (consentObserver) {
       consentObserver.disconnect();
       consentObserver = null;
@@ -233,25 +324,35 @@
     var style = document.createElement('style');
     style.id = 'ser-consent-style';
     style.textContent = [
-      'html.ser-consent-open{scroll-padding-bottom:var(--ser-consent-h,48px);}',
+      'html.ser-consent-open{height:100vh;height:100dvh;overflow:hidden;}',
+      'html.ser-consent-open body{',
+      'display:flex !important;flex-direction:column !important;',
+      'align-items:stretch !important;justify-content:flex-start !important;',
+      'box-sizing:border-box !important;',
+      'height:100% !important;max-height:100% !important;min-height:0 !important;',
+      'overflow:hidden !important;padding:0 !important;',
+      '}',
+      '#ser-consent-scroll{flex:1 1 auto;min-height:0;width:100%;',
+      'overflow-x:hidden;overflow-y:auto;box-sizing:border-box;}',
       '#ser-consent{',
-      'position:fixed;z-index:5000;left:0;right:0;bottom:0;',
-      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;',
-      'gap:8px 14px;box-sizing:border-box;margin:0;',
-      'padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));',
+      'position:relative;z-index:5000;flex:0 0 auto;width:100%;',
+      'display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;',
+      'gap:8px;box-sizing:border-box;margin:0;',
+      'padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));',
       'color:#fff;font-family:\'DM Sans\',system-ui,sans-serif;',
       'background:rgba(8,10,14,0.96);',
       'border-top:1px solid rgba(255,255,255,0.16);',
       '}',
-      '#ser-consent p{margin:0;font-size:13px;line-height:1.35;font-weight:400;',
-      'color:rgba(255,255,255,0.92);text-align:center;}',
-      '#ser-consent .ser-consent-actions{display:flex;align-items:stretch;gap:8px;flex:0 0 auto;}',
+      '#ser-consent p{margin:0;flex:0 1 auto;min-width:0;text-align:center;',
+      'font-size:13px;line-height:1.3;font-weight:400;',
+      'color:rgba(255,255,255,0.92);}',
+      '#ser-consent .ser-consent-actions{display:flex;align-items:stretch;gap:6px;flex:0 0 auto;}',
       '#ser-consent button{',
-      'flex:1 1 0;appearance:none;-webkit-appearance:none;cursor:pointer;',
+      'flex:0 0 auto;appearance:none;-webkit-appearance:none;cursor:pointer;',
       'font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0.02em;line-height:1;',
-      'color:#fff;background:transparent;',
+      'color:#fff;background:transparent;white-space:nowrap;',
       'border:1px solid rgba(255,255,255,0.45);border-radius:999px;',
-      'min-width:104px;width:104px;min-height:32px;padding:7px 12px;box-sizing:border-box;',
+      'width:5.6rem;min-height:30px;padding:6px 8px;box-sizing:border-box;',
       '}',
       '#ser-consent button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.72);}',
       '#ser-consent button:focus-visible{outline:2px solid #fff;outline-offset:2px;}',
@@ -262,11 +363,13 @@
       'bottom:calc(12px + var(--ser-consent-h,44px));}',
       'html.ser-consent-open .chat-window{',
       'bottom:calc(76px + var(--ser-consent-h,44px));}',
+      'html.ser-consent-open #auth-screen{min-height:100%;}',
       '@media (max-width:720px){',
-      '#ser-consent{gap:6px 8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));}',
-      '#ser-consent p{flex:1 1 100%;font-size:12px;}',
-      '#ser-consent .ser-consent-actions{justify-content:center;}',
-      '#ser-consent button{font-size:12px;min-height:30px;padding:6px 12px;}',
+      '#ser-consent{gap:6px;padding:5px 10px calc(5px + env(safe-area-inset-bottom,0px));}',
+      '#ser-consent p{font-size:12px;line-height:1.25;}',
+      '#ser-consent button{width:5.15rem;min-height:28px;padding:5px 6px;}',
+      'html.ser-consent-open .artwork-wrap + .info{padding-top:8px;padding-bottom:2px;}',
+      'html.ser-consent-open .platforms{padding-top:10px;padding-bottom:8px;gap:8px;}',
       '}',
       '@media (prefers-reduced-motion:reduce){#ser-consent button:active{transform:none;}}'
     ].join('');
