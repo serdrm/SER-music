@@ -176,9 +176,49 @@
     document.addEventListener('click', onPlatformClick, true);
   }
 
+  var consentObserver = null;
+
+  function measuredBarHeight() {
+    var banner = document.getElementById('ser-consent');
+    if (!banner) return 0;
+    return Math.ceil(banner.getBoundingClientRect().height);
+  }
+
+  // The bar is fixed, so it does not take space in the page. While it is
+  // open, add its height (which already includes the iOS safe area) to the
+  // body's existing bottom padding. Content can then scroll clear of it.
+  function applyPageOffset() {
+    var height = measuredBarHeight();
+    if (!height) return;
+    document.documentElement.style.setProperty('--ser-consent-h', height + 'px');
+    document.documentElement.classList.add('ser-consent-open');
+    if (!document.body.hasAttribute('data-ser-consent-pad')) {
+      var basePx = parseFloat(window.getComputedStyle(document.body).paddingBottom);
+      if (isNaN(basePx)) basePx = 0;
+      document.body.setAttribute('data-ser-consent-pad', String(basePx));
+    }
+    var basePad = parseFloat(document.body.getAttribute('data-ser-consent-pad')) || 0;
+    document.body.style.paddingBottom = (basePad + height) + 'px';
+  }
+
+  function clearPageOffset() {
+    document.documentElement.classList.remove('ser-consent-open');
+    document.documentElement.style.removeProperty('--ser-consent-h');
+    if (document.body.hasAttribute('data-ser-consent-pad')) {
+      document.body.style.paddingBottom = '';
+      document.body.removeAttribute('data-ser-consent-pad');
+    }
+    if (consentObserver) {
+      consentObserver.disconnect();
+      consentObserver = null;
+    }
+    window.removeEventListener('resize', applyPageOffset);
+  }
+
   function hideBanner() {
     var banner = document.getElementById('ser-consent');
     if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    clearPageOffset();
   }
 
   function choose(value) {
@@ -191,48 +231,53 @@
     if (document.getElementById('ser-consent')) return;
 
     var style = document.createElement('style');
+    style.id = 'ser-consent-style';
     style.textContent = [
+      'html.ser-consent-open{scroll-padding-bottom:var(--ser-consent-h,48px);}',
       '#ser-consent{',
-      'position:fixed;z-index:5000;left:50%;transform:translateX(-50%);',
-      'bottom:calc(14px + env(safe-area-inset-bottom,0px));',
-      'width:min(420px,calc(100% - 24px));',
-      'display:flex;flex-direction:column;gap:12px;',
-      'padding:14px 14px 12px;border-radius:16px;color:#fff;',
-      "font-family:'DM Sans',sans-serif;",
-      'background-color:rgba(9,11,16,0.78);',
-      'background-image:linear-gradient(180deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0.1) 38%,rgba(255,255,255,0.02) 100%);',
-      'border:1px solid rgba(255,255,255,0.34);border-top-color:rgba(255,255,255,0.78);',
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -1px 0 rgba(255,255,255,0.08),0 8px 22px rgba(0,0,0,0.35);',
-      '-webkit-backdrop-filter:blur(18px) saturate(1.65);backdrop-filter:blur(18px) saturate(1.65);',
+      'position:fixed;z-index:5000;left:0;right:0;bottom:0;',
+      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;',
+      'gap:8px 14px;box-sizing:border-box;margin:0;',
+      'padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));',
+      'color:#fff;font-family:\'DM Sans\',system-ui,sans-serif;',
+      'background:rgba(8,10,14,0.96);',
+      'border-top:1px solid rgba(255,255,255,0.16);',
       '}',
-      '#ser-consent p{margin:0;font-size:13px;line-height:1.45;font-weight:500;color:#fff;',
-      'text-shadow:0 1px 1px rgba(0,0,0,0.78);}',
-      '#ser-consent .ser-consent-actions{display:flex;gap:8px;}',
+      '#ser-consent p{margin:0;font-size:13px;line-height:1.35;font-weight:400;',
+      'color:rgba(255,255,255,0.92);text-align:center;}',
+      '#ser-consent .ser-consent-actions{display:flex;align-items:stretch;gap:8px;flex:0 0 auto;}',
       '#ser-consent button{',
-      'flex:1;appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;',
-      'letter-spacing:0.02em;color:#fff;padding:10px 12px;border-radius:12px;',
-      'background-color:rgba(9,11,16,0.58);',
-      'background-image:linear-gradient(180deg,rgba(255,255,255,0.28) 0%,rgba(255,255,255,0.06) 42%,rgba(255,255,255,0.02) 100%);',
-      'border:1px solid rgba(255,255,255,0.34);border-top-color:rgba(255,255,255,0.72);',
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.45),0 6px 16px rgba(0,0,0,0.28);',
+      'flex:1 1 0;appearance:none;-webkit-appearance:none;cursor:pointer;',
+      'font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0.02em;line-height:1;',
+      'color:#fff;background:transparent;',
+      'border:1px solid rgba(255,255,255,0.45);border-radius:999px;',
+      'min-width:104px;width:104px;min-height:32px;padding:7px 12px;box-sizing:border-box;',
       '}',
-      '#ser-consent button:hover{border-color:rgba(255,255,255,0.6);}',
+      '#ser-consent button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.72);}',
       '#ser-consent button:focus-visible{outline:2px solid #fff;outline-offset:2px;}',
       '#ser-consent button:active{transform:scale(0.98);}',
-      'body:has(.chat-fab) #ser-consent,body:has(.sticky-player) #ser-consent{',
-      'bottom:calc(128px + env(safe-area-inset-bottom,0px));}',
-      '@media (prefers-reduced-motion:reduce){#ser-consent button:active{transform:none;}}',
-      '@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){',
-      '#ser-consent{background-color:rgba(16,18,24,0.96);}}'
+      'html.ser-consent-open .chat-fab,',
+      'html.ser-consent-open .player-reopen-btn,',
+      'html.ser-consent-open .sticky-player{',
+      'bottom:calc(12px + var(--ser-consent-h,44px));}',
+      'html.ser-consent-open .chat-window{',
+      'bottom:calc(76px + var(--ser-consent-h,44px));}',
+      '@media (max-width:720px){',
+      '#ser-consent{gap:6px 8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));}',
+      '#ser-consent p{flex:1 1 100%;font-size:12px;}',
+      '#ser-consent .ser-consent-actions{justify-content:center;}',
+      '#ser-consent button{font-size:12px;min-height:30px;padding:6px 12px;}',
+      '}',
+      '@media (prefers-reduced-motion:reduce){#ser-consent button:active{transform:none;}}'
     ].join('');
     document.head.appendChild(style);
 
     var banner = document.createElement('div');
     banner.id = 'ser-consent';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Cookies');
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML =
-      '<p>Usamos una cookie de Meta para medir las visitas y optimizar los anuncios. No se carga nada hasta que aceptes.</p>' +
+      '<p>Usamos cookies de Meta para medir visitas.</p>' +
       '<div class="ser-consent-actions">' +
       '<button type="button" data-choice="rejected">Rechazar</button>' +
       '<button type="button" data-choice="accepted">Aceptar</button>' +
@@ -243,6 +288,12 @@
       choose(button.getAttribute('data-choice'));
     });
     document.body.appendChild(banner);
+    applyPageOffset();
+    if (window.ResizeObserver) {
+      consentObserver = new ResizeObserver(applyPageOffset);
+      consentObserver.observe(banner);
+    }
+    window.addEventListener('resize', applyPageOffset);
   }
 
   function boot() {
