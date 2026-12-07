@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Muro — SER</title>
+  <meta name="description" content="Deja tu marca sobre la portada de CICLOS. Para fijarla, confirma tu correo." />
+  <link rel="canonical" href="https://www.ser-music.com/muro" />
+  <meta property="og:title" content="Muro — SER" />
+  <meta property="og:description" content="Dibuja sobre CICLOS. Lo que se aprueba se queda." />
+  <meta property="og:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/meta-pixel.js"></script>
+  <script src="/assets/muro-dibujo.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #020C12; color: #F5E8C8; font-family: 'DM Sans', sans-serif; }
+    body { overflow: hidden; }
+    .app { height: 100dvh; display: flex; flex-direction: column; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 14px 8px; flex: none;
+    }
+    .marca { text-decoration: none; color: inherit; }
+    .marca b {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 28px; letter-spacing: 0.04em; font-weight: 900; line-height: 0.9;
+    }
+    .marca span { display: block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #00B4D8; }
+    .inicio { color: #F5E8C8; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(245,232,200,0.4); }
+    .inicio:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #00B4D8; outline-offset: 3px; }
+    .aviso {
+      margin: 0 14px 8px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(0,180,216,0.14); color: #F5E8C8; font-size: 13px; line-height: 1.45;
+    }
+    .aviso[hidden] { display: none; }
+    .stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 4px 12px 8px; }
+    .board {
+      position: relative; width: min(100%, 100%); aspect-ratio: 1;
+      max-height: 100%; max-width: 100%;
+      border-radius: 16px; overflow: hidden;
+      background: #111 url('https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2') center/cover no-repeat;
+      touch-action: none; box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .board canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    #publico { pointer-events: none; }
+    #mio { cursor: crosshair; }
+    .board.reportando #mio { cursor: cell; }
+    .bar {
+      flex: none; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(2,12,18,0.92); border-top: 1px solid rgba(245,232,200,0.12);
+    }
+    .swatches, .sizes { display: flex; gap: 6px; }
+    .swatch, .size, .tool, .pin {
+      border: 1px solid rgba(245,232,200,0.25); background: transparent; color: #F5E8C8;
+      font: inherit; border-radius: 999px; min-height: 40px; min-width: 40px;
+      cursor: pointer;
+    }
+    .swatch { width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; border-radius: 50%; }
+    .swatch[aria-pressed="true"], .size[aria-pressed="true"], .tool[aria-pressed="true"] {
+      outline: 2px solid #F5E8C8; outline-offset: 2px;
+    }
+    .size, .tool { padding: 0 12px; font-size: 13px; }
+    .pin {
+      margin-left: auto; background: #F5E8C8; color: #111; font-weight: 650; padding: 0 16px;
+    }
+    .pin:disabled { opacity: 0.4; cursor: default; }
+    .velo {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 20;
+      display: grid; place-items: end center; padding: 12px;
+    }
+    .velo[hidden] { display: none; }
+    .dialogo {
+      width: min(460px, 100%); background: #071520; color: #F5E8C8;
+      border-radius: 18px 18px 12px 12px; padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+      border: 1px solid rgba(245,232,200,0.16);
+    }
+    .dialogo h2 { font-family: 'Big Shoulders Display', sans-serif; font-size: 34px; margin: 0 0 8px; letter-spacing: 0.03em; }
+    .dialogo p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #e6d7bd; }
+    label.campo { display: block; font-size: 13px; margin-bottom: 8px; }
+    input[type="email"], textarea {
+      width: 100%; margin-top: 6px; padding: 12px 12px; border-radius: 12px;
+      border: 1px solid rgba(245,232,200,0.25); background: #020C12; color: #F5E8C8; font: inherit;
+    }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; margin: 12px 0; }
+    .check input { margin-top: 3px; width: 18px; height: 18px; accent-color: #00B4D8; flex: none; }
+    .check a { color: #7ee7f7; }
+    .acciones { display: flex; gap: 8px; justify-content: flex-end; }
+    .acciones button { border-radius: 999px; min-height: 42px; padding: 0 14px; font: inherit; cursor: pointer; }
+    .secundario { background: transparent; color: #F5E8C8; border: 1px solid rgba(245,232,200,0.3); }
+    .primario { background: #00B4D8; color: #041014; border: 0; font-weight: 700; }
+    .error { color: #ffb4b4; font-size: 13px; min-height: 1.2em; margin: 0 0 8px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    html.ser-consent-open #ser-consent-scroll { display: flex; flex-direction: column; }
+    html.ser-consent-open .app { flex: 1 1 auto; height: auto; min-height: 0; max-height: 100%; }
+    @media (min-width: 720px) {
+      .velo { place-items: center; }
+      .dialogo { border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+        <a class="marca" href="/"><b>SER</b><span>dibuja sobre CICLOS</span></a>
+      <a class="inicio" href="/">inicio</a>
+    </header>
+    <p class="aviso" id="aviso" hidden></p>
+    <div class="stage">
+      <div class="board" id="board">
+        <canvas id="publico" aria-hidden="true"></canvas>
+        <canvas id="mio" aria-label="Zona para dibujar sobre la portada de CICLOS"></canvas>
+      </div>
+    </div>
+    <div class="bar" role="toolbar" aria-label="Pinceles">
+      <div class="swatches" id="colores"></div>
+      <div class="sizes" id="grosor"></div>
+      <button type="button" class="tool" id="deshacer">Deshacer</button>
+      <button type="button" class="tool" id="borrar">Borrar</button>
+      <button type="button" class="tool" id="reportar" aria-pressed="false">Reportar</button>
+      <button type="button" class="pin" id="fijar" disabled>Fijar</button>
+    </div>
+  </div>
+  <p class="sr" id="estado" role="status" aria-live="polite"></p>
+
+  <div class="velo" id="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo" id="dialogo">
+      <h2 id="dlg-titulo">Fija tu dibujo</h2>
+      <p id="dlg-texto">Para publicarlo hace falta tu correo y un sí. Te llega un enlace para confirmar; después lo reviso y, si entra, se queda en el muro con las demás marcas.</p>
+      <form id="form-fijar">
+        <label class="campo">Correo
+          <input type="email" name="email" id="email" required autocomplete="email" maxlength="254" placeholder="tu@email.com" />
+        </label>
+        <label class="check">
+          <input type="checkbox" name="consentimiento" id="consentimiento" value="1" required />
+          <span>Acepto que uséis mi correo para fijar el dibujo y enviarme novedades de SER. <a href="/privacidad">Privacidad</a>.</span>
+        </label>
+        <p class="error" id="error"></p>
+        <div class="acciones">
+          <button type="button" class="secundario" id="cerrar">Cancelar</button>
+          <button type="submit" class="primario" id="enviar">Enviar confirmación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="velo" id="velo-reporte" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="rep-titulo">
+      <h2 id="rep-titulo">Reportar esta marca</h2>
+      <p>Se aparta del muro si llega a tres reportes, hasta que la revise.</p>
+      <form id="form-reporte">
+        <label class="campo">Motivo, si quieres
+          <textarea id="motivo" name="motivo" rows="3" maxlength="280" placeholder="Qué ves que no debería estar"></textarea>
+        </label>
+        <p class="error" id="error-reporte"></p>
+        <div class="acciones">
+          <button type="button" class="secundario" id="cerrar-reporte">Cancelar</button>
+          <button type="submit" class="primario">Enviar reporte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var MD = window.MuroDibujo;
+    var color = MD.COLORES[0];
+    var grosor = MD.GROSORES[1].w;
+    var mios = [];
+    var trazo = null;
+    var publicos = [];
+    var reportando = false;
+    var reporteId = null;
+    var publico = document.getElementById('publico');
+    var mio = document.getElementById('mio');
+    var board = document.getElementById('board');
+
+    function decir(texto) { document.getElementById('estado').textContent = texto; }
+
+    function pintarUi() {
+      var colores = document.getElementById('colores');
+      var sizes = document.getElementById('grosor');
+      MD.COLORES.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch';
+        b.style.background = c;
+        b.setAttribute('aria-label', 'Color ' + c);
+        b.setAttribute('aria-pressed', c === color ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          color = c;
+          colores.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        });
+        colores.appendChild(b);
+      });
+      MD.GROSORES.forEach(function (g) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'size';
+        b.textContent = g.label;
+        b.setAttribute('aria-pressed', g.w === grosor ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          grosor = g.w;
+          sizes.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        });
+        sizes.appendChild(b);
+      });
+    }
+
+    function redibujar(soloMio) {
+      if (!soloMio) {
+        MD.dibujar(publico, publicos.reduce(function (acc, d) { return acc.concat(d.trazos); }, []));
+      }
+      var visibles = mios.slice();
+      if (trazo && trazo.p.length > 1) visibles = visibles.concat([trazo]);
+      MD.dibujar(mio, visibles);
+      document.getElementById('fijar').disabled = mios.length === 0;
+    }
+
+    function encajar() {
+      var stage = board.parentElement.getBoundingClientRect();
+      var lado = Math.max(160, Math.floor(Math.min(stage.width - 8, stage.height - 8)));
+      board.style.width = lado + 'px';
+      board.style.height = lado + 'px';
+      redibujar();
+    }
+
+    function cercaDe(pt) {
+      var mejor = null;
+      var mejorD = 0.045;
+      publicos.forEach(function (dibujo) {
+        dibujo.trazos.forEach(function (tr) {
+          tr.p.forEach(function (p) {
+            var dx = p[0] - pt[0];
+            var dy = p[1] - pt[1];
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mejorD) { mejorD = dist; mejor = dibujo.id; }
+          });
+        });
+      });
+      return mejor;
+    }
+
+    mio.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var pt = MD.punto(mio, e);
+      if (reportando) {
+        reporteId = cercaDe(pt);
+        if (!reporteId) { decir('No hay una marca ahí.'); return; }
+        document.getElementById('error-reporte').textContent = '';
+        document.getElementById('velo-reporte').hidden = false;
+        document.getElementById('motivo').focus();
+        return;
+      }
+      if (mios.length >= 60) { decir('Ya hay muchos trazos. Fíjalo o borra alguno.'); return; }
+      trazo = { c: color, w: grosor, p: [pt] };
+      mio.setPointerCapture(e.pointerId);
+    });
+    mio.addEventListener('pointermove', function (e) {
+      if (!trazo) return;
+      var pt = MD.punto(mio, e);
+      var prev = trazo.p[trazo.p.length - 1];
+      var dx = pt[0] - prev[0], dy = pt[1] - prev[1];
+      if (dx * dx + dy * dy < 0.000004) return;
+      if (trazo.p.length >= 350) return;
+      trazo.p.push(pt);
+      redibujar(true);
+    });
+    function cerrarTrazo() {
+      if (!trazo) return;
+      if (trazo.p.length >= 2) mios.push(trazo);
+      trazo = null;
+      redibujar();
+      decir(mios.length ? 'Trazo listo.' : '');
+    }
+    mio.addEventListener('pointerup', cerrarTrazo);
+    mio.addEventListener('pointercancel', cerrarTrazo);
+
+    document.getElementById('deshacer').addEventListener('click', function () {
+      mios.pop();
+      redibujar();
+    });
+    document.getElementById('borrar').addEventListener('click', function () {
+      mios = [];
+      trazo = null;
+      redibujar();
+      decir('Tu dibujo se borró. Las marcas de los demás siguen.');
+    });
+    document.getElementById('reportar').addEventListener('click', function () {
+      reportando = !reportando;
+      this.setAttribute('aria-pressed', reportando ? 'true' : 'false');
+      board.classList.toggle('reportando', reportando);
+      decir(reportando ? 'Toca una marca de otra persona para reportarla.' : 'Ya puedes dibujar.');
+    });
+
+    function abrirFijar() {
+      if (!mios.length) return;
+      document.getElementById('error').textContent = '';
+      document.getElementById('velo').hidden = false;
+      document.getElementById('email').focus();
+    }
+    function cerrarFijar() {
+      document.getElementById('velo').hidden = true;
+    }
+    document.getElementById('fijar').addEventListener('click', abrirFijar);
+    document.getElementById('cerrar').addEventListener('click', cerrarFijar);
+    document.getElementById('velo').addEventListener('click', function (e) {
+      if (e.target.id === 'velo') cerrarFijar();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { cerrarFijar(); document.getElementById('velo-reporte').hidden = true; }
+    });
+
+    document.getElementById('form-fijar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var ok = document.getElementById('consentimiento').checked;
+      var error = document.getElementById('error');
+      var boton = document.getElementById('enviar');
+      if (!ok) { error.textContent = 'Falta aceptar el uso del correo.'; return; }
+      error.textContent = '';
+      boton.disabled = true;
+      fetch('/api/muro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ trazos: mios, email: email, consentimiento: true })
+      }).then(function (res) { return res.json().then(function (data) { return { res: res, data: data }; }); })
+        .then(function (out) {
+          boton.disabled = false;
+          if (!out.res.ok) {
+            error.textContent = out.data.error || 'No se pudo fijar.';
+            return;
+          }
+          if (window.va) window.va('event', { name: 'muro_pin', data: {} });
+          cerrarFijar();
+          mios = [];
+          redibujar();
+          var aviso = document.getElementById('aviso');
+          aviso.hidden = false;
+          aviso.textContent = 'Revisa tu correo y confirma el enlace. Hasta entonces el dibujo no entra en la cola.';
+          decir(aviso.textContent);
+        })
+        .catch(function () {
+          boton.disabled = false;
+          error.textContent = 'No se pudo enviar. Intenta de nuevo.';
+        });
+    });
+
+    document.getElementById('cerrar-reporte').addEventListener('click', function () {
+      document.getElementById('velo-reporte').hidden = true;
+    });
+    document.getElementById('form-reporte').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var error = document.getElementById('error-reporte');
+      fetch('/api/muro-reportar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: reporteId, motivo: document.getElementById('motivo').value })
+      }).then(function (res) { return res.json().then(function (data) { return { res: res, data: data }; }); })
+        .then(function (out) {
+          if (!out.res.ok) { error.textContent = out.data.error || 'No se pudo enviar.'; return; }
+          document.getElementById('velo-reporte').hidden = true;
+          document.getElementById('motivo').value = '';
+          decir(out.data.oculto ? 'Listo. Esa marca salió del muro hasta que se revise.' : 'Reporte enviado.');
+          if (out.data.oculto) cargar();
+        })
+        .catch(function () { error.textContent = 'No se pudo enviar.'; });
+    });
+
+    function cargar() {
+      fetch('/api/muro', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          publicos = data.dibujos || [];
+          redibujar();
+        })
+        .catch(function () { decir('No se pudieron cargar las marcas de los demás. Puedes dibujar igual.'); });
+    }
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('marca') === 'lista') {
+      var aviso = document.getElementById('aviso');
+      aviso.hidden = false;
+      aviso.textContent = 'Confirmado. Tu dibujo está en revisión. Cuando entre, se verá aquí.';
+      if (window.va) window.va('event', { name: 'subscribe', data: { origin: 'muro' } });
+      history.replaceState({}, '', '/muro');
+    }
+
+    pintarUi();
+    window.addEventListener('resize', encajar);
+    if (window.ResizeObserver) new ResizeObserver(encajar).observe(board.parentElement);
+    encajar();
+    cargar();
+  </script>
+</body>
+</html>

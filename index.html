@@ -922,7 +922,7 @@
     .spotify-open-link:hover { opacity: 1; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-    /* ── SOMOS section ────────────────────────── */
+    /* ── Lista ─────────────────────────────────── */
     .somos-section {
       width: 100%;
       margin-top: 52px;
@@ -1088,6 +1088,7 @@
   })();
   </script>
   <link rel="stylesheet" href="assets/liquid-glass.css" />
+  <link rel="stylesheet" href="assets/readymag.css" />
 </head>
 <body>
 <div class="bg-art"></div>
@@ -1105,14 +1106,64 @@
   </filter>
 </svg>
 <canvas id="space-bg"></canvas>
-<div class="page">
+<section class="rm" aria-label="SER y CICLOS">
+  <div class="rm-hero">
+    <p class="rm-kicker"><span>Barcelona</span><span>Post pop</span><span>CICLOS · 2025</span></p>
+    <div class="rm-titles">
+      <h1 class="rm-ser" id="rm-ser">SER</h1>
+      <p class="rm-ciclos" id="rm-ciclos" aria-hidden="true">CICLOS</p>
+    </div>
+    <p class="rm-sub">Venezuelan flow en tierras Europeas</p>
+    <a class="rm-marca" href="/muro">deja tu marca</a>
 
-  <!-- Header -->
-  <div class="header-wrap">
-    <h1>SER</h1>
-    <p class="meta">Barcelona &nbsp;&middot;&nbsp; Post Pop</p>
-    <p class="tagline">Venezuelan flow en tierras Europeas</p>
+    <figure class="rm-obj" id="obj-foto" style="left:4%;bottom:6%" tabindex="0" aria-label="Foto de SER en Santuari, Barcelona. Foto: Santiago Ruiz. Se puede arrastrar.">
+      <img src="photos/santuari-directo.jpg" alt="" width="720" height="1280" />
+      <figcaption>Santuari · Foto: Santiago Ruiz</figcaption>
+    </figure>
+    <div class="rm-obj rm-obj-sticker" id="obj-sticker" style="right:6%;top:11%" tabindex="0" aria-label="Sticker post pop. Se puede arrastrar.">post<br>pop</div>
+    <div class="rm-obj rm-obj-ticket" id="obj-ticket" style="right:7%;bottom:14%" tabindex="0" aria-label="15 de mayo, Santuari, Barcelona. Se puede arrastrar.">
+      <b>15 mayo</b>
+      <span>Santuari · Barcelona</span>
+    </div>
   </div>
+
+  <figure class="rm-cover">
+    <img src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" alt="Portada de CICLOS" width="640" height="640" />
+    <a class="rm-hot" style="--x:16%;--y:18%" href="/falta-poco">
+      <span class="rm-dot" aria-hidden="true"></span>
+      <span class="rm-tip"><b>NENX</b><small>Falta poco</small></span>
+    </a>
+    <a class="rm-hot" style="--x:84%;--y:32%" href="/no-hice-nada">
+      <span class="rm-dot" aria-hidden="true"></span>
+      <span class="rm-tip"><b>Amigo Bueno</b><small>No hice nada</small></span>
+    </a>
+    <a class="rm-hot" style="--x:22%;--y:78%" href="/falta-poco">
+      <span class="rm-dot" aria-hidden="true"></span>
+      <span class="rm-tip"><b>«falta poco»</b><small>una línea del disco</small></span>
+    </a>
+    <a class="rm-hot" style="--x:78%;--y:86%" href="https://open.spotify.com/album/5cK8pggREbBChbcaT2VK1F" target="_blank" rel="noopener noreferrer">
+      <span class="rm-dot" aria-hidden="true"></span>
+      <span class="rm-tip"><b>Spotify</b><small>escuchar CICLOS</small></span>
+    </a>
+  </figure>
+
+  <section class="rm-songs" aria-labelledby="rm-songs-title">
+    <h2 id="rm-songs-title">CICLOS</h2>
+    <ol>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','0z6IAxxe30iRMPWsVTZMvt', this)"><span class="rm-num">01</span><span class="track-title">Falta poco</span><span class="rm-with">NENX</span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','4UdEnufC9yGuMzUsRRGGNf', this)"><span class="rm-num">02</span><span class="track-title">Pido</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','0THOtX43hmAgXq9rph5zBK', this)"><span class="rm-num">03</span><span class="track-title">Contigo</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','6gMzXpdQIB3M25RyFDxJSL', this)"><span class="rm-num">04</span><span class="track-title">No hice nada</span><span class="rm-with">Amigo Bueno</span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','04nlbrpYa31qEAuMHOi1nb', this)"><span class="rm-num">05</span><span class="track-title">Hoy</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','7D1gz5752RjlV4uhLAqYFY', this)"><span class="rm-num">06</span><span class="track-title">Yo quisiera</span><span class="rm-with">NENX</span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','7Dgm8Joje35WiV9NmqZQgX', this)"><span class="rm-num">07</span><span class="track-title">¿Qué quieres de mí?</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','3Dc0QFgcIJMwpdk7joyI2x', this)"><span class="rm-num">08</span><span class="track-title">Sigo ahí</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','6RgLNq89uqJXg6op0533jN', this)"><span class="rm-num">09</span><span class="track-title">Te perdí</span><span class="rm-with"></span></button></li>
+      <li><button type="button" class="rm-song" onclick="toggleSpotify('track','77OBQdhZbdRRtIWrchoaOK', this)"><span class="rm-num">10</span><span class="track-title">Déjame</span><span class="rm-with">NENX</span></button></li>
+    </ol>
+  </section>
+</section>
+<div class="page">
 
   <!-- Links -->
   <div class="links-row">
@@ -1179,6 +1230,7 @@
     <button class="ctab" data-tab="shows" onclick="switchTab('shows')">Shows</button>
     
     <button class="ctab" onclick="toggleAccordion('acc-discog')">Música</button>
+    <a class="ctab" href="/muro">Muro</a>
     <button class="ctab" onclick="toggleAccordion('acc-videos')">Videos</button>
     <button class="ctab prensa-btn" data-tab="prensa" onclick="switchTab('prensa')">Prensa</button>
     <a class="ctab" href="https://bandcamp.com/ser2026" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Tienda</a>
@@ -1186,7 +1238,7 @@
 
   <div class="ctab-panel" id="panel-prensa">
     <div class="bio-block">
-      <p>Sergio Romero es un músico y productor venezolano afincado en Barcelona. Conocido como <strong>SER</strong>, graba y produce sus propias canciones, combinando indie pop, R&amp;B y soul latino en un sonido que él mismo define como post pop. Antes de SER, fue baterista de <strong>Los Colores</strong>, banda alternativa venezolana reconocida entre las Top 10 Young Latin Promises de Billboard en 2013 y con actuaciones en el Teatro Teresa Carreño de Caracas.</p>
+      <p>Sergio Romero es un músico y productor venezolano afincado en Barcelona. Conocido como <strong>SER</strong>, graba y produce sus propias canciones, combinando indie pop, R&amp;B y soul latino en un sonido que él mismo define como post pop.</p>
       <p>En 2025 lanzó <strong>CICLOS</strong>, su primer álbum de diez canciones, construido alrededor de historias reales sobre el amor, la parálisis y el tiempo. En vivo, SER se convierte en <strong>SOMOS</strong> — junto a <a href="https://instagram.com/genn_di_luca" target="_blank" rel="noopener">Gennaro Di Luca</a> y <a href="https://instagram.com/david.rojasd" target="_blank" rel="noopener">David Rojas</a>, el proyecto cobra una nueva dimensión sobre el escenario. El 15 de mayo de 2026 celebró su primer show en Santuari Barcelona — batería, voz, guitarra y bajo, aforo íntimo, sala llena. SER sigue adelante.</p>
     </div>
     <div class="epk-panel">
@@ -1445,23 +1497,29 @@
   </div><!-- end accordion videos -->
 
 
-  <!-- SOMOS section -->
+  <!-- Lista -->
   <div class="somos-section">
-    <p class="somos-title">Soy SER, pero juntos SOMOS.</p>
-    <p class="somos-copy">Únete a la comunidad. Sé el primero en saber sobre nuevas canciones, fechas y todo lo que viene.</p>
+    <p class="somos-title">CICLOS</p>
+    <p class="somos-copy">Deja tu correo y te aviso de canciones, fechas y lo que venga con SER.</p>
 
     <form class="somos-form" id="somos-form"
           action="https://formspree.io/f/xykabnza"
           method="POST"
           onsubmit="handleSomos(event)">
-      <input class="somos-input" type="email" name="email"
-             placeholder="tu@email.com" required />
-      <button class="somos-submit" type="submit">Entrar</button>
+      <div class="somos-row">
+        <input class="somos-input" type="email" name="email"
+               placeholder="tu@email.com" required autocomplete="email" />
+        <button class="somos-submit" type="submit">Entrar</button>
+      </div>
+      <label class="somos-consent">
+        <input type="checkbox" name="consentimiento" value="1" required />
+        <span>Acepto que uséis mi correo para enviarme novedades de SER. <a href="/privacidad">Privacidad</a>.</span>
+      </label>
     </form>
     <p class="somos-error" id="somos-error" style="display:none"></p>
 
     <div class="somos-thanks" id="somos-thanks">
-      <p class="somos-copy" id="somos-thanks-msg" style="margin:0">¡Bienvenido a SOMOS! 🙌</p>
+      <p class="somos-copy" id="somos-thanks-msg" style="margin:0">Listo. Te escribo cuando haya novedades de CICLOS.</p>
       <div class="somos-ctas">
         <a class="somos-cta" href="https://www.youtube.com/@unsergioromero?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2s-.3-1.8-1.1-2.6c-1-1.1-2.2-1.1-2.7-1.2C16.8 2.2 12 2.2 12 2.2s-4.8 0-7.7.2c-.5.1-1.7.1-2.7 1.2C.8 4.4.5 6.2.5 6.2S.2 8.3.2 10.4v1.9c0 2.1.3 4.2.3 4.2s.3 1.8 1.1 2.6c1 1.1 2.4 1 3 1.1C6.8 20.4 12 20.4 12 20.4s4.8 0 7.7-.2c.5-.1 1.7-.1 2.7-1.2.8-.8 1.1-2.6 1.1-2.6s.3-2.1.3-4.2v-1.9c0-2.1-.3-4.2-.3-4.2zM9.7 14.7V8.7l6.5 3-6.5 3z"/></svg>
@@ -1729,8 +1787,8 @@ function handleSomos(e) {
 
     if (res.ok) {
       gracias(json.nuevo === false
-        ? 'Ya estabas en SOMOS con este correo 🙌'
-        : '¡Bienvenido a SOMOS! 🙌');
+        ? 'Este correo ya estaba en la lista.'
+        : 'Listo. Te escribo cuando haya novedades de CICLOS.');
       return;
     }
 
@@ -1744,7 +1802,7 @@ function handleSomos(e) {
       method: 'POST',
       body: data,
       headers: { 'Accept': 'application/json' }
-    }).then(() => gracias('¡Bienvenido a SOMOS! 🙌'))
+    }).then(() => gracias('Listo. Te escribo cuando haya novedades de CICLOS.'))
       .catch(() => mostrarError('No se pudo enviar. Intenta de nuevo en un momento.'));
   });
 }
@@ -2089,10 +2147,11 @@ function toggleAccordion(id) {
     };
   }
 
-  // Alta en la lista SOMOS
+  // Alta en la lista de SER
   var somosForm = document.getElementById('somos-form');
   if (somosForm) somosForm.addEventListener('submit', function(){ track('subscribe', {}); });
 })();
 </script>
+<script src="assets/readymag.js"></script>
 </body>
 </html>

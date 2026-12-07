@@ -218,6 +218,21 @@
   }
 </style>
   <link rel="stylesheet" href="../assets/liquid-glass.css" />
+  <script src="/assets/muro-dibujo.js"></script>
+  <style>
+    .muro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .muro-item { background: #0d0d0d; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .muro-board { position: relative; aspect-ratio: 1; background: #111 url('https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2') center/cover; }
+    .muro-board canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .muro-meta { padding: 10px 12px 12px; font-size: 12px; color: var(--ink-2); }
+    .muro-meta b { color: var(--ink); font-weight: 600; }
+    .muro-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-reject {
+      padding: 8px 14px; font-size: 13px; font-family: inherit; cursor: pointer;
+      background: transparent; color: #e66767; border: 1px solid rgba(230,103,103,.5); border-radius: 8px;
+    }
+    .badge { display: inline-block; margin-left: 6px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #e6c36a; }
+  </style>
   <script defer src="/assets/meta-pixel.js"></script>
 </head>
 <body>
@@ -245,7 +260,8 @@
   <nav class="filters saltos" id="saltos" aria-label="Secciones">
     <button type="button" data-goto="redes">Redes</button>
     <button type="button" data-goto="sitio">Sitio web</button>
-    <button type="button" data-goto="subsCard">Lista SOMOS</button>
+    <button type="button" data-goto="subsCard">Suscriptores</button>
+    <button type="button" data-goto="muroCard">Muro</button>
   </nav>
 
   <section id="redes">
@@ -275,7 +291,7 @@
   <div class="card" id="subsCard" style="margin-top:16px">
     <div class="card-head">
       <div>
-        <h2>Lista SOMOS</h2>
+        <h2>Suscriptores</h2>
         <div class="sub" id="subsSub">Correos suscritos desde la web</div>
       </div>
       <div style="display:flex;gap:12px">
@@ -299,6 +315,17 @@
     </div>
 
     <div id="subsList"></div>
+  </div>
+
+  <div class="card" id="muroCard" style="margin-top:16px">
+    <div class="card-head">
+      <div>
+        <h2>Muro</h2>
+        <div class="sub" id="muroSub">Dibujos esperando aprobación</div>
+      </div>
+      <button class="toggle" type="button" onclick="cargarMuro()">Actualizar</button>
+    </div>
+    <div id="muroList"><p class="empty">Entra para ver la cola.</p></div>
   </div>
 </div>
 
@@ -369,6 +396,7 @@ async function cargar(desdeGate) {
   cont.style.opacity = '1';
   cargarRedes();
   cargarSubs();
+  cargarMuro();
 }
 
 /* ---------------- Render ---------------- */
@@ -591,7 +619,7 @@ function linea(id, datos) {
   new ResizeObserver(render).observe(cont);
 }
 
-/* ---------------- Lista SOMOS ---------------- */
+/* ---------------- Suscriptores ---------------- */
 let suscriptores = [];
 
 async function cargarSubs() {
@@ -977,6 +1005,69 @@ el('saltos').addEventListener('click', e => {
   const destino = el(b.dataset.goto);
   if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+/* ---------------- Muro ---------------- */
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+let colaMuro = [];
+
+async function cargarMuro() {
+  const caja = el('muroList');
+  if (!caja) return;
+  caja.innerHTML = '<p class="empty">Cargando la cola…</p>';
+  let res, data;
+  try {
+    res = await fetch('/api/muro-moderar', { headers: { 'x-panel-key': clave } });
+    data = await res.json();
+  } catch (_) {
+    caja.innerHTML = '<p class="empty">No se pudo conectar con el muro.</p>';
+    return;
+  }
+  if (!res.ok) {
+    const extra = data.codigo === 'migracion'
+      ? ' Hay que ejecutar supabase/migrations/20261207143000_muro_dibujos.sql en el proyecto ser-music.'
+      : '';
+    caja.innerHTML = '<p class="empty">' + escHtml(data.error || 'Error') + escHtml(extra) + '</p>';
+    return;
+  }
+  colaMuro = data.dibujos || [];
+  el('muroSub').textContent = colaMuro.length
+    ? colaMuro.length + (colaMuro.length === 1 ? ' dibujo en cola' : ' dibujos en cola')
+    : 'Nada esperando';
+  if (!colaMuro.length) {
+    caja.innerHTML = '<p class="empty">No hay dibujos por revisar.</p>';
+    return;
+  }
+  caja.innerHTML = '<div class="muro-grid">' + colaMuro.map(function (d, i) {
+    const cuando = d.creado_en ? new Date(d.creado_en).toLocaleString('es-ES') : '';
+    const badge = d.estado === 'reportado' ? '<span class="badge">reportado · ' + (d.reportes || 0) + '</span>' : '';
+    return '<article class="muro-item"><div class="muro-board"><canvas data-i="' + i + '"></canvas></div><div class="muro-meta"><b>' + escHtml(d.email) + '</b>' + badge + '<div>' + escHtml(cuando) + '</div><div class="muro-actions"><button type="button" class="btn-primary" onclick="moderar(\'' + d.id + '\',\'aprobar\')">Aprobar</button><button type="button" class="btn-reject" onclick="moderar(\'' + d.id + '\',\'rechazar\')">Rechazar</button></div></div></article>';
+  }).join('') + '</div>';
+  requestAnimationFrame(function () {
+    caja.querySelectorAll('canvas').forEach(function (cv) {
+      const fila = colaMuro[Number(cv.dataset.i)];
+      if (fila && window.MuroDibujo) MuroDibujo.dibujar(cv, fila.trazos);
+    });
+  });
+}
+
+async function moderar(id, accion) {
+  const res = await fetch('/api/muro-moderar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-panel-key': clave },
+    body: JSON.stringify({ id: id, accion: accion }),
+  });
+  const data = await res.json().catch(function () { return {}; });
+  if (!res.ok) {
+    alert(data.error || 'No se pudo actualizar');
+    return;
+  }
+  cargarMuro();
+}
 
 // Si ya hay clave en la sesión, entra directo
 if (clave) cargar(true);
