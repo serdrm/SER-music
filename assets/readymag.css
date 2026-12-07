@@ -314,8 +314,6 @@ h1.rm-ser .rm-letter:nth-child(3) { animation-delay: 0.3s; }
 .rm-with:empty { display: none; }
 
 @media (min-width: 860px) {
-  .rm-songs { grid-template-columns: 160px 1fr; align-items: start; }
-  .rm-songs h2 { position: sticky; top: 28px; }
   .rm-obj img { width: 148px; height: 196px; }
 }
 

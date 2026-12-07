@@ -226,7 +226,7 @@
 
     function encajar() {
       var stage = board.parentElement.getBoundingClientRect();
-      var lado = Math.max(160, Math.floor(Math.min(stage.width - 8, stage.height - 8)));
+      var lado = Math.max(160, Math.floor(Math.min(stage.width - 8, stage.height - 8, window.innerWidth - 24)));
       board.style.width = lado + 'px';
       board.style.height = lado + 'px';
       redibujar();

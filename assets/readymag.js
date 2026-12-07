@@ -40,10 +40,12 @@
 
   document.querySelectorAll('.rm-obj').forEach(function (el) {
     var ox = 0, oy = 0, sx = 0, sy = 0;
+    var hero = document.querySelector('.rm-hero') || document.body;
     function colocar(x, y) {
-      var nx = Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, x));
-      var ny = Math.max(8, Math.min(window.innerHeight - el.offsetHeight - 8, y));
-      el.style.position = 'fixed';
+      var caja = hero.getBoundingClientRect();
+      var nx = Math.max(8, Math.min(hero.clientWidth - el.offsetWidth - 8, x - caja.left));
+      var ny = Math.max(8, Math.min(hero.clientHeight - el.offsetHeight - 8, y - caja.top));
+      el.style.position = 'absolute';
       el.style.left = nx + 'px';
       el.style.top = ny + 'px';
       el.style.right = 'auto';
