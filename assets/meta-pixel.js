@@ -13,6 +13,11 @@
  * Platform buttons already open in a new tab, so the page stays alive and
  * the pixel can finish the request. If a button ever navigates this tab,
  * the click is held briefly so the hit is not cancelled.
+ *
+ * A tap on an embedded Spotify player is not a platform-button click.
+ * /assets/spotify-embed.js sends the custom event SpotifyEmbedClick
+ * (same content_name and platform) only after consent. It does not send
+ * Lead, so delivery keeps optimizing for people who continue to a platform.
  */
 (function () {
   if (window.__serMetaPixel) return;
@@ -312,10 +317,17 @@
     clearPageOffset();
   }
 
+  function notifyConsent(value) {
+    try {
+      window.dispatchEvent(new CustomEvent('ser-meta-consent', { detail: value }));
+    } catch (err) {}
+  }
+
   function choose(value) {
     writeConsent(value);
     hideBanner();
     if (value === 'accepted') loadPixel();
+    notifyConsent(value);
   }
 
   function showBanner() {
@@ -398,6 +410,11 @@
     }
     window.addEventListener('resize', applyPageOffset);
   }
+
+  window.serMeta = {
+    readConsent: readConsent,
+    contentName: contentName
+  };
 
   function boot() {
     var choice = readConsent();
