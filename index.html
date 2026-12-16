@@ -1017,6 +1017,272 @@
   })();
   </script>
   <link rel="stylesheet" href="assets/liquid-glass.css" />
+  <!-- TODO: Add SER's Wikidata URL to MusicGroup.sameAs when the item exists (https://www.wikidata.org/wiki/Qxxxxxxxx). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MusicGroup",
+        "@id": "https://www.ser-music.com/#artist",
+        "name": "SER",
+        "alternateName": "Ser",
+        "url": "https://www.ser-music.com",
+        "description": "Venezuelan flow en tierras Europeas. Post Pop desde Barcelona.",
+        "image": "https://i.scdn.co/image/ab6761610000f1781d30e2a0c7f09cbcc17a88ab",
+        "genre": [
+          "Pop",
+          "Post-pop",
+          "Disco funk"
+        ],
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Barcelona, Spain",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Barcelona",
+            "addressCountry": "ES"
+          }
+        },
+        "founder": {
+          "@type": "Person",
+          "@id": "https://www.ser-music.com/#sergio-romero",
+          "name": "Sergio Romero"
+        },
+        "member": {
+          "@type": "Person",
+          "@id": "https://www.ser-music.com/#sergio-romero",
+          "name": "Sergio Romero"
+        },
+        "album": {
+          "@id": "https://www.ser-music.com/ciclos#album"
+        },
+        "sameAs": [
+          "https://musicbrainz.org/artist/28794de9-1452-48ff-bb1b-34d4847365ef",
+          "https://music.apple.com/es/artist/ser/1544617373",
+          "https://open.spotify.com/artist/3HmC5My4nz02OqQlu02JEw",
+          "https://www.youtube.com/channel/UCFc49vPKAq4PbUa3uRkyNZg",
+          "https://www.bandsintown.com/a/15679320"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.ser-music.com/#sergio-romero",
+        "name": "Sergio Romero",
+        "url": "https://www.ser-music.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Barcelona, Spain",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Barcelona",
+            "addressCountry": "ES"
+          }
+        },
+        "memberOf": {
+          "@id": "https://www.ser-music.com/#artist"
+        }
+      },
+      {
+        "@type": "MusicAlbum",
+        "@id": "https://www.ser-music.com/ciclos#album",
+        "name": "CICLOS",
+        "url": "https://www.ser-music.com/ciclos",
+        "image": "https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2",
+        "datePublished": "2025-03-07",
+        "numTracks": 10,
+        "byArtist": {
+          "@type": "MusicGroup",
+          "@id": "https://www.ser-music.com/#artist",
+          "name": "SER",
+          "url": "https://www.ser-music.com"
+        },
+        "sameAs": [
+          "https://musicbrainz.org/release/784c3ca1-fb63-47da-a135-ba6e9d65bad6",
+          "https://music.apple.com/es/album/1844979314",
+          "https://www.deezer.com/album/835369942"
+        ],
+        "track": {
+          "@type": "ItemList",
+          "numberOfItems": 10,
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/falta-poco#recording",
+                "name": "FALTA POCO",
+                "url": "https://www.ser-music.com/falta-poco",
+                "position": 1,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/pido#recording",
+                "name": "PIDO",
+                "url": "https://www.ser-music.com/pido",
+                "position": 2,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/contigo#recording",
+                "name": "CONTIGO",
+                "url": "https://www.ser-music.com/contigo",
+                "position": 3,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/no-hice-nada#recording",
+                "name": "NO HICE NADA",
+                "url": "https://www.ser-music.com/no-hice-nada",
+                "position": 4,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/hoy#recording",
+                "name": "HOY",
+                "url": "https://www.ser-music.com/hoy",
+                "position": 5,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/yo-quisiera#recording",
+                "name": "YO QUISIERA",
+                "url": "https://www.ser-music.com/yo-quisiera",
+                "position": 6,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/que-quieres#recording",
+                "name": "¿QUÉ QUIERES DE MÍ?",
+                "url": "https://www.ser-music.com/que-quieres",
+                "position": 7,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/sigo-ahi#recording",
+                "name": "SIGO AHÍ",
+                "url": "https://www.ser-music.com/sigo-ahi",
+                "position": 8,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/te-perdi#recording",
+                "name": "TE PERDÍ",
+                "url": "https://www.ser-music.com/te-perdi",
+                "position": 9,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "item": {
+                "@type": "MusicRecording",
+                "@id": "https://www.ser-music.com/dejame#recording",
+                "name": "DÉJAME",
+                "url": "https://www.ser-music.com/dejame",
+                "position": 10,
+                "byArtist": {
+                  "@id": "https://www.ser-music.com/#artist"
+                },
+                "inAlbum": {
+                  "@id": "https://www.ser-music.com/ciclos#album"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <div class="bg-art"></div>
