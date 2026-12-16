@@ -6,20 +6,19 @@ const json = (body, status = 200) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 
-// Consulta real a la tabla, sin cuerpo: mantiene el proyecto despierto
-// y no devuelve correos ni el total.
+// Lectura mínima de `id` (limit 1): llega a Postgres y no reenvía filas.
 async function ping() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) return { ok: false, motivo: 'sin configurar' };
 
   try {
-    const res = await fetch(`${url}/rest/v1/suscriptores?select=email`, {
-      method: 'HEAD',
+    const res = await fetch(`${url}/rest/v1/suscriptores?select=id&limit=1`, {
+      method: 'GET',
       headers: {
         apikey: key,
         Authorization: `Bearer ${key}`,
-        Prefer: 'count=exact',
+        Accept: 'application/json',
       },
     });
     if (!res.ok) return { ok: false, motivo: String(res.status) };
