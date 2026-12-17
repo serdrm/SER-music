@@ -1,20 +1,21 @@
-# Avísame
+# Forma parte de SOMOS
 
-Página pública en `/avisame` para que alguien deje su correo y, si quiere, su ciudad. SER le escribe directo cuando sale una canción o cuando toca por esa ciudad.
+Página pública en `/somos` para que alguien deje su correo y, si quiere, su ciudad, y entre en SOMOS. SER le escribe directo cuando sale una canción o cuando toca por esa ciudad.
 
 La lista vive en `public.suscriptores` del proyecto Supabase `ser-music`. RLS está activo y no hay políticas para `anon`: el navegador no puede leer ni escribir la tabla. Solo entra el servidor, con la clave de servicio.
 
 ## Ruta
 
-- Página: `avisame/index.html` → `https://www.ser-music.com/avisame`
+- Página: `somos/index.html` → `https://www.ser-music.com/somos`
+- `/avisame` redirige a `/somos` (la query se conserva)
 - API: `POST /api/avisame` (`api/avisame.js`, runtime edge)
-- Desde `/ciclos` hay un enlace a `/avisame?origen=ciclos`
+- Desde `/ciclos` hay un enlace a `/somos?origen=ciclos`
 
 El formulario pide el correo (obligatorio) y la ciudad (opcional). El servidor:
 
 - recorta el correo y lo guarda en minúsculas
 - recorta la ciudad y guarda `null` si viene vacía
-- acepta `origen` `avisame` o `ciclos`; cualquier otro valor se guarda como `avisame`
+- acepta `origen` `somos`, `avisame` o `ciclos`; cualquier otro valor se guarda como `somos`
 - si el campo oculto `website` trae texto, responde como si hubiera entrado y no escribe nada
 - si el correo ya está (`23505` o HTTP 409), responde 200 con un mensaje de que ya estaba en la lista, sin devolver el correo ni la ciudad guardados y sin cambiar la ciudad que ya tenía
 

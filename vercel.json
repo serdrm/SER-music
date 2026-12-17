@@ -11,6 +11,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/avisame",
+      "destination": "/somos",
+      "permanent": false
+    }
+  ],
   "crons": [
     {
       "path": "/api/keepalive",

@@ -16,7 +16,7 @@ import {
   leerArgs,
 } from './export-suscriptores-csv.mjs';
 
-const PROHIBIDO = [/los colores/i, /\bsomos\b/i, /animales de papel/i, /oyentes/i, /listeners/i];
+const PROHIBIDO = [/los colores/i, /animales de papel/i, /oyentes/i, /listeners/i];
 
 function jsonRespuesta(status, body) {
   return {
@@ -40,10 +40,12 @@ test('normaliza correo y ciudad, y deja la ciudad vacía en null', () => {
   });
 });
 
-test('un origen desconocido se guarda como avisame', () => {
+test('un origen desconocido se guarda como somos, y ciclos sigue valiendo', () => {
   const alta = prepararAlta({ email: 'ana@correo.com', origen: 'web' });
-  assert.equal(alta.fila.origen, 'avisame');
+  assert.equal(alta.fila.origen, 'somos');
   assert.equal(alta.fila.ciudad, null);
+  assert.equal(prepararAlta({ email: 'ana@correo.com', origen: 'ciclos' }).fila.origen, 'ciclos');
+  assert.equal(prepararAlta({ email: 'ana@correo.com', origen: 'avisame' }).fila.origen, 'avisame');
 });
 
 test('rechaza correos inválidos y ciudades largas', () => {
@@ -203,21 +205,32 @@ test('la exportación pagina, filtra y no imprime la clave', async () => {
 
 test('la página, el enlace de ciclos y la doc no nombran lo prohibido ni claves', () => {
   const archivos = [
+    'somos/index.html',
     'avisame/index.html',
     'docs/avisame.md',
     'api/avisame.js',
     'api/_lib/avisame.mjs',
     'scripts/export-suscriptores-csv.mjs',
+    'vercel.json',
   ];
   const ciclos = readFileSync(new URL('../ciclos/index.html', import.meta.url), 'utf8');
-  assert.match(ciclos, /href="\/avisame\?origen=ciclos"/);
+  assert.match(ciclos, /href="\/somos\?origen=ciclos"/);
+  assert.match(ciclos, /Forma parte de SOMOS/);
   for (const archivo of archivos) {
     const texto = readFileSync(new URL(`../${archivo}`, import.meta.url), 'utf8');
     for (const regla of PROHIBIDO) assert.doesNotMatch(texto, regla, archivo);
     assert.doesNotMatch(texto, /eyJ[A-Za-z0-9_-]{20,}/, archivo);
   }
-  const pagina = readFileSync(new URL('../avisame/index.html', import.meta.url), 'utf8');
+  const pagina = readFileSync(new URL('../somos/index.html', import.meta.url), 'utf8');
   assert.match(pagina, /name="website"/);
   assert.match(pagina, /Madrid, Barcelona, Caracas\.\.\./);
   assert.match(pagina, /\/api\/avisame/);
+  assert.match(pagina, /<h1>Forma parte de SOMOS<\/h1>/);
+  assert.match(pagina, />Unirme</);
+  assert.doesNotMatch(pagina, /clamp\(64px/);
+  const aviso = readFileSync(new URL('../avisame/index.html', import.meta.url), 'utf8');
+  assert.match(aviso, /\/somos/);
+  const vercel = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
+  assert.match(vercel, /"source": "\/avisame"/);
+  assert.match(vercel, /"destination": "\/somos"/);
 });

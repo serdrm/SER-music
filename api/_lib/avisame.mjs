@@ -2,11 +2,11 @@
 // el HTML solo habla con /api/avisame.
 
 export const MENSAJE_NUEVO =
-  'Listo. Te escribo cuando salga algo nuevo, o si toco por tu ciudad.';
+  'Listo. Ya eres de SOMOS. Te escribo cuando salga algo nuevo, o si toco por tu ciudad.';
 export const MENSAJE_YA =
-  'Ya estabas en la lista. Cuando haya algo, te escribo igual.';
+  'Ya estabas en SOMOS. Cuando haya algo, te escribo igual.';
 
-const ORIGENES = new Set(['avisame', 'ciclos']);
+const ORIGENES = new Set(['avisame', 'ciclos', 'somos']);
 const EMAIL = /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/;
 const MAX_CUERPO = 8000;
 
@@ -53,7 +53,7 @@ export function prepararAlta(raw) {
     fila: {
       email,
       ciudad: ciudadLimpia || null,
-      origen: ORIGENES.has(pedido) ? pedido : 'avisame',
+      origen: ORIGENES.has(pedido) ? pedido : 'somos',
     },
   };
 }
