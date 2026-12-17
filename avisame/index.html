@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avísame — SER</title>
+  <meta name="description" content="Déjale tu correo a SER. Te escribe cuando sale una canción nueva o cuando toca en tu ciudad." />
+  <link rel="canonical" href="https://www.ser-music.com/avisame" />
+  <meta property="og:title" content="Avísame — SER" />
+  <meta property="og:description" content="Déjale tu correo a SER. Te escribe cuando sale una canción nueva o cuando toca en tu ciudad." />
+  <meta property="og:url" content="https://www.ser-music.com/avisame" />
+  <meta property="og:image" content="https://i.scdn.co/image/ab6761610000f1781d30e2a0c7f09cbcc17a88ab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avísame — SER" />
+  <meta name="twitter:description" content="Déjale tu correo a SER. Te escribe cuando sale una canción nueva o cuando toca en tu ciudad." />
+  <meta name="twitter:image" content="https://i.scdn.co/image/ab6761610000f1781d30e2a0c7f09cbcc17a88ab" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #020C12;
+      --surface: rgba(7, 21, 32, 0.78);
+      --border: #0D2535;
+      --text: #F5E8C8;
+      --muted: #9A7850;
+      --accent: #00B4D8;
+      --danger: #ffb4b4;
+    }
+
+    html { color-scheme: dark; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 18%, rgba(2, 12, 18, 0.28), rgba(2, 12, 18, 0.82) 58%, rgba(1, 8, 12, 0.94) 100%),
+        url('/photos/fondo.jpg') center 18% / cover no-repeat;
+    }
+
+    .bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(440px, 100%);
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(108px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .brand {
+      align-self: center;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-decoration: none;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .kicker {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    h1 {
+      margin-top: 28px;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: clamp(64px, 18vw, 84px);
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+    }
+
+    .lead {
+      margin: 16px auto 0;
+      max-width: 34ch;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(245, 232, 200, 0.92);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .card {
+      margin-top: 28px;
+      padding: 18px 16px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    [hidden] { display: none !important; }
+
+    form { display: flex; flex-direction: column; gap: 14px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 232, 200, 0.72);
+    }
+
+    input[type="email"],
+    input[type="text"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(2, 12, 18, 0.72);
+      color: var(--text);
+      font: 400 16px/1.3 'DM Sans', sans-serif;
+      outline: none;
+    }
+
+    input::placeholder { color: var(--muted); }
+    input:focus { border-color: var(--accent); }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    button {
+      margin-top: 2px;
+      min-height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: 500 15px/1 'DM Sans', sans-serif;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: opacity 0.18s, transform 0.12s;
+    }
+
+    button:hover { opacity: 0.88; }
+    button:active { transform: scale(0.985); }
+    button:disabled { opacity: 0.55; cursor: default; }
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .error {
+      min-height: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--danger);
+      text-align: center;
+    }
+
+    .error:empty { display: none; }
+
+    .thanks {
+      display: none;
+      text-align: center;
+      padding: 12px 8px 6px;
+    }
+
+    .thanks h2 {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #fff;
+      line-height: 0.95;
+    }
+
+    .thanks p {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(245, 232, 200, 0.9);
+    }
+
+    .fine {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(245, 232, 200, 0.78);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 28px;
+      text-align: center;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    footer a:hover { color: #fff; }
+
+    .hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      main { padding-top: 64px; }
+      h1 { margin-top: 36px; }
+    }
+  </style>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/meta-pixel.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <main>
+    <a class="brand" href="/">SER</a>
+    <p class="kicker">Barcelona</p>
+    <h1>Avísame</h1>
+    <p class="lead">Déjame tu correo. Si saco una canción nueva, o si toco en tu ciudad, te escribo directo.</p>
+
+    <div class="card">
+      <form id="alta" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Web</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label for="email">Correo</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="tu@email.com" required />
+        </div>
+
+        <div>
+          <label for="ciudad">Ciudad <span style="letter-spacing:0.08em">(opcional)</span></label>
+          <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="80" placeholder="Madrid, Barcelona, Caracas..." />
+          <p class="hint">Si me dices dónde estás, te aviso cuando toque cerca.</p>
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" id="enviar">Avísame</button>
+      </form>
+
+      <div class="thanks" id="thanks">
+        <h2 id="thanks-title">Listo</h2>
+        <p id="thanks-copy"></p>
+      </div>
+    </div>
+
+    <p class="fine">Nada de newsletter. Te escribo yo, cuando hay algo.</p>
+
+    <footer>
+      <a href="/">ser-music.com</a>
+    </footer>
+  </main>
+
+  <script>
+    var form = document.getElementById('alta');
+    var errorEl = document.getElementById('error');
+    var button = document.getElementById('enviar');
+    var thanks = document.getElementById('thanks');
+    var origen = 'avisame';
+    try {
+      var pedido = new URLSearchParams(location.search).get('origen');
+      if (pedido && pedido.toLowerCase() === 'ciclos') origen = 'ciclos';
+    } catch (e) {}
+
+    var correoOk = /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/;
+
+    function mostrarError(texto) {
+      errorEl.textContent = texto;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      mostrarError('');
+
+      var email = form.email.value.trim().toLowerCase();
+      var ciudad = form.ciudad.value.trim();
+      if (!email) {
+        mostrarError('Falta el correo.');
+        form.email.focus();
+        return;
+      }
+      if (!correoOk.test(email) || email.length > 254) {
+        mostrarError('Correo no válido');
+        form.email.focus();
+        return;
+      }
+      if (ciudad.length > 80) {
+        mostrarError('La ciudad es demasiado larga.');
+        form.ciudad.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Un segundo…';
+      form.setAttribute('aria-busy', 'true');
+
+      fetch('/api/avisame', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          ciudad: ciudad,
+          origen: origen,
+          website: form.website.value
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          return { ok: res.ok, json: json };
+        });
+      }).then(function (result) {
+        if (!result.ok) {
+          mostrarError(result.json.error || 'No se pudo guardar tu correo. Intenta de nuevo.');
+          button.disabled = false;
+          button.textContent = 'Avísame';
+          form.removeAttribute('aria-busy');
+          return;
+        }
+        document.getElementById('thanks-copy').textContent = result.json.mensaje || 'Listo. Te escribo cuando haya algo.';
+        if (result.json.nuevo === false) document.getElementById('thanks-title').textContent = 'Ya estabas';
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.style.display = 'block';
+        if (window.va) {
+          window.va('event', { name: 'avisame_signup', data: { origen: origen, nuevo: result.json.nuevo !== false } });
+        }
+      }).catch(function () {
+        mostrarError('No se pudo enviar. Intenta de nuevo en un momento.');
+        button.disabled = false;
+        button.textContent = 'Avísame';
+        form.removeAttribute('aria-busy');
+      });
+    });
+  </script>
+</body>
+</html>
