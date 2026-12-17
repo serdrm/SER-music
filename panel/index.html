@@ -611,9 +611,10 @@ async function cargarSubs() {
 
     lista.innerHTML = suscriptores.length
       ? `<div class="table-wrap"><table>
-          <thead><tr><th>Correo</th><th>Alta</th><th>Origen</th></tr></thead>
+          <thead><tr><th>Correo</th><th>Ciudad</th><th>Alta</th><th>Origen</th></tr></thead>
           <tbody>${suscriptores.map(s => `<tr>
             <td>${esc(s.email)}</td>
+            <td>${esc(s.ciudad || '')}</td>
             <td class="num">${s.creado_en ? s.creado_en.slice(0, 10) : ''}</td>
             <td>${esc(s.origen || '')}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="empty">Todavía no hay correos. Usa «Importar» para traer los que ya tienes.</p>';
@@ -656,12 +657,12 @@ async function importar() {
 }
 
 function exportarCsv() {
-  const filas = [['email', 'alta', 'origen'],
-    ...suscriptores.map(s => [s.email, s.creado_en || '', s.origen || ''])];
+  const filas = [['email', 'ciudad', 'alta', 'origen'],
+    ...suscriptores.map(s => [s.email, s.ciudad || '', s.creado_en || '', s.origen || ''])];
   const csv = filas.map(f => f.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `somos-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `suscriptores-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
 }

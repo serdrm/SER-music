@@ -41,7 +41,7 @@ export default async function handler(req) {
   // ---- Listar suscriptores ----
   if (req.method === 'GET') {
     const res = await fetch(
-      `${url}/rest/v1/suscriptores?select=email,creado_en,origen&order=creado_en.desc`,
+      `${url}/rest/v1/suscriptores?select=email,ciudad,creado_en,origen&order=creado_en.desc`,
       { headers: { ...cabeceras, Prefer: 'count=exact' } }
     );
     if (!res.ok) return json({ error: `Supabase ${res.status}: ${(await res.text()).slice(0, 160)}` }, 502);

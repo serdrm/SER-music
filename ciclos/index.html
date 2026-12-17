@@ -123,6 +123,36 @@
       flex-shrink: 0;
     }
 
+    .notify {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .notify:hover { border-color: rgba(255,255,255,0.22); color: #fff; }
+    .notify:active { transform: scale(0.99); }
+    .notify-kicker {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: rgba(255,255,255,0.9);
+    }
+    .notify-copy {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.5);
+    }
+    .notify:hover .notify-copy { color: rgba(255,255,255,0.78); }
+
     .footer {
       margin-top: auto;
       padding: 16px 16px 28px;
@@ -419,6 +449,10 @@
         <span class="platform-name">Amazon Music</span>
       </div>
       <span class="play-pill">ESCUCHAR ▶</span>
+    </a>
+    <a class="notify" href="/somos?origen=ciclos">
+      <span class="notify-kicker">Forma parte de SOMOS</span>
+      <span class="notify-copy">Si quieres que te escriba cuando salga música nueva, o cuando toque en tu ciudad.</span>
     </a>
   </div>
   <div class="footer">
