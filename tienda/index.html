@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda — SER</title>
+  <meta name="description" content="CICLOS, el álbum de SER, en digital. 10 € o más en Bandcamp. Streaming ilimitado y descarga en WAV, FLAC y MP3." />
+  <link rel="canonical" href="https://www.ser-music.com/tienda" />
+  <meta property="og:title" content="Tienda — SER" />
+  <meta property="og:description" content="CICLOS en digital. 10 € o más. WAV, FLAC y MP3 en Bandcamp." />
+  <meta property="og:url" content="https://www.ser-music.com/tienda" />
+  <meta property="og:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tienda — SER" />
+  <meta name="twitter:description" content="CICLOS en digital. 10 € o más. WAV, FLAC y MP3 en Bandcamp." />
+  <meta name="twitter:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/meta-pixel.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicAlbum",
+    "name": "CICLOS",
+    "url": "https://www.ser-music.com/tienda",
+    "image": "https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2",
+    "numTracks": 10,
+    "genre": "Post pop",
+    "byArtist": {
+      "@type": "MusicGroup",
+      "name": "SER",
+      "url": "https://www.ser-music.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://sermusic26.bandcamp.com/album/ciclos",
+      "priceCurrency": "EUR",
+      "price": "10",
+      "availability": "https://schema.org/InStock",
+      "description": "Álbum digital, 10 € o más. Temas sueltos desde 1,50 €."
+    }
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #020C12;
+      --accent-rgb: 0,180,216;
+      --day-gradient: radial-gradient(ellipse 110% 55% at 50% 0%, rgba(8,40,64,0.92) 0%, rgba(3,16,24,0.96) 40%, rgba(2,12,18,0.98) 70%, rgba(1,8,12,0.99) 100%);
+      --surface: #071520;
+      --border: #0D2535;
+      --text: #F5E8C8;
+      --muted: #9A7850;
+      --accent: #00B4D8;
+      --line: rgba(255,255,255,0.14);
+    }
+
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
+    body {
+      background: var(--day-gradient);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.10;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    .bg-art {
+      position: fixed;
+      inset: -20% 0;
+      z-index: -1;
+      background: url('../photos/fondo.jpg') center/cover no-repeat;
+    }
+
+    #space-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+
+    a { color: inherit; }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: #fff;
+      text-decoration: none;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.9);
+    }
+
+    .top-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,0.9);
+    }
+
+    .product {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: min(100%, 440px);
+      align-self: center;
+    }
+
+    .cover-frame img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow:
+        0 18px 56px rgba(0,0,0,0.72),
+        0 4px 16px rgba(0,0,0,0.5);
+    }
+
+    .cover-frame::after {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      left: 14px;
+      top: 16px;
+      right: -12px;
+      bottom: -12px;
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .product-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,1), 0 2px 18px rgba(0,0,0,0.95);
+    }
+
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+
+    h1 {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: clamp(64px, 16vw, 92px);
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,1), 0 4px 36px rgba(0,0,0,0.8);
+    }
+
+    .byline {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .lede {
+      max-width: 38em;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .badges li {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(9, 11, 16, 0.55);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 6px 10px;
+      text-shadow: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .price-amount {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+
+    .price-more {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .price-note {
+      margin-top: -6px;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .store-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #041018;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      text-shadow: none;
+      box-shadow: 0 10px 28px rgba(0, 180, 216, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .store-buy svg { flex-shrink: 0; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .store-buy:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+    }
+
+    .store-buy:active { transform: translateY(0); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,0.95);
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .tracks { margin-top: 56px; }
+
+    .tracklist {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 16px;
+      border-radius: 16px;
+      background: rgba(9, 11, 16, 0.62);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.28),
+        0 16px 40px rgba(0,0,0,0.28);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
+      text-shadow: none;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 12px 2px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .track-row:last-child { border-bottom: none; }
+
+    .track-num {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-name {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    .track-feat {
+      font-weight: 300;
+      color: rgba(255,255,255,0.68);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .track-row:hover .track-name { color: var(--accent); }
+      .track-row:hover .track-feat { color: rgba(0, 180, 216, 0.72); }
+    }
+
+    .merch { margin-top: 56px; }
+
+    .merch-soon {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 26px 22px 24px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      background: rgba(9, 11, 16, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 16px 40px rgba(0,0,0,0.35);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
+      text-align: left;
+      text-shadow: none;
+    }
+
+    .merch-kicker {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .merch-soon h3 {
+      margin-top: 8px;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 0.95;
+      color: #fff;
+    }
+
+    .merch-soon p {
+      max-width: 36em;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .merch-notify {
+      display: inline-flex;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #fff;
+      text-underline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .merch-notify:hover { color: var(--accent); }
+    }
+
+    /* Hueco listo para piezas reales. Vacío, no se pinta. */
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+      list-style: none;
+    }
+
+    .merch-grid:not(:has(.merch-card)) { display: none; }
+
+    .merch:has(.merch-card) .merch-soon { display: none; }
+
+    .merch-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(30, 21, 16, 0.9), rgba(19, 14, 8, 0.92));
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .merch-card-name {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #fff;
+    }
+
+    .merch-card-meta,
+    .merch-card-price {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.62);
+    }
+
+    .merch-card-price {
+      margin-top: auto;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .merch-card:hover { border-color: rgba(var(--accent-rgb), 0.5); }
+    }
+
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .footer a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer a:hover { color: #fff; }
+    }
+
+    @media (min-width: 800px) {
+      .page {
+        width: min(1040px, calc(100% - 80px));
+        padding-top: 40px;
+      }
+
+      .top { margin-bottom: 48px; }
+
+      .brand { font-size: 40px; }
+
+      .product {
+        display: grid;
+        grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+        gap: 64px;
+        align-items: center;
+      }
+
+      .cover-frame { align-self: center; justify-self: start; }
+
+      .store-buy { width: auto; min-width: 240px; }
+
+      .tracks,
+      .merch { margin-top: 72px; }
+
+      .tracklist {
+        display: grid;
+        grid-template-rows: repeat(5, auto);
+        grid-auto-flow: column;
+        column-gap: 36px;
+        padding: 8px 28px;
+      }
+
+      .track-row:nth-child(5) { border-bottom: none; }
+
+      .merch-soon {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px 32px;
+        padding: 28px 32px;
+      }
+
+      .merch-notify { margin-top: 0; }
+    }
+
+    @media (max-width: 380px) {
+      .page { width: min(1040px, calc(100% - 32px)); }
+      h1 { font-size: 58px; }
+      .price-amount { font-size: 38px; }
+      .cover-frame::after { right: -8px; bottom: -8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .store-buy { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-art"></div>
+  <canvas id="space-bg" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="/">SER</a>
+      <span class="top-label" aria-current="page">Tienda</span>
+    </header>
+
+    <main>
+      <article class="product">
+        <div class="cover-frame">
+          <img
+            src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2"
+            alt="Portada de CICLOS, de SER"
+            width="640"
+            height="640"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="product-copy">
+          <p class="kicker">Álbum digital</p>
+          <h1>CICLOS</h1>
+          <p class="byline">SER · Post pop · Barcelona</p>
+          <p class="lede">Diez canciones de post pop, hechas enteras por SER. Las escuchas sin límite en Bandcamp y te las bajas en WAV, FLAC o MP3.</p>
+          <ul class="badges" aria-label="Formato">
+            <li>WAV</li>
+            <li>FLAC</li>
+            <li>MP3</li>
+            <li>10 temas</li>
+          </ul>
+          <p class="price">
+            <span class="price-amount">10&nbsp;€</span>
+            <span class="price-more">o más</span>
+          </p>
+          <p class="price-note">Temas sueltos desde 1,50&nbsp;€</p>
+          <a class="store-buy" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">
+            Comprar en Bandcamp
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <section class="tracks" aria-labelledby="tracks-label">
+        <h2 class="section-label" id="tracks-label">Los temas</h2>
+        <div class="tracklist">
+          <a class="track-row" href="/falta-poco"><span class="track-num">01</span><span class="track-name">FALTA POCO <span class="track-feat">feat. Andrea Luccia</span></span></a>
+          <a class="track-row" href="/pido"><span class="track-num">02</span><span class="track-name">PIDO</span></a>
+          <a class="track-row" href="/contigo"><span class="track-num">03</span><span class="track-name">CONTIGO</span></a>
+          <a class="track-row" href="/no-hice-nada"><span class="track-num">04</span><span class="track-name">NO HICE NADA <span class="track-feat">feat. Amigo Bueno</span></span></a>
+          <a class="track-row" href="/hoy"><span class="track-num">05</span><span class="track-name">HOY</span></a>
+          <a class="track-row" href="/yo-quisiera"><span class="track-num">06</span><span class="track-name">YO QUISIERA <span class="track-feat">feat. NENX</span></span></a>
+          <a class="track-row" href="/que-quieres"><span class="track-num">07</span><span class="track-name">¿QUÉ QUIERES DE MÍ?</span></a>
+          <a class="track-row" href="/sigo-ahi"><span class="track-num">08</span><span class="track-name">SIGO AHÍ</span></a>
+          <a class="track-row" href="/te-perdi"><span class="track-num">09</span><span class="track-name">TE PERDÍ</span></a>
+          <a class="track-row" href="/dejame"><span class="track-num">10</span><span class="track-name">DÉJAME <span class="track-feat">feat. NENX</span></span></a>
+        </div>
+      </section>
+
+      <section class="merch" aria-labelledby="merch-label">
+        <h2 class="section-label" id="merch-label">Merch</h2>
+        <div class="merch-soon">
+          <div>
+            <p class="merch-kicker">Próximamente</p>
+            <h3>Camisetas y ediciones limitadas</h3>
+            <p>Todavía no hay nada a la venta. Cuando salga, te aviso antes que a nadie.</p>
+          </div>
+          <a class="merch-notify" href="/#somos">Avísame cuando salga</a>
+        </div>
+        <!--
+          Para colgar una pieza real, mete un li.merch-card aquí dentro.
+          Con al menos una, el aviso de próximamente se esconde solo.
+          No inventes precios ni stock.
+        -->
+        <ul class="merch-grid"></ul>
+      </section>
+    </main>
+
+    <p class="footer"><a href="/">SER</a></p>
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('space-bg');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ctx = canvas.getContext('2d');
+      var stars = [];
+
+      function resize() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = [];
+        var count = Math.round((w * h) / 28000);
+        for (var i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() < 0.85 ? 0.4 + Math.random() * 0.5 : 1.2,
+            a: 0.25 + Math.random() * 0.55
+          });
+        }
+        ctx.clearRect(0, 0, w, h);
+        stars.forEach(function (s) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245,240,230,' + s.a + ')';
+          ctx.fill();
+        });
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+    })();
+
+    var buy = document.querySelector('.store-buy');
+    if (buy) {
+      buy.addEventListener('click', function () {
+        if (window.va) window.va('event', { name: 'bandcamp_buy', data: { release: 'CICLOS' } });
+      });
+    }
+  </script>
+</body>
+</html>
