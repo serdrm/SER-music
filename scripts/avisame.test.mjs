@@ -41,11 +41,12 @@ test('normaliza correo y ciudad, y deja la ciudad vacía en null', () => {
 });
 
 test('un origen desconocido se guarda como somos, y ciclos sigue valiendo', () => {
-  const alta = prepararAlta({ email: 'ana@correo.com', origen: 'web' });
+  const alta = prepararAlta({ email: 'ana@correo.com', origen: 'otro' });
   assert.equal(alta.fila.origen, 'somos');
   assert.equal(alta.fila.ciudad, null);
   assert.equal(prepararAlta({ email: 'ana@correo.com', origen: 'ciclos' }).fila.origen, 'ciclos');
   assert.equal(prepararAlta({ email: 'ana@correo.com', origen: 'avisame' }).fila.origen, 'avisame');
+  assert.equal(prepararAlta({ email: 'ana@correo.com', origen: 'web' }).fila.origen, 'web');
 });
 
 test('rechaza correos inválidos y ciudades largas', () => {
@@ -227,10 +228,18 @@ test('la página, el enlace de ciclos y la doc no nombran lo prohibido ni claves
   assert.match(pagina, /\/api\/avisame/);
   assert.match(pagina, /<h1>Forma parte de SOMOS<\/h1>/);
   assert.match(pagina, />Unirme</);
+  assert.match(pagina, /href="\/"/);
+  assert.match(pagina, /Volver a ser-music.com/);
   assert.doesNotMatch(pagina, /clamp\(64px/);
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(home, /href="\/somos"/);
+  assert.match(home, /fetch\('\/api\/avisame'/);
+  assert.doesNotMatch(home, /fetch\('\/api\/subscribe'/);
+  assert.match(home, /origen: 'web'/);
   const aviso = readFileSync(new URL('../avisame/index.html', import.meta.url), 'utf8');
   assert.match(aviso, /\/somos/);
   const vercel = readFileSync(new URL('../vercel.json', import.meta.url), 'utf8');
   assert.match(vercel, /"source": "\/avisame"/);
   assert.match(vercel, /"destination": "\/somos"/);
+  assert.match(vercel, /"source": "\/tienda"/);
 });

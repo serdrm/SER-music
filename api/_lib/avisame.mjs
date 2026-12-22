@@ -6,7 +6,7 @@ export const MENSAJE_NUEVO =
 export const MENSAJE_YA =
   'Ya estabas en SOMOS. Cuando haya algo, te escribo igual.';
 
-const ORIGENES = new Set(['avisame', 'ciclos', 'somos']);
+const ORIGENES = new Set(['avisame', 'ciclos', 'somos', 'web']);
 const EMAIL = /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/;
 const MAX_CUERPO = 8000;
 

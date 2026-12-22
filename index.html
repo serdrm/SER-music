@@ -375,6 +375,10 @@
       transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
       text-align: center;
       -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .ctab.active {
@@ -1137,6 +1141,7 @@
       transition: opacity 0.18s;
     }
     .footer-booking:hover { opacity: 1; }
+    a.footer-booking { display: inline-block; }
 
     .album-card, .track {
       cursor: pointer;
@@ -1172,12 +1177,20 @@
     }
     .somos-form {
       display: flex;
+      flex-direction: column;
       gap: 8px;
       width: 100%;
       max-width: 320px;
     }
+    .somos-hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
     .somos-input {
-      flex: 1;
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -1203,6 +1216,17 @@
       transition: opacity 0.18s;
     }
     .somos-submit:hover { opacity: 0.85; }
+    .somos-submit:disabled { opacity: 0.55; cursor: default; }
+    .somos-page-link {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.28);
+      padding-bottom: 2px;
+    }
+    .somos-page-link:hover { color: var(--accent); border-color: var(--accent); }
     .somos-error {
       font-size: 12px;
       color: #ffb4b4;
@@ -1697,7 +1721,7 @@
     </a>
   </div>
 
-  <!-- Nav row: all 5 buttons -->
+  <!-- Nav row -->
   <div class="nav-all">
     <button class="ctab" data-tab="shows" onclick="switchTab('shows')">Shows</button>
     
@@ -1705,6 +1729,7 @@
     <button class="ctab" data-acc="acc-videos" onclick="toggleAccordion('acc-videos')">Videos</button>
     <button class="ctab prensa-btn" data-tab="prensa" onclick="switchTab('prensa')">Prensa</button>
     <button class="ctab" data-acc="acc-tienda" onclick="toggleAccordion('acc-tienda')">Tienda</button>
+    <a class="ctab" href="/somos">SOMOS</a>
   </div>
 
   <div class="ctab-panel" id="panel-prensa">
@@ -2013,7 +2038,7 @@
               </div>
               <h3 class="tienda-merch-name">Gorra</h3>
               <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+              <a class="tienda-notify" href="/somos">Avísame cuando salga</a>
             </article>
             <article class="tienda-merch-card">
               <div class="tienda-merch-art" aria-hidden="true">
@@ -2025,7 +2050,7 @@
               </div>
               <h3 class="tienda-merch-name">Camisa</h3>
               <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+              <a class="tienda-notify" href="/somos">Avísame cuando salga</a>
             </article>
             <article class="tienda-merch-card">
               <div class="tienda-merch-art" aria-hidden="true">
@@ -2036,7 +2061,7 @@
               </div>
               <h3 class="tienda-merch-name">Franela</h3>
               <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+              <a class="tienda-notify" href="/somos">Avísame cuando salga</a>
             </article>
           </div>
         </section>
@@ -2048,20 +2073,23 @@
   <!-- SOMOS section -->
   <div class="somos-section" id="somos">
     <p class="somos-title">Soy SER, pero juntos SOMOS.</p>
-    <p class="somos-copy">Únete a la comunidad. Sé el primero en saber sobre nuevas canciones, fechas y todo lo que viene.</p>
+    <p class="somos-copy">Déjame tu correo. Si saco una canción nueva, o si toco en tu ciudad, te escribo directo.</p>
 
-    <form class="somos-form" id="somos-form"
-          action="https://formspree.io/f/xykabnza"
-          method="POST"
-          onsubmit="handleSomos(event)">
-      <input class="somos-input" type="email" name="email"
-             placeholder="tu@email.com" required />
-      <button class="somos-submit" type="submit">Entrar</button>
+    <form class="somos-form" id="somos-form" onsubmit="handleSomos(event)" novalidate>
+      <div class="somos-hp" aria-hidden="true">
+        <label for="somos-website">Web</label>
+        <input id="somos-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input class="somos-input" type="email" name="email" inputmode="email" autocomplete="email"
+             maxlength="254" placeholder="tu@email.com" required />
+      <input class="somos-input" type="text" name="ciudad" autocomplete="address-level2"
+             maxlength="80" placeholder="Ciudad (opcional)" />
+      <button class="somos-submit" type="submit">Unirme</button>
     </form>
     <p class="somos-error" id="somos-error" style="display:none"></p>
 
     <div class="somos-thanks" id="somos-thanks">
-      <p class="somos-copy" id="somos-thanks-msg" style="margin:0">¡Bienvenido a SOMOS! 🙌</p>
+      <p class="somos-copy" id="somos-thanks-msg" style="margin:0">Listo. Ya eres de SOMOS.</p>
       <div class="somos-ctas">
         <a class="somos-cta" href="https://www.youtube.com/@unsergioromero?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2s-.3-1.8-1.1-2.6c-1-1.1-2.2-1.1-2.7-1.2C16.8 2.2 12 2.2 12 2.2s-4.8 0-7.7.2c-.5.1-1.7.1-2.7 1.2C.8 4.4.5 6.2.5 6.2S.2 8.3.2 10.4v1.9c0 2.1.3 4.2.3 4.2s.3 1.8 1.1 2.6c1 1.1 2.4 1 3 1.1C6.8 20.4 12 20.4 12 20.4s4.8 0 7.7-.2c.5-.1 1.7-.1 2.7-1.2.8-.8 1.1-2.6 1.1-2.6s.3-2.1.3-4.2v-1.9c0-2.1-.3-4.2-.3-4.2zM9.7 14.7V8.7l6.5 3-6.5 3z"/></svg>
@@ -2073,9 +2101,11 @@
         </a>
       </div>
     </div>
+    <a class="somos-page-link" href="/somos">Forma parte de SOMOS</a>
   </div>
 
   <p class="footer">SER</p>
+  <a class="footer-booking" href="/somos">Forma parte de SOMOS</a>
   <span class="footer-booking" onclick="openChat()">Fechas y booking &rarr;</span>
 
 </div>
@@ -2321,9 +2351,11 @@ function handleSomos(e) {
   const thanks = document.getElementById('somos-thanks');
   const thanksMsg = document.getElementById('somos-thanks-msg');
   const errorEl = document.getElementById('somos-error');
-  const data = new FormData(form);
+  const button = form.querySelector('.somos-submit');
+  const correoOk = /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/;
 
   errorEl.style.display = 'none';
+  if (button && button.disabled) return;
 
   const gracias = (mensaje) => {
     thanksMsg.textContent = mensaje;
@@ -2336,33 +2368,60 @@ function handleSomos(e) {
     errorEl.style.display = 'block';
   };
 
-  // Va a /api/subscribe, que guarda el alta y además avisa a Formspree.
-  fetch('/api/subscribe', {
+  const email = String(form.email.value || '').trim().toLowerCase();
+  const ciudad = String(form.ciudad.value || '').trim();
+  if (!email) {
+    mostrarError('Falta el correo.');
+    form.email.focus();
+    return;
+  }
+  if (!correoOk.test(email) || email.length > 254) {
+    mostrarError('Correo no válido');
+    form.email.focus();
+    return;
+  }
+  if (ciudad.length > 80) {
+    mostrarError('La ciudad es demasiado larga.');
+    form.ciudad.focus();
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Un segundo…';
+  }
+
+  // Mismo alta que /somos: POST /api/avisame → public.suscriptores
+  fetch('/api/avisame', {
     method: 'POST',
-    body: data,
-    headers: { 'Accept': 'application/json' }
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      email: email,
+      ciudad: ciudad,
+      origen: 'web',
+      website: form.website ? form.website.value : ''
+    })
   }).then(async res => {
     const json = await res.json().catch(() => ({}));
 
     if (res.ok) {
-      gracias(json.nuevo === false
-        ? 'Ya estabas en SOMOS con este correo 🙌'
-        : '¡Bienvenido a SOMOS! 🙌');
+      gracias(json.mensaje || (json.nuevo === false
+        ? 'Ya estabas en SOMOS. Cuando haya algo, te escribo igual.'
+        : 'Listo. Ya eres de SOMOS.'));
       return;
     }
 
-    // Error real (correo inválido, etc.): se muestra y se deja corregir,
-    // sin caer a Formspree porque no es un problema de conexión.
-    mostrarError(json.error || 'Algo falló. Intenta de nuevo.');
+    mostrarError(json.error || 'No se pudo guardar tu correo. Intenta de nuevo.');
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Unirme';
+    }
   }).catch(() => {
-    // Aquí sí falló la conexión al endpoint propio: se manda a Formspree
-    // como respaldo para no perder el alta.
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    }).then(() => gracias('¡Bienvenido a SOMOS! 🙌'))
-      .catch(() => mostrarError('No se pudo enviar. Intenta de nuevo en un momento.'));
+    mostrarError('No se pudo enviar. Intenta de nuevo en un momento.');
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Unirme';
+    }
   });
 }
 
@@ -2579,6 +2638,11 @@ function scrollTienda(id, dir) {
 
 function openTiendaFromHash() {
   var hash = (location.hash || '').replace('#', '');
+  if (hash === 'somos') {
+    var somos = document.getElementById('somos');
+    if (somos) somos.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
   if (hash !== 'tienda') return;
   openAccordion('acc-tienda');
   keepNavInView();
