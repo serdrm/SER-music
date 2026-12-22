@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/assets/meta-pixel.js"></script>
@@ -82,60 +82,48 @@
 
     :root {
       --bg: #020C12;
-      --accent-rgb: 0,180,216;
-      --day-gradient: radial-gradient(ellipse 110% 55% at 50% 0%, rgba(8,40,64,0.92) 0%, rgba(3,16,24,0.96) 40%, rgba(2,12,18,0.98) 70%, rgba(1,8,12,0.99) 100%);
-      --surface: #071520;
-      --border: #0D2535;
-      --text: #F5E8C8;
-      --muted: #9A7850;
+      --card: rgba(7, 21, 32, 0.86);
+      --card-soft: rgba(7, 21, 32, 0.72);
+      --border: rgba(255, 255, 255, 0.10);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --text: #F5F2EB;
+      --muted: #7E97AA;
+      --soft: #B4C6D4;
       --accent: #00B4D8;
-      --line: rgba(255,255,255,0.14);
+      --accent-rgb: 0, 180, 216;
     }
 
     html { scroll-behavior: smooth; color-scheme: dark; }
 
     body {
-      background: var(--day-gradient);
+      background: var(--bg);
       color: var(--text);
       font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.10;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-    }
-
     .bg-art {
-      position: fixed;
-      inset: -20% 0;
-      z-index: -1;
-      background: url('../photos/fondo.jpg') center/cover no-repeat;
-    }
-
-    #space-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      width: 100%;
-      height: 100%;
+      background: url('../photos/fondo.jpg') center / cover no-repeat;
+      opacity: 0.22;
       pointer-events: none;
     }
 
-    .page {
-      position: relative;
-      z-index: 1;
-      width: min(1040px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 28px 0 calc(56px + env(safe-area-inset-bottom, 0px));
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 12, 18, 0.48) 0%,
+        rgba(2, 12, 18, 0.84) 35%,
+        rgba(2, 12, 18, 0.96) 100%
+      );
     }
 
     a { color: inherit; }
@@ -146,179 +134,250 @@
     }
 
     .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 36px;
+      gap: 12px;
+      height: 52px;
+      padding: 0 20px;
+      background: rgba(2, 12, 18, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
 
     .brand {
       font-family: 'Big Shoulders Display', sans-serif;
       font-weight: 900;
-      font-size: 34px;
-      letter-spacing: -0.01em;
-      line-height: 1;
+      font-size: 26px;
+      letter-spacing: 1px;
+      line-height: 26px;
       color: #fff;
       text-decoration: none;
-      text-shadow: 0 2px 16px rgba(0,0,0,0.9);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .top-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .top-home svg { flex-shrink: 0; }
+
+    .top-dot {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 16px;
     }
 
     .top-label {
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.88);
-      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,0.9);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 16px;
+      color: #fff;
     }
 
-    .product {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
+    .top-home-desktop { display: none; }
 
-    .cover-frame {
-      position: relative;
-      width: min(100%, 440px);
-      align-self: center;
-    }
-
-    .cover-frame img {
+    .page {
       position: relative;
       z-index: 1;
-      display: block;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      box-shadow:
-        0 18px 56px rgba(0,0,0,0.72),
-        0 4px 16px rgba(0,0,0,0.5);
-    }
-
-    .cover-frame::after {
-      content: '';
-      position: absolute;
-      z-index: 0;
-      left: 14px;
-      top: 16px;
-      right: -12px;
-      bottom: -12px;
-      border: 1px solid rgba(var(--accent-rgb), 0.45);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    .product-copy {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 18px calc(36px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      min-width: 0;
-      text-shadow: 0 1px 2px rgba(0,0,0,1), 0 2px 18px rgba(0,0,0,0.95);
+      gap: 20px;
     }
 
-    .kicker {
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-intro { display: none; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .ciclos-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .cover {
+      display: block;
+      width: 196px;
+      height: 196px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-etapas {
+      width: 188px;
+      height: 188px;
+      box-shadow: none;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      text-align: center;
+      order: 2;
+    }
+
+    .eyebrow {
       font-size: 10px;
-      letter-spacing: 0.28em;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      line-height: 14px;
+      color: var(--accent);
       text-transform: uppercase;
-      color: rgba(255,255,255,0.9);
+      order: 1;
+    }
+
+    h1, h2.release-title {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.6px;
     }
 
     h1 {
-      font-family: 'Big Shoulders Display', sans-serif;
-      font-weight: 900;
-      font-size: clamp(64px, 16vw, 92px);
-      line-height: 0.84;
-      letter-spacing: -0.02em;
-      color: #fff;
-      text-shadow: 0 2px 20px rgba(0,0,0,1), 0 4px 36px rgba(0,0,0,0.8);
+      font-size: 46px;
+      line-height: 44px;
+    }
+
+    h2.release-title {
+      font-size: 42px;
+      line-height: 40px;
     }
 
     .byline {
       font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #fff;
+      font-weight: 400;
+      line-height: 17px;
+      color: var(--soft);
     }
 
-    .lede {
-      max-width: 38em;
-      font-size: 15px;
-      line-height: 1.6;
-      color: #fff;
+    .credit {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      color: var(--muted);
     }
+
+    .lede { display: none; }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
       list-style: none;
+      order: 3;
     }
 
     .badges li {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fff;
-      background: rgba(9, 11, 16, 0.55);
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px;
-      padding: 6px 10px;
-      text-shadow: none;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      letter-spacing: 0.4px;
+      line-height: 14px;
+      color: var(--soft);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 3px 8px;
     }
 
     .price {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 6px;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
     }
 
     .price-amount {
-      font-family: 'Big Shoulders Display', sans-serif;
-      font-weight: 900;
-      font-size: 44px;
-      line-height: 0.9;
-      letter-spacing: 0.01em;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 24px;
       color: #fff;
     }
 
     .price-more {
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: #fff;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 19px;
+      color: var(--soft);
     }
 
     .price-note {
-      margin-top: -6px;
-      font-size: 13px;
-      color: #fff;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 15px;
+      color: var(--muted);
     }
 
     .store-buy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      margin-top: 6px;
-      padding: 14px 22px;
-      border-radius: 12px;
+      height: 44px;
+      padding: 12px 20px;
+      border-radius: 10px;
       background: var(--accent);
-      color: #041018;
+      color: var(--bg);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      line-height: 18px;
       text-decoration: none;
-      text-shadow: none;
-      box-shadow: 0 10px 28px rgba(0, 180, 216, 0.28);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: filter 0.15s ease, transform 0.15s ease;
     }
 
     .store-buy svg { flex-shrink: 0; }
@@ -328,150 +387,134 @@
         filter: brightness(1.08);
         transform: translateY(-1px);
       }
+      .top-home:hover { color: #fff; }
+      .track-row:hover .track-name { color: var(--accent); }
+      .merch-notify:hover { filter: brightness(1.08); }
+      .merch-card:hover { border-color: rgba(var(--accent-rgb), 0.5); }
+      .footer a:hover { color: #fff; }
     }
 
     .store-buy:active { transform: translateY(0); }
 
-    .section-label {
+    .tracks-card {
+      background: var(--card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 16px 10px;
+    }
+
+    .tracks-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      padding: 0 0 6px;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tracks-label,
+    .tracks-desktop-label {
       font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      line-height: 14px;
+      color: var(--muted);
       text-transform: uppercase;
-      color: #fff;
-      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,0.95);
     }
 
-    .section-label::before,
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(255,255,255,0.2);
+    .tracks-toggle {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 14px;
+      color: var(--accent);
     }
 
-    .tracks { margin-top: 56px; }
+    .tracks-desktop-label { display: none; }
 
     .tracklist {
       display: flex;
       flex-direction: column;
-      padding: 4px 16px;
-      border-radius: 16px;
-      background: rgba(9, 11, 16, 0.62);
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.28),
-        0 16px 40px rgba(0,0,0,0.28);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      backdrop-filter: blur(16px) saturate(1.4);
-      text-shadow: none;
     }
+
+    .tracks-card.is-collapsed .tracklist { display: none; }
 
     .track-row {
       display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: 8px;
-      align-items: baseline;
-      padding: 12px 2px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 9px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       text-decoration: none;
       color: inherit;
     }
 
     .track-row.timed {
-      grid-template-columns: 28px minmax(0, 1fr) auto;
-    }
-
-    .track-time {
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: rgba(255,255,255,0.55);
-      font-variant-numeric: tabular-nums;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
     }
 
     .track-row:last-child { border-bottom: none; }
 
     .track-num {
       font-size: 11px;
-      letter-spacing: 0.08em;
+      font-weight: 500;
+      line-height: 16px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .track-name {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.35;
-      color: #fff;
-    }
-
-    .track-feat {
-      font-weight: 300;
-      color: rgba(255,255,255,0.68);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .track-row:hover .track-name { color: var(--accent); }
-      .track-row:hover .track-feat { color: rgba(0, 180, 216, 0.72); }
-    }
-
-    .release { margin-top: 56px; }
-
-    .release-card {
+    .track-title {
       display: flex;
-      flex-direction: column;
-      gap: 22px;
-      margin-bottom: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(9, 11, 16, 0.66);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.22),
-        0 16px 40px rgba(0,0,0,0.32);
-      -webkit-backdrop-filter: blur(16px) saturate(1.35);
-      backdrop-filter: blur(16px) saturate(1.35);
-      text-shadow: none;
-    }
-
-    .release-cover {
-      display: block;
-      width: min(100%, 280px);
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-    }
-
-    .release-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
       min-width: 0;
     }
 
-    .release-title {
-      font-family: 'Big Shoulders Display', sans-serif;
-      font-weight: 900;
-      font-size: clamp(48px, 12vw, 64px);
-      line-height: 0.86;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .release-credit {
+    .track-name {
       font-size: 13px;
-      line-height: 1.4;
-      color: rgba(255,255,255,0.78);
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--text);
     }
 
-    .merch { margin-top: 56px; }
+    .track-feat {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      color: var(--muted);
+    }
+
+    .track-time {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 16px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .etapas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 20px 16px;
+    }
+
+    .etapas-tracks {
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .merch { display: flex; flex-direction: column; gap: 12px; }
 
     .merch-soon {
       display: flex;
@@ -479,57 +522,55 @@
       align-items: flex-start;
       gap: 8px;
       width: 100%;
-      padding: 26px 22px 24px;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 16px;
-      background: rgba(9, 11, 16, 0.72);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.22),
-        0 16px 40px rgba(0,0,0,0.35);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      backdrop-filter: blur(16px) saturate(1.4);
-      text-align: left;
-      text-shadow: none;
+      padding: 18px;
+      background: var(--card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
     }
 
     .merch-kicker {
       font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 14px;
       color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .merch-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
     }
 
     .merch-soon h3 {
-      margin-top: 8px;
       font-family: 'Big Shoulders Display', sans-serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: 0.01em;
-      line-height: 0.95;
+      line-height: 28px;
       color: #fff;
     }
 
     .merch-soon p {
       max-width: 36em;
-      margin-top: 8px;
-      font-size: 14px;
-      line-height: 1.55;
-      color: rgba(255,255,255,0.82);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 19px;
+      color: var(--soft);
     }
 
     .merch-notify {
       display: inline-flex;
-      margin-top: 16px;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      color: var(--accent);
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: #fff;
-      text-underline-offset: 3px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .merch-notify:hover { color: var(--accent); }
+      line-height: 18px;
+      text-decoration: none;
     }
 
     /* Hueco listo para piezas reales. Vacío, no se pinta. */
@@ -537,7 +578,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 12px;
-      margin-top: 4px;
       list-style: none;
     }
 
@@ -553,7 +593,7 @@
       padding: 16px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: linear-gradient(160deg, rgba(30, 21, 16, 0.9), rgba(19, 14, 8, 0.92));
+      background: var(--card);
       color: inherit;
       text-decoration: none;
     }
@@ -571,7 +611,7 @@
       font-size: 12px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.62);
+      color: rgba(255, 255, 255, 0.62);
     }
 
     .merch-card-price {
@@ -580,110 +620,316 @@
       letter-spacing: 0.04em;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .merch-card:hover { border-color: rgba(var(--accent-rgb), 0.5); }
-    }
-
     .footer {
-      margin-top: 64px;
+      padding: 8px 0;
       text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      line-height: 14px;
+      color: var(--muted);
       text-transform: uppercase;
     }
 
     .footer a {
-      color: rgba(255,255,255,0.55);
+      color: inherit;
       text-decoration: none;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .footer a:hover { color: #fff; }
+    .product-top,
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
     }
 
-    @media (min-width: 800px) {
+    .meta-row { display: contents; }
+
+    .buy-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      order: 4;
+    }
+
+    @media (min-width: 900px) {
+      .top {
+        height: auto;
+        padding: 16px max(24px, calc((100% - 980px) / 2));
+      }
+
+      .brand {
+        font-size: 28px;
+        line-height: 28px;
+      }
+
+      .top-nav { gap: 16px; }
+
+      .top-home { font-size: 13px; gap: 6px; }
+      .top-home-mobile { display: none; }
+      .top-home-desktop { display: inline; }
+      .top-dot { font-size: 13px; }
+      .top-label { letter-spacing: 2.2px; }
+
       .page {
-        width: min(1040px, calc(100% - 80px));
-        padding-top: 40px;
-      }
-
-      .top { margin-bottom: 48px; }
-
-      .brand { font-size: 40px; }
-
-      .product {
-        display: grid;
-        grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
-        gap: 64px;
-        align-items: center;
-      }
-
-      .cover-frame { align-self: center; justify-self: start; }
-
-      .product-copy {
-        padding: 28px 28px 26px;
-        border-radius: 18px;
-        background: rgba(2, 12, 18, 0.62);
-        border: 1px solid rgba(255,255,255,0.14);
-        box-shadow: 0 18px 48px rgba(0,0,0,0.34);
-        -webkit-backdrop-filter: blur(16px) saturate(1.3);
-        backdrop-filter: blur(16px) saturate(1.3);
-        text-shadow: none;
-      }
-
-      .product-copy h1 { text-shadow: none; }
-
-      .store-buy { width: auto; min-width: 240px; }
-
-      .release { margin-top: 72px; }
-
-      .release-card {
-        display: grid;
-        grid-template-columns: 240px minmax(0, 1fr);
+        padding: 36px 0 56px;
         gap: 28px;
-        align-items: center;
-        padding: 20px;
       }
 
-      .release-cover { width: 100%; max-width: none; }
+      main { gap: 28px; }
 
-      .tracks,
-      .merch { margin-top: 72px; }
+      .ciclos-card {
+        gap: 22px;
+        padding: 28px 28px 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
 
-      .tracklist {
+      .page-intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .page-intro-kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.4px;
+        line-height: 14px;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+
+      .page-intro-note {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 18px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .card { border-radius: 18px; }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .etapas {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        padding: 28px 28px 24px;
+      }
+
+      .product-top {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
+        width: 100%;
+      }
+
+      .cover,
+      .cover-etapas {
+        width: 256px;
+        height: 256px;
+        border-radius: 12px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        flex-shrink: 0;
+      }
+
+      .product-info {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-copy {
+        align-items: flex-start;
+        text-align: left;
+        gap: 6px;
+        order: 0;
+      }
+
+      .eyebrow { font-size: 11px; order: 0; }
+
+      h1, h2.release-title {
+        font-size: 52px;
+        line-height: 48px;
+        letter-spacing: 0.8px;
+      }
+
+      .byline,
+      .credit { display: none; }
+
+      .lede {
+        display: block;
+        max-width: 620px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
+        color: var(--soft);
+      }
+
+      .badges { justify-content: flex-end; order: 0; }
+
+      .buy-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        padding-top: 6px;
+        order: 0;
+      }
+
+      .price { align-items: flex-start; }
+
+      .price-amount {
+        font-size: 24px;
+        line-height: 26px;
+      }
+
+      .price-more { line-height: 20px; }
+
+      .price-note {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .store-buy {
+        width: auto;
+        height: auto;
+        min-height: 42px;
+      }
+
+      .tracks-card {
+        background: transparent;
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0;
+        padding: 18px 0 0;
+        box-shadow: none;
+      }
+
+      .tracks-head { display: none; }
+
+      .tracks-desktop-label {
+        display: block;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      .tracks-card.is-collapsed .tracklist { display: grid; }
+
+      .tracklist-album,
+      .tracklist-ep {
         display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 36px;
+      }
+
+      .tracklist-album {
         grid-template-rows: repeat(5, auto);
         grid-auto-flow: column;
-        column-gap: 36px;
-        padding: 8px 28px;
       }
-
-      .tracklist-album .track-row:nth-child(5) { border-bottom: none; }
 
       .tracklist-ep {
         grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
       }
 
+      .tracklist-album .track-row:nth-child(5),
       .tracklist-ep .track-row:nth-child(3),
-      .tracklist-ep .track-row:last-child { border-bottom: none; }
+      .tracklist-album .track-row:last-child,
+      .tracklist-ep .track-row:last-child {
+        border-bottom: none;
+      }
+
+      .etapas-tracks {
+        padding-top: 18px;
+      }
 
       .merch-soon {
         flex-direction: row;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 18px 32px;
-        padding: 28px 32px;
+        gap: 24px;
+        padding: 22px 28px;
+        border-radius: 16px;
       }
 
-      .merch-notify { margin-top: 0; }
+      .merch-soon h3 {
+        font-size: 28px;
+        line-height: 30px;
+      }
+
+      .merch-soon p { line-height: 18px; }
+
+      .merch-kicker { letter-spacing: 2.2px; }
+
+      .merch-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .merch-notify {
+        margin-top: 0;
+        flex-shrink: 0;
+        padding: 11px 18px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff;
+        font-size: 13px;
+        line-height: 16px;
+        gap: 8px;
+      }
+
+      .footer {
+        padding-top: 12px;
+        font-size: 11px;
+        letter-spacing: 2.4px;
+        line-height: 16px;
+      }
     }
 
     @media (max-width: 380px) {
-      .page { width: min(1040px, calc(100% - 32px)); }
-      h1 { font-size: 58px; }
-      .price-amount { font-size: 38px; }
-      .cover-frame::after { right: -8px; bottom: -8px; }
+      .page { padding-left: 14px; padding-right: 14px; }
+      .cover { width: min(196px, 100%); height: auto; aspect-ratio: 1 / 1; }
+      .cover-etapas { width: min(188px, 100%); height: auto; aspect-ratio: 1 / 1; }
+      h1 { font-size: 42px; }
+      h2.release-title { font-size: 38px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -693,120 +939,164 @@
   </style>
 </head>
 <body>
-  <div class="bg-art"></div>
-  <canvas id="space-bg" aria-hidden="true"></canvas>
+  <div class="bg-art" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/">SER</a>
+    <nav class="top-nav" aria-label="Tienda">
+      <a class="top-home" href="/">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M10 6H2M2 6L5.5 2.5M2 6L5.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="top-home-mobile">Inicio</span>
+        <span class="top-home-desktop">Volver a inicio</span>
+      </a>
+      <span class="top-dot" aria-hidden="true">·</span>
+      <span class="top-label" aria-current="page">TIENDA</span>
+    </nav>
+  </header>
 
   <div class="page">
-    <header class="top">
-      <a class="brand" href="/">SER</a>
-      <span class="top-label" aria-current="page">Tienda</span>
-    </header>
+    <div class="page-intro">
+      <p class="page-intro-kicker">Tienda oficial</p>
+      <a class="page-intro-note" href="https://sermusic26.bandcamp.com" target="_blank" rel="noopener noreferrer">Música directa en Bandcamp (WAV, FLAC y MP3) · Sin intermediarios</a>
+    </div>
 
     <main>
-      <article class="product">
-        <div class="cover-frame">
-          <img
-            src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2"
-            alt="Portada de CICLOS, de SER"
-            width="640"
-            height="640"
-            fetchpriority="high"
-          />
+      <article class="ciclos-card" id="ciclos">
+        <div class="card hero">
+          <div class="product-top">
+            <img
+              class="cover"
+              src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2"
+              alt="Portada de CICLOS, de SER"
+              width="640"
+              height="640"
+              fetchpriority="high"
+            />
+            <div class="product-info">
+              <div class="meta-row">
+                <p class="eyebrow">Álbum digital · 2025</p>
+                <ul class="badges" aria-label="Formato">
+                  <li>WAV</li>
+                  <li>FLAC</li>
+                  <li>MP3</li>
+                  <li>10 temas</li>
+                </ul>
+              </div>
+              <div class="hero-copy">
+                <h1>CICLOS</h1>
+                <p class="byline">SER · Post pop · Barcelona</p>
+                <p class="lede">Diez canciones de post pop, hechas enteras por SER en Barcelona. Escucha sin límite en Bandcamp y descarga sin pérdida.</p>
+              </div>
+              <div class="buy-row">
+                <div class="price">
+                  <p class="price-row">
+                    <span class="price-amount">10&nbsp;€</span>
+                    <span class="price-more">o más</span>
+                  </p>
+                  <p class="price-note">1,50&nbsp;€ por canción</p>
+                </div>
+                <a class="store-buy" data-release="CICLOS" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">
+                  Comprar en Bandcamp
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="product-copy">
-          <p class="kicker">Álbum digital</p>
-          <h1>CICLOS</h1>
-          <p class="byline">SER · Post pop · Barcelona</p>
-          <p class="lede">Diez canciones de post pop, hechas enteras por SER. Las escuchas sin límite en Bandcamp y te las bajas en WAV, FLAC o MP3.</p>
-          <ul class="badges" aria-label="Formato">
-            <li>WAV</li>
-            <li>FLAC</li>
-            <li>MP3</li>
-            <li>10 temas</li>
-          </ul>
-          <p class="price">
-            <span class="price-amount">10&nbsp;€</span>
-            <span class="price-more">o más</span>
-          </p>
-          <p class="price-note">Temas sueltos desde 1,50&nbsp;€</p>
-          <a class="store-buy" data-release="CICLOS" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">
-            Comprar en Bandcamp
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
+        <section class="tracks-card" id="ciclos-tracks" aria-labelledby="tracks-label">
+          <button class="tracks-head" type="button" aria-expanded="true" aria-controls="ciclos-tracklist" id="tracks-toggle">
+            <span class="tracks-label" id="tracks-label">Los 10 temas · CICLOS</span>
+            <span class="tracks-toggle" data-open="Ocultar ▴" data-closed="Ver ▾">Ocultar ▴</span>
+          </button>
+          <p class="tracks-desktop-label">Los 10 temas</p>
+          <div class="tracklist tracklist-album" id="ciclos-tracklist">
+            <a class="track-row" href="/falta-poco"><span class="track-num">01</span><span class="track-title"><span class="track-name">FALTA POCO</span> <span class="track-feat">feat. NENX</span></span></a>
+            <a class="track-row" href="/pido"><span class="track-num">02</span><span class="track-title"><span class="track-name">PIDO</span></span></a>
+            <a class="track-row" href="/contigo"><span class="track-num">03</span><span class="track-title"><span class="track-name">CONTIGO</span></span></a>
+            <a class="track-row" href="/no-hice-nada"><span class="track-num">04</span><span class="track-title"><span class="track-name">NO HICE NADA</span> <span class="track-feat">feat. Amigo Bueno</span></span></a>
+            <a class="track-row" href="/hoy"><span class="track-num">05</span><span class="track-title"><span class="track-name">HOY</span></span></a>
+            <a class="track-row" href="/yo-quisiera"><span class="track-num">06</span><span class="track-title"><span class="track-name">YO QUISIERA</span> <span class="track-feat">feat. NENX</span></span></a>
+            <a class="track-row" href="/que-quieres"><span class="track-num">07</span><span class="track-title"><span class="track-name">¿QUÉ QUIERES DE MÍ?</span></span></a>
+            <a class="track-row" href="/sigo-ahi"><span class="track-num">08</span><span class="track-title"><span class="track-name">SIGO AHÍ</span></span></a>
+            <a class="track-row" href="/te-perdi"><span class="track-num">09</span><span class="track-title"><span class="track-name">TE PERDÍ</span></span></a>
+            <a class="track-row" href="/dejame"><span class="track-num">10</span><span class="track-title"><span class="track-name">DÉJAME</span> <span class="track-feat">feat. NENX</span></span></a>
+          </div>
+        </section>
       </article>
 
-      <section class="tracks" aria-labelledby="tracks-label">
-        <h2 class="section-label" id="tracks-label">Los temas</h2>
-        <div class="tracklist tracklist-album">
-          <a class="track-row" href="/falta-poco"><span class="track-num">01</span><span class="track-name">FALTA POCO <span class="track-feat">feat. NENX</span></span></a>
-          <a class="track-row" href="/pido"><span class="track-num">02</span><span class="track-name">PIDO</span></a>
-          <a class="track-row" href="/contigo"><span class="track-num">03</span><span class="track-name">CONTIGO</span></a>
-          <a class="track-row" href="/no-hice-nada"><span class="track-num">04</span><span class="track-name">NO HICE NADA <span class="track-feat">feat. Amigo Bueno</span></span></a>
-          <a class="track-row" href="/hoy"><span class="track-num">05</span><span class="track-name">HOY</span></a>
-          <a class="track-row" href="/yo-quisiera"><span class="track-num">06</span><span class="track-name">YO QUISIERA <span class="track-feat">feat. NENX</span></span></a>
-          <a class="track-row" href="/que-quieres"><span class="track-num">07</span><span class="track-name">¿QUÉ QUIERES DE MÍ?</span></a>
-          <a class="track-row" href="/sigo-ahi"><span class="track-num">08</span><span class="track-name">SIGO AHÍ</span></a>
-          <a class="track-row" href="/te-perdi"><span class="track-num">09</span><span class="track-name">TE PERDÍ</span></a>
-          <a class="track-row" href="/dejame"><span class="track-num">10</span><span class="track-name">DÉJAME <span class="track-feat">feat. NENX</span></span></a>
-        </div>
-      </section>
-
-      <section class="release" aria-labelledby="etapas-title">
-        <h2 class="section-label" id="etapas-label">EP</h2>
-        <article class="release-card">
+      <article class="card etapas" aria-labelledby="etapas-title">
+        <div class="product-top">
           <img
-            class="release-cover"
+            class="cover cover-etapas"
             src="../photos/etapas.jpg"
             alt="Portada de ETAPAS, de SER. Arte de Flores Solano"
             width="1200"
             height="1200"
           />
-          <div class="release-copy">
-            <p class="kicker">EP · 2023</p>
-            <h3 class="release-title" id="etapas-title">ETAPAS</h3>
-            <p class="release-credit">Arte de portada: Flores Solano</p>
-            <ul class="badges" aria-label="Formato">
-              <li>WAV</li>
-              <li>FLAC</li>
-              <li>MP3</li>
-              <li>6 temas</li>
-            </ul>
-            <p class="price">
-              <span class="price-amount">6&nbsp;€</span>
-              <span class="price-more">o más</span>
-            </p>
-            <p class="price-note">Temas sueltos desde 1,50&nbsp;€</p>
-            <a class="store-buy" data-release="ETAPAS" href="https://sermusic26.bandcamp.com/album/etapas" target="_blank" rel="noopener noreferrer">
-              Comprar en Bandcamp
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+          <div class="product-info">
+            <div class="meta-row">
+              <p class="eyebrow">EP digital · 2023</p>
+              <ul class="badges" aria-label="Formato">
+                <li>WAV</li>
+                <li>FLAC</li>
+                <li>MP3</li>
+                <li>6 temas</li>
+              </ul>
+            </div>
+            <div class="hero-copy">
+              <h2 class="release-title" id="etapas-title">ETAPAS</h2>
+              <p class="credit">Arte de portada: Flores Solano</p>
+              <p class="lede">Seis canciones del primer EP de SER. Arte de portada: Flores Solano.</p>
+            </div>
+            <div class="buy-row">
+              <div class="price">
+                <p class="price-row">
+                  <span class="price-amount">6&nbsp;€</span>
+                  <span class="price-more">o más</span>
+                </p>
+                <p class="price-note">1,50&nbsp;€ por canción</p>
+              </div>
+              <a class="store-buy" data-release="ETAPAS" href="https://sermusic26.bandcamp.com/album/etapas" target="_blank" rel="noopener noreferrer">
+                Comprar en Bandcamp
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
           </div>
-        </article>
-        <div class="tracklist tracklist-ep">
-          <div class="track-row timed"><span class="track-num">01</span><span class="track-name">Hace Calor <span class="track-feat">feat. Toba Suárez</span></span><span class="track-time">02:52</span></div>
-          <div class="track-row timed"><span class="track-num">02</span><span class="track-name">Vamos a Bailar</span><span class="track-time">02:44</span></div>
-          <div class="track-row timed"><span class="track-num">03</span><span class="track-name">Crazy Glue <span class="track-feat">feat. Libreaccion</span></span><span class="track-time">02:42</span></div>
-          <div class="track-row timed"><span class="track-num">04</span><span class="track-name">Monotonía</span><span class="track-time">03:13</span></div>
-          <div class="track-row timed"><span class="track-num">05</span><span class="track-name">La Última que te escribo Lado A</span><span class="track-time">03:33</span></div>
-          <div class="track-row timed"><span class="track-num">06</span><span class="track-name">Si</span><span class="track-time">03:42</span></div>
         </div>
-      </section>
+        <div class="etapas-tracks">
+          <p class="tracks-desktop-label">Los 6 temas</p>
+          <div class="tracklist tracklist-ep">
+            <div class="track-row timed"><span class="track-num">01</span><span class="track-title"><span class="track-name">Hace Calor</span> <span class="track-feat">feat. Toba Suárez</span></span><span class="track-time">02:52</span></div>
+            <div class="track-row timed"><span class="track-num">02</span><span class="track-title"><span class="track-name">Vamos a Bailar</span></span><span class="track-time">02:44</span></div>
+            <div class="track-row timed"><span class="track-num">03</span><span class="track-title"><span class="track-name">Crazy Glue</span> <span class="track-feat">feat. Libreaccion</span></span><span class="track-time">02:42</span></div>
+            <div class="track-row timed"><span class="track-num">04</span><span class="track-title"><span class="track-name">Monotonía</span></span><span class="track-time">03:13</span></div>
+            <div class="track-row timed"><span class="track-num">05</span><span class="track-title"><span class="track-name">La Última que te escribo Lado A</span></span><span class="track-time">03:33</span></div>
+            <div class="track-row timed"><span class="track-num">06</span><span class="track-title"><span class="track-name">Si</span></span><span class="track-time">03:42</span></div>
+          </div>
+        </div>
+      </article>
 
       <section class="merch" aria-labelledby="merch-label">
-        <h2 class="section-label" id="merch-label">Merch</h2>
         <div class="merch-soon">
-          <div>
-            <p class="merch-kicker">Próximamente</p>
+          <div class="merch-copy">
+            <p class="merch-kicker" id="merch-label">Merch · Próximamente</p>
             <h3>Camisetas y ediciones limitadas</h3>
             <p>Todavía no hay nada a la venta. Cuando salga, te aviso antes que a nadie.</p>
           </div>
-          <a class="merch-notify" href="/#somos">Avísame cuando salga</a>
+          <a class="merch-notify" href="/#somos">
+            Avísame cuando salga
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
         </div>
         <!--
           Para colgar una pieza real, mete un li.merch-card aquí dentro.
@@ -817,46 +1107,34 @@
       </section>
     </main>
 
-    <p class="footer"><a href="/">SER</a></p>
+    <p class="footer"><a href="/">SER</a> · POST POP · BARCELONA</p>
   </div>
 
   <script>
     (function () {
-      var canvas = document.getElementById('space-bg');
-      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var ctx = canvas.getContext('2d');
-      var stars = [];
+      var card = document.getElementById('ciclos-tracks');
+      var toggle = document.getElementById('tracks-toggle');
+      var label = toggle && toggle.querySelector('.tracks-toggle');
+      if (!card || !toggle || !label) return;
 
-      function resize() {
-        var dpr = window.devicePixelRatio || 1;
-        var w = window.innerWidth;
-        var h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = [];
-        var count = Math.round((w * h) / 28000);
-        for (var i = 0; i < count; i++) {
-          stars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() < 0.85 ? 0.4 + Math.random() * 0.5 : 1.2,
-            a: 0.25 + Math.random() * 0.55
-          });
-        }
-        ctx.clearRect(0, 0, w, h);
-        stars.forEach(function (s) {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(245,240,230,' + s.a + ')';
-          ctx.fill();
-        });
+      function isDesktop() {
+        return window.matchMedia('(min-width: 900px)').matches;
       }
 
-      window.addEventListener('resize', resize);
-      resize();
+      function setOpen(open) {
+        card.classList.toggle('is-collapsed', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        label.textContent = open ? label.getAttribute('data-open') : label.getAttribute('data-closed');
+      }
+
+      toggle.addEventListener('click', function () {
+        if (isDesktop()) return;
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      window.addEventListener('resize', function () {
+        if (isDesktop()) setOpen(true);
+      });
     })();
 
     document.querySelectorAll('.store-buy').forEach(function (buy) {
