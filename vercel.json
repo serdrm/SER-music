@@ -29,6 +29,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/tienda",
+      "destination": "/#tienda",
+      "permanent": true
+    },
+    {
+      "source": "/tienda/",
+      "destination": "/#tienda",
+      "permanent": true
+    }
+  ],
   "crons": [
     {
       "path": "/api/keepalive",

@@ -621,6 +621,287 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* ── Tienda inline ──────────────────────────── */
+    .tienda-panel {
+      width: 100%;
+      padding: 12px 0 4px;
+      text-shadow: none;
+    }
+
+    .tienda-block + .tienda-block { margin-top: 18px; }
+
+    .tienda-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tienda-head .section-label {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .tienda-nav {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tienda-nav button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tienda-nav button:hover { border-color: rgba(var(--accent-rgb),0.5); color: var(--accent); }
+    .tienda-nav button:disabled { opacity: 0.35; cursor: default; }
+
+    .tienda-carousel,
+    .tienda-merch-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 8px;
+      scrollbar-width: none;
+    }
+
+    .tienda-carousel::-webkit-scrollbar,
+    .tienda-merch-row::-webkit-scrollbar { display: none; }
+
+    .tienda-release {
+      flex: 0 0 min(292px, 86%);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .tienda-release-top {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .tienda-cover {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .tienda-kicker {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245,232,200,0.62);
+    }
+
+    .tienda-title {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      color: #fff;
+      margin: 3px 0 6px;
+    }
+
+    .tienda-meta,
+    .tienda-credit {
+      font-size: 11px;
+      line-height: 1.4;
+      color: rgba(245,232,200,0.78);
+    }
+
+    .tienda-credit { margin-top: 2px; color: rgba(245,232,200,0.62); }
+
+    .tienda-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tienda-price strong {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .tienda-price span {
+      font-size: 11px;
+      color: rgba(245,232,200,0.7);
+    }
+
+    .tienda-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #041018;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .tienda-buy:hover { filter: brightness(1.08); }
+
+    .tienda-tracks-toggle {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: rgba(245,232,200,0.82);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .tienda-tracks-toggle[aria-expanded="true"] {
+      border-color: rgba(var(--accent-rgb),0.45);
+      color: var(--accent);
+    }
+
+    .tienda-tracks {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 2px 0 0;
+    }
+
+    .tienda-tracks.open { display: block; }
+
+    .tienda-tracks > * {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(13,37,53,0.9);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .tienda-tracks > *:last-child { border-bottom: none; }
+
+    .tienda-tracks .n {
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tienda-tracks .feat { color: rgba(245,232,200,0.58); font-weight: 300; }
+    .tienda-tracks .t { font-size: 10px; color: rgba(245,232,200,0.45); font-variant-numeric: tabular-nums; }
+
+    .tienda-merch-card {
+      flex: 0 0 calc((100% - 20px) / 3);
+      min-width: 104px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .tienda-merch-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #020C12;
+      border: 1px solid var(--border);
+      color: rgba(245,232,200,0.78);
+    }
+
+    .tienda-merch-art svg { width: 42px; height: 42px; }
+
+    .tienda-merch-name {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 0.95;
+      color: #fff;
+    }
+
+    .tienda-soon {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb),0.35);
+      border-radius: 999px;
+      padding: 3px 7px;
+    }
+
+    .tienda-notify {
+      margin-top: auto;
+      max-width: 100%;
+      font-size: 10px;
+      line-height: 1.25;
+      color: rgba(245,232,200,0.82);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-wrap: balance;
+    }
+
+    .tienda-notify:hover { color: var(--accent); }
+
+    @media (min-width: 768px) {
+      .tienda-release { flex-basis: 430px; }
+      .tienda-release-top { grid-template-columns: 96px minmax(0, 1fr); }
+      .tienda-cover { width: 96px; height: 96px; }
+      .tienda-title { font-size: 32px; }
+      .tienda-merch-card { flex-basis: calc((100% - 20px) / 3); min-width: 0; }
+      .tienda-merch-art { max-height: 88px; }
+      .tienda-merch-art svg { width: 50px; height: 50px; }
+      .tienda-notify { font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tienda-carousel,
+      .tienda-merch-row { scroll-behavior: auto; }
+    }
+
     /* Footer */
     .footer {
       margin-top: 60px;
@@ -1409,10 +1690,10 @@
   <div class="nav-all">
     <button class="ctab" data-tab="shows" onclick="switchTab('shows')">Shows</button>
     
-    <button class="ctab" onclick="toggleAccordion('acc-discog')">Música</button>
-    <button class="ctab" onclick="toggleAccordion('acc-videos')">Videos</button>
+    <button class="ctab active" data-acc="acc-discog" onclick="toggleAccordion('acc-discog')">Música</button>
+    <button class="ctab" data-acc="acc-videos" onclick="toggleAccordion('acc-videos')">Videos</button>
     <button class="ctab prensa-btn" data-tab="prensa" onclick="switchTab('prensa')">Prensa</button>
-    <a class="ctab" href="/tienda" style="text-decoration:none;">Tienda</a>
+    <button class="ctab" data-acc="acc-tienda" onclick="toggleAccordion('acc-tienda')">Tienda</button>
   </div>
 
   <div class="ctab-panel" id="panel-prensa">
@@ -1643,6 +1924,115 @@
     </div><!-- end accordion-body videos -->
   </div><!-- end accordion videos -->
 
+  <div class="accordion" id="acc-tienda">
+    <div class="accordion-body">
+      <div class="tienda-panel" id="tienda">
+        <section class="tienda-block" aria-labelledby="tienda-musica-label">
+          <div class="tienda-head">
+            <p class="section-label" id="tienda-musica-label">Música</p>
+            <div class="tienda-nav">
+              <button type="button" aria-label="Anterior" onclick="scrollTienda('tienda-musica', -1)">‹</button>
+              <button type="button" aria-label="Siguiente" onclick="scrollTienda('tienda-musica', 1)">›</button>
+            </div>
+          </div>
+          <div class="tienda-carousel" id="tienda-musica">
+            <article class="tienda-release">
+              <div class="tienda-release-top">
+                <img class="tienda-cover" src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" alt="Portada de CICLOS, de SER" width="192" height="192" />
+                <div>
+                  <p class="tienda-kicker">Álbum digital · 2025</p>
+                  <h2 class="tienda-title">CICLOS</h2>
+                  <p class="tienda-meta">10 temas · WAV/FLAC/MP3</p>
+                  <p class="tienda-price"><strong>10&nbsp;€</strong> <span>o más</span></p>
+                </div>
+              </div>
+              <a class="tienda-buy" data-release="CICLOS" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">Comprar en Bandcamp</a>
+              <button type="button" class="tienda-tracks-toggle" aria-expanded="false" aria-controls="tracks-ciclos" onclick="toggleTiendaTracks(this)">Ver temas</button>
+              <div class="tienda-tracks" id="tracks-ciclos">
+                <a href="/falta-poco"><span class="n">01</span><span>FALTA POCO <span class="feat">feat. NENX</span></span></a>
+                <a href="/pido"><span class="n">02</span><span>PIDO</span></a>
+                <a href="/contigo"><span class="n">03</span><span>CONTIGO</span></a>
+                <a href="/no-hice-nada"><span class="n">04</span><span>NO HICE NADA <span class="feat">feat. Amigo Bueno</span></span></a>
+                <a href="/hoy"><span class="n">05</span><span>HOY</span></a>
+                <a href="/yo-quisiera"><span class="n">06</span><span>YO QUISIERA <span class="feat">feat. NENX</span></span></a>
+                <a href="/que-quieres"><span class="n">07</span><span>¿QUÉ QUIERES DE MÍ?</span></a>
+                <a href="/sigo-ahi"><span class="n">08</span><span>SIGO AHÍ</span></a>
+                <a href="/te-perdi"><span class="n">09</span><span>TE PERDÍ</span></a>
+                <a href="/dejame"><span class="n">10</span><span>DÉJAME <span class="feat">feat. NENX</span></span></a>
+              </div>
+            </article>
+
+            <article class="tienda-release">
+              <div class="tienda-release-top">
+                <img class="tienda-cover" src="photos/etapas.jpg" alt="Portada de ETAPAS, de SER. Arte de Flores Solano" width="192" height="192" />
+                <div>
+                  <p class="tienda-kicker">EP digital · 2023</p>
+                  <h2 class="tienda-title">ETAPAS</h2>
+                  <p class="tienda-meta">6 temas · WAV/FLAC/MP3</p>
+                  <p class="tienda-credit">Arte de portada: Flores Solano</p>
+                  <p class="tienda-price"><strong>6&nbsp;€</strong> <span>o más</span></p>
+                </div>
+              </div>
+              <a class="tienda-buy" data-release="ETAPAS" href="https://sermusic26.bandcamp.com/album/etapas" target="_blank" rel="noopener noreferrer">Comprar en Bandcamp</a>
+              <button type="button" class="tienda-tracks-toggle" aria-expanded="false" aria-controls="tracks-etapas" onclick="toggleTiendaTracks(this)">Ver temas</button>
+              <div class="tienda-tracks" id="tracks-etapas">
+                <div><span class="n">01</span><span>Hace Calor <span class="feat">feat. Toba Suárez</span></span><span class="t">02:52</span></div>
+                <div><span class="n">02</span><span>Vamos a Bailar</span><span class="t">02:44</span></div>
+                <div><span class="n">03</span><span>Crazy Glue <span class="feat">feat. Libreaccion</span></span><span class="t">02:42</span></div>
+                <div><span class="n">04</span><span>Monotonía</span><span class="t">03:13</span></div>
+                <div><span class="n">05</span><span>La Última que te escribo Lado A</span><span class="t">03:33</span></div>
+                <div><span class="n">06</span><span>Si</span><span class="t">03:42</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tienda-block" aria-labelledby="tienda-merch-label">
+          <div class="tienda-head">
+            <p class="section-label" id="tienda-merch-label">Merch</p>
+          </div>
+          <div class="tienda-merch-row" id="tienda-merch">
+            <article class="tienda-merch-card">
+              <div class="tienda-merch-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 30c2-12 10-18 18-18s16 6 18 18"/>
+                  <path d="M10 34h44c0 8-8 12-22 12S10 42 10 34z"/>
+                  <path d="M32 12v6"/>
+                </svg>
+              </div>
+              <h3 class="tienda-merch-name">Gorra</h3>
+              <span class="tienda-soon">Próximamente</span>
+              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+            </article>
+            <article class="tienda-merch-card">
+              <div class="tienda-merch-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 14l10 6 10-6 8 8-6 4v24H20V26l-6-4 8-8z"/>
+                  <path d="M32 20v30"/>
+                  <path d="M26 28h4M34 28h4M26 36h4M34 36h4"/>
+                </svg>
+              </div>
+              <h3 class="tienda-merch-name">Camisa</h3>
+              <span class="tienda-soon">Próximamente</span>
+              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+            </article>
+            <article class="tienda-merch-card">
+              <div class="tienda-merch-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 16l8 6h8l8-6 8 8-6 5v23H18V29l-6-5 8-8z"/>
+                  <path d="M24 16c2 5 6 8 8 8s6-3 8-8"/>
+                </svg>
+              </div>
+              <h3 class="tienda-merch-name">Franela</h3>
+              <span class="tienda-soon">Próximamente</span>
+              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
 
   <!-- SOMOS section -->
   <div class="somos-section" id="somos">
@@ -1834,17 +2224,33 @@
 
 <script>
 /* ── Video modal ─────────────────────────────── */
+function closeAccordions() {
+  document.querySelectorAll('.accordion').forEach(function(a) { a.classList.remove('open'); });
+}
+
+function setActiveTab(btn) {
+  document.querySelectorAll('.ctab').forEach(function(t) { t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+}
+
 function switchTab(name) {
   const btn = document.querySelector('.ctab[data-tab="' + name + '"]');
   const isOpen = btn.classList.contains('active');
   // close all
   document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.ctab-panel').forEach(p => p.classList.remove('active'));
+  closeAccordions();
   // if it wasn't open, open it; otherwise leave closed (toggle)
   if (!isOpen) {
     btn.classList.add('active');
     document.getElementById('panel-' + name).classList.add('active');
+    keepNavInView();
   }
+}
+
+function keepNavInView() {
+  var nav = document.querySelector('.nav-all');
+  if (nav) nav.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function openVideo(id, title) {
@@ -2094,10 +2500,56 @@ async function sendChat() {
 
 function toggleAccordion(id) {
   var el = document.getElementById(id);
+  var btn = document.querySelector('.ctab[data-acc="' + id + '"]');
   var isOpen = el.classList.contains('open');
-  // Cerrar todos los acordeones antes de abrir el seleccionado
-  document.querySelectorAll('.accordion').forEach(function(a) { a.classList.remove('open'); });
-  if (!isOpen) el.classList.add('open');
+  document.querySelectorAll('.ctab-panel').forEach(function(p) { p.classList.remove('active'); });
+  closeAccordions();
+  setActiveTab(null);
+  if (!isOpen) {
+    el.classList.add('open');
+    setActiveTab(btn);
+    keepNavInView();
+  }
+}
+
+function openAccordion(id) {
+  var el = document.getElementById(id);
+  var btn = document.querySelector('.ctab[data-acc="' + id + '"]');
+  if (!el) return;
+  document.querySelectorAll('.ctab-panel').forEach(function(p) { p.classList.remove('active'); });
+  closeAccordions();
+  el.classList.add('open');
+  setActiveTab(btn);
+}
+
+function toggleTiendaTracks(btn) {
+  var panel = document.getElementById(btn.getAttribute('aria-controls'));
+  var open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+  btn.textContent = open ? 'Ver temas' : 'Ocultar temas';
+  if (panel) panel.classList.toggle('open', !open);
+}
+
+function scrollTienda(id, dir) {
+  var row = document.getElementById(id);
+  if (!row) return;
+  var card = row.querySelector('.tienda-release, .tienda-merch-card');
+  var amount = card ? card.getBoundingClientRect().width + 10 : 220;
+  row.scrollBy({ left: dir * amount, behavior: 'smooth' });
+}
+
+function openTiendaFromHash() {
+  var hash = (location.hash || '').replace('#', '');
+  if (hash !== 'tienda') return;
+  openAccordion('acc-tienda');
+  keepNavInView();
+}
+
+window.addEventListener('hashchange', openTiendaFromHash);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', openTiendaFromHash);
+} else {
+  openTiendaFromHash();
 }
 
 // Parallax background
@@ -2177,6 +2629,12 @@ function toggleAccordion(id) {
   // Alta en la lista SOMOS
   var somosForm = document.getElementById('somos-form');
   if (somosForm) somosForm.addEventListener('submit', function(){ track('subscribe', {}); });
+
+  document.querySelectorAll('.tienda-buy').forEach(function(buy){
+    buy.addEventListener('click', function(){
+      track('bandcamp_buy', { release: buy.getAttribute('data-release') || 'SER' });
+    });
+  });
 })();
 </script>
 </body>
