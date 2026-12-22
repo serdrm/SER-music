@@ -441,6 +441,7 @@
     .release-cover {
       display: block;
       width: min(100%, 280px);
+      height: auto;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       border-radius: 12px;
@@ -643,6 +644,8 @@
         align-items: center;
         padding: 20px;
       }
+
+      .release-cover { width: 100%; max-width: none; }
 
       .tracks,
       .merch { margin-top: 72px; }
