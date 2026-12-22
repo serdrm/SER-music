@@ -137,6 +137,36 @@
       flex-shrink: 0;
     }
 
+    .notify {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .notify:hover { border-color: rgba(255,255,255,0.22); color: #fff; }
+    .notify:active { transform: scale(0.99); }
+    .notify-kicker {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: rgba(255,255,255,0.9);
+    }
+    .notify-copy {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.5);
+    }
+    .notify:hover .notify-copy { color: rgba(255,255,255,0.78); }
+
     .footer {
       margin-top: auto;
       padding: 16px 16px 28px;
@@ -415,6 +445,10 @@
     <a class="platform-btn" href="https://music.amazon.com/albums/B0DY9Q1K98" target="_blank" rel="noopener noreferrer">
       <div class="platform-left"><svg class="platform-icon" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#232F3E"/><path d="M15.5 14.5c-2 1.4-4.9 2.1-7.4.6" stroke="#FF9900" stroke-width="1.5" stroke-linecap="round"/><path d="M14.5 15.5l1.5-.5-.3-1.5" stroke="#FF9900" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="4" y="11" font-size="5.5" fill="white" font-family="Arial" font-weight="bold">amazon</text><text x="4" y="16.5" font-size="4.5" fill="white" font-family="Arial">music</text></svg><span class="platform-name">Amazon Music</span></div>
       <span class="play-pill">ESCUCHAR &#9654;</span>
+    </a>
+    <a class="notify" href="/somos?origen=ciclos">
+      <span class="notify-kicker">Forma parte de SOMOS</span>
+      <span class="notify-copy">Si quieres que te escriba cuando salga música nueva, o cuando toque en tu ciudad.</span>
     </a>
   </div>
   <div class="footer">
