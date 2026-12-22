@@ -682,7 +682,7 @@
     .tienda-merch-row::-webkit-scrollbar { display: none; }
 
     .tienda-release {
-      flex: 0 0 min(248px, 78%);
+      flex: 0 0 min(292px, 86%);
       scroll-snap-align: start;
       display: flex;
       flex-direction: column;
@@ -696,14 +696,14 @@
 
     .tienda-release-top {
       display: grid;
-      grid-template-columns: 84px minmax(0, 1fr);
+      grid-template-columns: 76px minmax(0, 1fr);
       gap: 10px;
       align-items: start;
     }
 
     .tienda-cover {
-      width: 84px;
-      height: 84px;
+      width: 76px;
+      height: 76px;
       object-fit: cover;
       border-radius: 8px;
       display: block;
@@ -875,17 +875,19 @@
 
     .tienda-notify {
       margin-top: auto;
+      max-width: 100%;
       font-size: 10px;
-      line-height: 1.3;
+      line-height: 1.25;
       color: rgba(245,232,200,0.82);
       text-decoration: underline;
       text-underline-offset: 2px;
+      text-wrap: balance;
     }
 
     .tienda-notify:hover { color: var(--accent); }
 
     @media (min-width: 768px) {
-      .tienda-release { flex-basis: 312px; }
+      .tienda-release { flex-basis: 430px; }
       .tienda-release-top { grid-template-columns: 96px minmax(0, 1fr); }
       .tienda-cover { width: 96px; height: 96px; }
       .tienda-title { font-size: 32px; }
@@ -2242,7 +2244,13 @@ function switchTab(name) {
   if (!isOpen) {
     btn.classList.add('active');
     document.getElementById('panel-' + name).classList.add('active');
+    keepNavInView();
   }
+}
+
+function keepNavInView() {
+  var nav = document.querySelector('.nav-all');
+  if (nav) nav.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function openVideo(id, title) {
@@ -2500,6 +2508,7 @@ function toggleAccordion(id) {
   if (!isOpen) {
     el.classList.add('open');
     setActiveTab(btn);
+    keepNavInView();
   }
 }
 
@@ -2533,8 +2542,7 @@ function openTiendaFromHash() {
   var hash = (location.hash || '').replace('#', '');
   if (hash !== 'tienda') return;
   openAccordion('acc-tienda');
-  var nav = document.querySelector('.nav-all');
-  if (nav) nav.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  keepNavInView();
 }
 
 window.addEventListener('hashchange', openTiendaFromHash);
