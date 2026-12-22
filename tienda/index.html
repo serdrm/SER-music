@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/icons/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/icons/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/icons/favicon-192x192.png" type="image/png" sizes="192x192" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#020C12" />
   <title>Tienda — SER</title>
-  <meta name="description" content="CICLOS, el álbum de SER, en digital. 10 € o más en Bandcamp. Streaming ilimitado y descarga en WAV, FLAC y MP3." />
+  <meta name="description" content="CICLOS y ETAPAS, de SER, en digital. WAV, FLAC y MP3 en Bandcamp." />
   <link rel="canonical" href="https://www.ser-music.com/tienda" />
   <meta property="og:title" content="Tienda — SER" />
-  <meta property="og:description" content="CICLOS en digital. 10 € o más. WAV, FLAC y MP3 en Bandcamp." />
+  <meta property="og:description" content="CICLOS y ETAPAS en digital. WAV, FLAC y MP3 en Bandcamp." />
   <meta property="og:url" content="https://www.ser-music.com/tienda" />
   <meta property="og:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tienda — SER" />
-  <meta name="twitter:description" content="CICLOS en digital. 10 € o más. WAV, FLAC y MP3 en Bandcamp." />
+  <meta name="twitter:description" content="CICLOS y ETAPAS en digital. WAV, FLAC y MP3 en Bandcamp." />
   <meta name="twitter:image" content="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,25 +30,51 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicAlbum",
-    "name": "CICLOS",
-    "url": "https://www.ser-music.com/tienda",
-    "image": "https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2",
-    "numTracks": 10,
-    "genre": "Post pop",
-    "byArtist": {
-      "@type": "MusicGroup",
-      "name": "SER",
-      "url": "https://www.ser-music.com"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": "https://sermusic26.bandcamp.com/album/ciclos",
-      "priceCurrency": "EUR",
-      "price": "10",
-      "availability": "https://schema.org/InStock",
-      "description": "Álbum digital, 10 € o más. Temas sueltos desde 1,50 €."
-    }
+    "@graph": [
+      {
+        "@type": "MusicAlbum",
+        "name": "CICLOS",
+        "url": "https://www.ser-music.com/tienda",
+        "image": "https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2",
+        "numTracks": 10,
+        "genre": "Post pop",
+        "byArtist": {
+          "@type": "MusicGroup",
+          "name": "SER",
+          "url": "https://www.ser-music.com"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://sermusic26.bandcamp.com/album/ciclos",
+          "priceCurrency": "EUR",
+          "price": "10",
+          "availability": "https://schema.org/InStock",
+          "description": "Álbum digital, 10 € o más. Temas sueltos desde 1,50 €."
+        }
+      },
+      {
+        "@type": "MusicAlbum",
+        "name": "ETAPAS",
+        "url": "https://www.ser-music.com/tienda",
+        "image": "https://www.ser-music.com/photos/etapas.jpg",
+        "datePublished": "2023-01-31",
+        "numTracks": 6,
+        "creditText": "Arte de portada: Flores Solano",
+        "byArtist": {
+          "@type": "MusicGroup",
+          "name": "SER",
+          "url": "https://www.ser-music.com"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://sermusic26.bandcamp.com/album/etapas",
+          "priceCurrency": "EUR",
+          "price": "6",
+          "availability": "https://schema.org/InStock",
+          "description": "EP digital, 6 € o más. Temas sueltos desde 1,50 €."
+        }
+      }
+    ]
   }
   </script>
   <style>
@@ -349,6 +382,17 @@
       color: inherit;
     }
 
+    .track-row.timed {
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+    }
+
+    .track-time {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.55);
+      font-variant-numeric: tabular-nums;
+    }
+
     .track-row:last-child { border-bottom: none; }
 
     .track-num {
@@ -373,6 +417,57 @@
     @media (hover: hover) and (pointer: fine) {
       .track-row:hover .track-name { color: var(--accent); }
       .track-row:hover .track-feat { color: rgba(0, 180, 216, 0.72); }
+    }
+
+    .release { margin-top: 56px; }
+
+    .release-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 11, 16, 0.66);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 16px 40px rgba(0,0,0,0.32);
+      -webkit-backdrop-filter: blur(16px) saturate(1.35);
+      backdrop-filter: blur(16px) saturate(1.35);
+      text-shadow: none;
+    }
+
+    .release-cover {
+      display: block;
+      width: min(100%, 280px);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+
+    .release-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .release-title {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, 12vw, 64px);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .release-credit {
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.78);
     }
 
     .merch { margin-top: 56px; }
@@ -524,7 +619,30 @@
 
       .cover-frame { align-self: center; justify-self: start; }
 
+      .product-copy {
+        padding: 28px 28px 26px;
+        border-radius: 18px;
+        background: rgba(2, 12, 18, 0.62);
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 18px 48px rgba(0,0,0,0.34);
+        -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        backdrop-filter: blur(16px) saturate(1.3);
+        text-shadow: none;
+      }
+
+      .product-copy h1 { text-shadow: none; }
+
       .store-buy { width: auto; min-width: 240px; }
+
+      .release { margin-top: 72px; }
+
+      .release-card {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 28px;
+        align-items: center;
+        padding: 20px;
+      }
 
       .tracks,
       .merch { margin-top: 72px; }
@@ -537,7 +655,14 @@
         padding: 8px 28px;
       }
 
-      .track-row:nth-child(5) { border-bottom: none; }
+      .tracklist-album .track-row:nth-child(5) { border-bottom: none; }
+
+      .tracklist-ep {
+        grid-template-rows: repeat(3, auto);
+      }
+
+      .tracklist-ep .track-row:nth-child(3),
+      .tracklist-ep .track-row:last-child { border-bottom: none; }
 
       .merch-soon {
         flex-direction: row;
@@ -602,7 +727,7 @@
             <span class="price-more">o más</span>
           </p>
           <p class="price-note">Temas sueltos desde 1,50&nbsp;€</p>
-          <a class="store-buy" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">
+          <a class="store-buy" data-release="CICLOS" href="https://sermusic26.bandcamp.com/album/ciclos" target="_blank" rel="noopener noreferrer">
             Comprar en Bandcamp
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -613,7 +738,7 @@
 
       <section class="tracks" aria-labelledby="tracks-label">
         <h2 class="section-label" id="tracks-label">Los temas</h2>
-        <div class="tracklist">
+        <div class="tracklist tracklist-album">
           <a class="track-row" href="/falta-poco"><span class="track-num">01</span><span class="track-name">FALTA POCO <span class="track-feat">feat. NENX</span></span></a>
           <a class="track-row" href="/pido"><span class="track-num">02</span><span class="track-name">PIDO</span></a>
           <a class="track-row" href="/contigo"><span class="track-num">03</span><span class="track-name">CONTIGO</span></a>
@@ -624,6 +749,49 @@
           <a class="track-row" href="/sigo-ahi"><span class="track-num">08</span><span class="track-name">SIGO AHÍ</span></a>
           <a class="track-row" href="/te-perdi"><span class="track-num">09</span><span class="track-name">TE PERDÍ</span></a>
           <a class="track-row" href="/dejame"><span class="track-num">10</span><span class="track-name">DÉJAME <span class="track-feat">feat. NENX</span></span></a>
+        </div>
+      </section>
+
+      <section class="release" aria-labelledby="etapas-title">
+        <h2 class="section-label" id="etapas-label">EP</h2>
+        <article class="release-card">
+          <img
+            class="release-cover"
+            src="../photos/etapas.jpg"
+            alt="Portada de ETAPAS, de SER. Arte de Flores Solano"
+            width="1200"
+            height="1200"
+          />
+          <div class="release-copy">
+            <p class="kicker">EP · 2023</p>
+            <h3 class="release-title" id="etapas-title">ETAPAS</h3>
+            <p class="release-credit">Arte de portada: Flores Solano</p>
+            <ul class="badges" aria-label="Formato">
+              <li>WAV</li>
+              <li>FLAC</li>
+              <li>MP3</li>
+              <li>6 temas</li>
+            </ul>
+            <p class="price">
+              <span class="price-amount">6&nbsp;€</span>
+              <span class="price-more">o más</span>
+            </p>
+            <p class="price-note">Temas sueltos desde 1,50&nbsp;€</p>
+            <a class="store-buy" data-release="ETAPAS" href="https://sermusic26.bandcamp.com/album/etapas" target="_blank" rel="noopener noreferrer">
+              Comprar en Bandcamp
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 11L11 3M11 3H5.5M11 3V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+        <div class="tracklist tracklist-ep">
+          <div class="track-row timed"><span class="track-num">01</span><span class="track-name">Hace Calor <span class="track-feat">feat. Toba Suárez</span></span><span class="track-time">02:52</span></div>
+          <div class="track-row timed"><span class="track-num">02</span><span class="track-name">Vamos a Bailar</span><span class="track-time">02:44</span></div>
+          <div class="track-row timed"><span class="track-num">03</span><span class="track-name">Crazy Glue <span class="track-feat">feat. Libreaccion</span></span><span class="track-time">02:42</span></div>
+          <div class="track-row timed"><span class="track-num">04</span><span class="track-name">Monotonía</span><span class="track-time">03:13</span></div>
+          <div class="track-row timed"><span class="track-num">05</span><span class="track-name">La Última que te escribo Lado A</span><span class="track-time">03:33</span></div>
+          <div class="track-row timed"><span class="track-num">06</span><span class="track-name">Si</span><span class="track-time">03:42</span></div>
         </div>
       </section>
 
@@ -688,12 +856,11 @@
       resize();
     })();
 
-    var buy = document.querySelector('.store-buy');
-    if (buy) {
+    document.querySelectorAll('.store-buy').forEach(function (buy) {
       buy.addEventListener('click', function () {
-        if (window.va) window.va('event', { name: 'bandcamp_buy', data: { release: 'CICLOS' } });
+        if (window.va) window.va('event', { name: 'bandcamp_buy', data: { release: buy.getAttribute('data-release') || 'SER' } });
       });
-    }
+    });
   </script>
 </body>
 </html>
