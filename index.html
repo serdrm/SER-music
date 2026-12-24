@@ -120,6 +120,7 @@
     .tagline { animation: enter-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.45s both; }
     .links-row { animation: enter-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.62s both; }
     .nav-all   { animation: enter-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.8s  both; }
+    .somos-invite { animation: enter-up 0.7s cubic-bezier(0.16,1,0.3,1) 0.92s both; }
 
     .meta {
       font-size: 10px;
@@ -190,6 +191,10 @@
         letter-spacing: 0.04em;
         padding: 9px 4px;
         min-width: 50px;
+      }
+      .somos-invite-btn {
+        width: min(280px, 100%);
+        font-size: 13px;
       }
     }
 
@@ -565,6 +570,59 @@
       padding: 9px 8px;
     }
 
+    /* ── Invitación a SOMOS ─────────────────────── */
+    .somos-invite {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin: 6px 0 14px;
+    }
+    .somos-invite-line {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(245,232,200,0.88);
+      text-align: center;
+      text-shadow: 0 1px 8px rgba(0,0,0,1), 0 2px 16px rgba(0,0,0,0.9);
+    }
+    .somos-invite-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 20px;
+      background: #00B4D8;
+      border: 1px solid rgba(0,180,216,0.95);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      box-shadow: 0 0 0 1px rgba(0,180,216,0.28), 0 8px 28px rgba(0,180,216,0.38), 0 2px 10px rgba(0,0,0,0.45);
+      transition: transform 0.15s, box-shadow 0.18s, filter 0.18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .somos-invite-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 0 0 1px rgba(0,180,216,0.4), 0 10px 32px rgba(0,180,216,0.48), 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .somos-invite-btn:active { transform: scale(0.985); }
+    .somos-invite-btn:focus-visible {
+      outline: 2px solid #00B4D8;
+      outline-offset: 3px;
+    }
+    .somos-invite-arrow {
+      font-size: 15px;
+      line-height: 1;
+      transform: translateX(0);
+      transition: transform 0.18s;
+    }
+    .somos-invite-btn:hover .somos-invite-arrow { transform: translateX(3px); }
+
     /* ── Acordeón discografía / videos ──────────── */
     .accordion {
       width: 100%;
@@ -925,6 +983,9 @@
       .links-row { gap: 6px; }
       .ctab { font-size: 9px; padding: 8px 0; }
       .tagline { font-size: 9px; letter-spacing: 0.14em; margin-bottom: 14px; }
+      .somos-invite { margin-bottom: 12px; }
+      .somos-invite-line { font-size: 11px; }
+      .somos-invite-btn { min-height: 42px; padding: 10px 18px; }
     }
 
     /* ── Desktop ─────────────────────────────────── */
@@ -1729,7 +1790,11 @@
     <button class="ctab" data-acc="acc-videos" onclick="toggleAccordion('acc-videos')">Videos</button>
     <button class="ctab prensa-btn" data-tab="prensa" onclick="switchTab('prensa')">Prensa</button>
     <button class="ctab" data-acc="acc-tienda" onclick="toggleAccordion('acc-tienda')">Tienda</button>
-    <a class="ctab" href="/somos">SOMOS</a>
+  </div>
+
+  <div class="somos-invite">
+    <p class="somos-invite-line">Soy SER, pero juntos SOMOS.</p>
+    <a class="somos-invite-btn" href="/somos">Únete a SOMOS <span class="somos-invite-arrow" aria-hidden="true">→</span></a>
   </div>
 
   <div class="ctab-panel" id="panel-prensa">

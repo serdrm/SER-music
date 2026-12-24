@@ -233,6 +233,9 @@ test('la página, el enlace de ciclos y la doc no nombran lo prohibido ni claves
   assert.doesNotMatch(pagina, /clamp\(64px/);
   const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(home, /href="\/somos"/);
+  assert.match(home, /class="somos-invite-btn" href="\/somos"/);
+  assert.match(home, /Únete a SOMOS/);
+  assert.doesNotMatch(home, /<a class="ctab" href="\/somos">/);
   assert.match(home, /fetch\('\/api\/avisame'/);
   assert.doesNotMatch(home, /fetch\('\/api\/subscribe'/);
   assert.match(home, /origen: 'web'/);

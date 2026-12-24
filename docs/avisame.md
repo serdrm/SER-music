@@ -9,7 +9,7 @@ La lista vive en `public.suscriptores` del proyecto Supabase `ser-music`. RLS es
 - Página: `somos/index.html` → `https://www.ser-music.com/somos`
 - `/avisame` redirige a `/somos` (la query se conserva)
 - API: `POST /api/avisame` (`api/avisame.js`, runtime edge)
-- Desde la portada, el menú **SOMOS**, el pie y la sección `#somos` llevan a `/somos`
+- Desde la portada, la llamada **Únete a SOMOS** bajo el menú, el pie y la sección `#somos` llevan a `/somos`
 - El formulario de la portada usa el mismo `POST /api/avisame`
 - Desde `/ciclos` hay un enlace a `/somos?origen=ciclos`
 - En `/somos`, SER y «Volver a ser-music.com» regresan a `/`
