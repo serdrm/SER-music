@@ -1175,6 +1175,14 @@
       gap: 8px;
       width: 100%;
       max-width: 320px;
+      position: relative;
+    }
+    .somos-hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
     .somos-input {
       flex: 1;
@@ -2093,6 +2101,8 @@
           action="https://formspree.io/f/xykabnza"
           method="POST"
           onsubmit="handleSomos(event)">
+      <input class="somos-hp" type="text" name="website" tabindex="-1"
+             autocomplete="off" aria-hidden="true" />
       <input class="somos-input" type="email" name="email"
              placeholder="tu@email.com" required />
       <button class="somos-submit" type="submit">Entrar</button>
