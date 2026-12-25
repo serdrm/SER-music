@@ -139,7 +139,7 @@
   .btn-primary:disabled { opacity: 0.5; cursor: default; }
 
   .filters.saltos { margin: 18px 0 8px; }
-  #redes, #sitio, #subsCard { scroll-margin-top: 12px; }
+  #redes, #sitio, #subsCard, #spamCard { scroll-margin-top: 12px; }
   #sitio { margin-top: 20px; }
   .section-head {
     display: flex; align-items: baseline; justify-content: space-between;
@@ -223,6 +223,16 @@
     display: flex; height: 14px; border-radius: 999px; overflow: hidden;
     background: var(--grid); margin-top: 12px;
   }
+  .btn-fila {
+    background: none; border: none; padding: 0; cursor: pointer;
+    color: var(--muted); font-size: 12px; font-family: inherit; text-decoration: underline;
+  }
+  .btn-fila:hover { color: var(--ink-2); }
+  .dominios { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .dominio {
+    font-size: 12px; color: var(--ink-2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+  }
 </style>
   <link rel="stylesheet" href="../assets/liquid-glass.css" />
   <script defer src="/assets/meta-pixel.js"></script>
@@ -253,6 +263,7 @@
     <button type="button" data-goto="redes">Redes</button>
     <button type="button" data-goto="sitio">Sitio web</button>
     <button type="button" data-goto="subsCard">Lista SOMOS</button>
+    <button type="button" data-goto="spamCard">Correos spam</button>
   </nav>
 
   <section id="redes">
@@ -306,6 +317,17 @@
     </div>
 
     <div id="subsList"></div>
+  </div>
+
+  <div class="card" id="spamCard" style="margin-top:16px">
+    <div class="card-head">
+      <div>
+        <h2>Correos spam</h2>
+        <div class="sub" id="spamSub">Altas bloqueadas o apartadas de la lista</div>
+      </div>
+    </div>
+    <div id="spamDominios"></div>
+    <div id="spamList"></div>
   </div>
 </div>
 
@@ -600,6 +622,38 @@ function linea(id, datos) {
 
 /* ---------------- Lista SOMOS ---------------- */
 let suscriptores = [];
+let correosSpam = [];
+let dominiosSpam = [];
+
+function fechaCortaIso(iso) {
+  return iso ? String(iso).slice(0, 10) : '';
+}
+
+function pintarSpam() {
+  const lista = el('spamList');
+  const dominios = el('spamDominios');
+  el('spamSub').textContent = correosSpam.length
+    ? `${fmt(correosSpam.length)} ${correosSpam.length === 1 ? 'correo apartado' : 'correos apartados'}`
+    : 'Altas bloqueadas o apartadas de la lista';
+
+  dominios.innerHTML = dominiosSpam.length
+    ? `<p class="sub" style="margin-bottom:8px">Dominios bloqueados</p>
+       <div class="dominios">${dominiosSpam.map(d =>
+         `<span class="dominio">${esc(d.dominio)}</span>`).join('')}</div>`
+    : '';
+
+  lista.innerHTML = correosSpam.length
+    ? `<div class="table-wrap"><table>
+        <thead><tr><th>Correo</th><th>Motivo</th><th class="num">Intentos</th><th>Último intento</th><th></th></tr></thead>
+        <tbody>${correosSpam.map(s => `<tr>
+          <td>${esc(s.email)}</td>
+          <td>${esc(s.motivo || '')}</td>
+          <td class="num">${fmt(s.intentos || 0)}</td>
+          <td class="num">${esc(fechaCortaIso(s.ultimo_intento_en))}</td>
+          <td><button type="button" class="btn-fila" data-restaurar="${esc(s.email)}">Restaurar</button></td>
+        </tr>`).join('')}</tbody></table></div>`
+    : '<p class="empty">No hay correos en esta carpeta.</p>';
+}
 
 async function cargarSubs() {
   const lista = el('subsList');
@@ -608,9 +662,12 @@ async function cargarSubs() {
     const d = await res.json();
     if (!res.ok) {
       lista.innerHTML = `<p class="empty">${esc(d.error || 'Error ' + res.status)}</p>`;
+      el('spamList').innerHTML = `<p class="empty">${esc(d.error || 'Error ' + res.status)}</p>`;
       return;
     }
     suscriptores = d.suscriptores || [];
+    correosSpam = d.spam || [];
+    dominiosSpam = d.dominios_spam || [];
     el('subsSub').textContent = suscriptores.length
       ? `${fmt(suscriptores.length)} ${suscriptores.length === 1 ? 'correo suscrito' : 'correos suscritos'}`
       : 'Correos suscritos desde la web';
@@ -618,17 +675,56 @@ async function cargarSubs() {
 
     lista.innerHTML = suscriptores.length
       ? `<div class="table-wrap"><table>
-          <thead><tr><th>Correo</th><th>Ciudad</th><th>Alta</th><th>Origen</th></tr></thead>
+          <thead><tr><th>Correo</th><th>Ciudad</th><th>Alta</th><th>Origen</th><th></th></tr></thead>
           <tbody>${suscriptores.map(s => `<tr>
             <td>${esc(s.email)}</td>
             <td>${esc(s.ciudad || '')}</td>
             <td class="num">${s.creado_en ? s.creado_en.slice(0, 10) : ''}</td>
-            <td>${esc(s.origen || '')}</td></tr>`).join('')}</tbody></table></div>`
+            <td>${esc(s.origen || '')}</td>
+            <td><button type="button" class="btn-fila" data-spam="${esc(s.email)}">Spam</button></td>
+          </tr>`).join('')}</tbody></table></div>`
       : '<p class="empty">Todavía no hay correos. Usa «Importar» para traer los que ya tienes.</p>';
+    pintarSpam();
   } catch (_) {
     lista.innerHTML = '<p class="empty">No se pudo cargar la lista.</p>';
   }
 }
+
+async function accionSpam(accion, email, extra) {
+  const res = await fetch('/api/subscribers', {
+    method: 'PATCH',
+    headers: { 'x-panel-key': clave, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ accion, email, ...(extra || {}) }),
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    alert(d.error || ('Error ' + res.status));
+    return;
+  }
+  cargarSubs();
+}
+
+el('subsList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-spam]');
+  if (!btn) return;
+  const email = btn.getAttribute('data-spam') || '';
+  if (!email) return;
+  if (!confirm('¿Apartar este correo como spam?')) return;
+  const dominio = email.includes('@') ? email.slice(email.lastIndexOf('@') + 1) : '';
+  const bloquear = dominio
+    ? confirm('¿Bloquear también el dominio ' + dominio + '?')
+    : false;
+  accionSpam('spam', email, { bloquear_dominio: bloquear });
+});
+
+el('spamList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-restaurar]');
+  if (!btn) return;
+  const email = btn.getAttribute('data-restaurar') || '';
+  if (!email) return;
+  if (!confirm('¿Devolver este correo a la lista SOMOS?')) return;
+  accionSpam('restaurar', email);
+});
 
 function verImport() {
   const box = el('importBox');

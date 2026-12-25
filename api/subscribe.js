@@ -1,7 +1,16 @@
 export const config = { runtime: 'edge' };
 
+import {
+  bloquearSiSpam,
+  claveServicio,
+  correoValido,
+  honeypotRelleno,
+  registrarIntentoSpam,
+} from './_lib/spam.mjs';
+
 const FORMSPREE = 'https://formspree.io/f/xykabnza';
 const RESPONDER_A = 'unsergioromero@gmail.com';
+const EXITO_SILENCIOSO = { ok: true, guardado: false, nuevo: false };
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -159,25 +168,57 @@ async function enviarBienvenida(email) {
   }
 }
 
+async function leerAlta(req) {
+  const ct = req.headers.get('content-type') || '';
+  if (ct.includes('application/json')) {
+    const raw = await req.json();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return raw;
+  }
+  const form = await req.formData();
+  return {
+    email: form.get('email'),
+    website: form.get('website'),
+    company: form.get('company'),
+    ciudad: form.get('ciudad'),
+    origen: form.get('origen'),
+  };
+}
+
 export default async function handler(req) {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-  let email = '';
+  let raw = {};
   try {
-    const ct = req.headers.get('content-type') || '';
-    if (ct.includes('application/json')) {
-      email = (await req.json()).email || '';
-    } else {
-      email = (await req.formData()).get('email') || '';
-    }
+    raw = await leerAlta(req);
   } catch (_) {
     return json({ error: 'Petición inválida' }, 400);
   }
 
-  email = String(email).trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(email) || email.length > 254) {
+  const email = String(raw.email || '').trim().toLowerCase();
+  const origen = String(raw.origen || 'web').trim() || 'web';
+  const ciudad = typeof raw.ciudad === 'string' ? raw.ciudad.trim() : '';
+  const spamDeps = {
+    url: String(process.env.SUPABASE_URL || '').trim(),
+    key: claveServicio(process.env),
+  };
+
+  if (honeypotRelleno(raw)) {
+    if (correoValido(email)) {
+      await registrarIntentoSpam(
+        { email, motivo: 'honeypot', origen, ciudad: ciudad || null },
+        spamDeps
+      );
+    }
+    return json(EXITO_SILENCIOSO);
+  }
+
+  if (!correoValido(email)) {
     return json({ error: 'Correo no válido' }, 400);
   }
+
+  const spam = await bloquearSiSpam(email, { origen, ciudad: ciudad || null }, spamDeps);
+  if (spam.bloqueado) return json(EXITO_SILENCIOSO);
 
   const [guardado] = await Promise.all([guardar(email, 'web'), avisarFormspree(email)]);
 
