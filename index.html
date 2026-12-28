@@ -643,30 +643,6 @@
       margin-bottom: 0;
     }
 
-    .tienda-nav {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .tienda-nav button {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .tienda-nav button:hover { border-color: rgba(var(--accent-rgb),0.5); color: var(--accent); }
-    .tienda-nav button:disabled { opacity: 0.35; cursor: default; }
-
-    .tienda-carousel,
     .tienda-merch-row {
       display: flex;
       gap: 10px;
@@ -678,12 +654,16 @@
       scrollbar-width: none;
     }
 
-    .tienda-carousel::-webkit-scrollbar,
     .tienda-merch-row::-webkit-scrollbar { display: none; }
 
+    .tienda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 2px 2px 8px;
+    }
+
     .tienda-release {
-      flex: 0 0 min(292px, 86%);
-      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -692,6 +672,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       min-width: 0;
+    }
+
+    .tienda-grid .tienda-release-top {
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .tienda-grid .tienda-cover {
+      width: 56px;
+      height: 56px;
+    }
+
+    .tienda-grid .tienda-title {
+      font-size: 20px;
     }
 
     .tienda-release-top {
@@ -886,19 +880,32 @@
 
     .tienda-notify:hover { color: var(--accent); }
 
+    @media (max-width: 420px) {
+      .tienda-grid { grid-template-columns: 1fr; }
+      .tienda-grid .tienda-release-top {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .tienda-grid .tienda-cover { width: 76px; height: 76px; }
+      .tienda-grid .tienda-title { font-size: 28px; }
+    }
+
     @media (min-width: 768px) {
-      .tienda-release { flex-basis: 430px; }
-      .tienda-release-top { grid-template-columns: 96px minmax(0, 1fr); }
-      .tienda-cover { width: 96px; height: 96px; }
-      .tienda-title { font-size: 32px; }
+      .tienda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tienda-grid .tienda-release-top { grid-template-columns: 72px minmax(0, 1fr); }
+      .tienda-grid .tienda-cover { width: 72px; height: 72px; }
+      .tienda-grid .tienda-title { font-size: 26px; }
       .tienda-merch-card { flex-basis: calc((100% - 20px) / 3); min-width: 0; }
       .tienda-merch-art { max-height: 88px; }
       .tienda-merch-art svg { width: 50px; height: 50px; }
       .tienda-notify { font-size: 11px; }
     }
 
+    @media (min-width: 1100px) {
+      .tienda-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .tienda-carousel,
       .tienda-merch-row { scroll-behavior: auto; }
     }
 
@@ -1941,12 +1948,8 @@
         <section class="tienda-block" aria-labelledby="tienda-musica-label">
           <div class="tienda-head">
             <p class="section-label" id="tienda-musica-label">Música</p>
-            <div class="tienda-nav">
-              <button type="button" aria-label="Anterior" onclick="scrollTienda('tienda-musica', -1)">‹</button>
-              <button type="button" aria-label="Siguiente" onclick="scrollTienda('tienda-musica', 1)">›</button>
-            </div>
           </div>
-          <div class="tienda-carousel" id="tienda-musica">
+          <div class="tienda-grid" id="tienda-musica">
             <article class="tienda-release">
               <div class="tienda-release-top">
                 <img class="tienda-cover" src="https://i.scdn.co/image/ab67616d0000b2737b53010fcb2c3e1c269bc7c2" alt="Portada de CICLOS, de SER" width="192" height="192" />
@@ -1994,6 +1997,19 @@
                 <div><span class="n">05</span><span>La Última que te escribo Lado A</span><span class="t">03:33</span></div>
                 <div><span class="n">06</span><span>Si</span><span class="t">03:42</span></div>
               </div>
+            </article>
+
+            <article class="tienda-release">
+              <div class="tienda-release-top">
+                <img class="tienda-cover" src="photos/que-quieres-de-mi.jpg" alt="Portada de ¿Qué quieres de mí?, de SER" width="192" height="192" />
+                <div>
+                  <p class="tienda-kicker">Single digital · 2024</p>
+                  <h2 class="tienda-title">¿QUÉ QUIERES DE MÍ?</h2>
+                  <p class="tienda-meta">1 tema · WAV/FLAC/MP3</p>
+                  <p class="tienda-price"><strong>1,50&nbsp;€</strong> <span>o más</span></p>
+                </div>
+              </div>
+              <a class="tienda-buy" data-release="¿QUÉ QUIERES DE MÍ?" href="https://sermusic26.bandcamp.com/track/qu-quieres-de-m-2" target="_blank" rel="noopener noreferrer">Comprar en Bandcamp</a>
             </article>
 
             <article class="tienda-release">
@@ -2606,14 +2622,6 @@ function toggleTiendaTracks(btn) {
   btn.setAttribute('aria-expanded', open ? 'false' : 'true');
   btn.textContent = open ? 'Ver temas' : 'Ocultar temas';
   if (panel) panel.classList.toggle('open', !open);
-}
-
-function scrollTienda(id, dir) {
-  var row = document.getElementById(id);
-  if (!row) return;
-  var card = row.querySelector('.tienda-release, .tienda-merch-card');
-  var amount = card ? card.getBoundingClientRect().width + 10 : 220;
-  row.scrollBy({ left: dir * amount, behavior: 'smooth' });
 }
 
 function openTiendaFromHash() {
