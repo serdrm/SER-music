@@ -643,18 +643,19 @@
       margin-bottom: 0;
     }
 
-    .tienda-merch-row {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 2px 8px;
-      scrollbar-width: none;
+    .tienda-merch-intro {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(245,232,200,0.78);
+      margin: -2px 0 12px;
     }
 
-    .tienda-merch-row::-webkit-scrollbar { display: none; }
+    .tienda-merch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 2px 2px 4px;
+    }
 
     .tienda-grid {
       display: grid;
@@ -819,66 +820,80 @@
     .tienda-tracks .t { font-size: 10px; color: rgba(245,232,200,0.45); font-variant-numeric: tabular-nums; }
 
     .tienda-merch-card {
-      flex: 0 0 calc((100% - 20px) / 3);
-      min-width: 104px;
-      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 8px 10px;
+      min-width: 0;
+      overflow: hidden;
       border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
+      background: #F0DFCB;
+      border: 1px solid rgba(22,21,19,0.12);
+      color: #161513;
+      text-decoration: none;
+      text-shadow: none;
     }
 
-    .tienda-merch-art {
+    .tienda-merch-card:hover { filter: brightness(1.03); }
+
+    .tienda-merch-photo {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      max-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: #020C12;
-      border: 1px solid var(--border);
-      color: rgba(245,232,200,0.78);
+      height: auto;
+      display: block;
+      background: #E6E0D6;
     }
 
-    .tienda-merch-art svg { width: 42px; height: 42px; }
+    .tienda-merch-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 12px 14px;
+    }
 
     .tienda-merch-name {
       font-family: 'Big Shoulders Display', sans-serif;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 26px;
       line-height: 0.95;
-      color: #fff;
+      color: #161513;
     }
 
-    .tienda-soon {
-      font-size: 8px;
+    .tienda-merch-meta {
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(22,21,19,0.72);
+    }
+
+    .tienda-merch-price {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1;
+      color: #161513;
+      margin-top: 2px;
+    }
+
+    .tienda-merch-cta,
+    .tienda-merch-shop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #ED6126;
+      color: #161513;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(var(--accent-rgb),0.35);
-      border-radius: 999px;
-      padding: 3px 7px;
+      text-decoration: none;
+      text-shadow: none;
     }
 
-    .tienda-notify {
-      margin-top: auto;
-      max-width: 100%;
-      font-size: 10px;
-      line-height: 1.25;
-      color: rgba(245,232,200,0.82);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      text-wrap: balance;
+    .tienda-merch-shop {
+      margin-top: 12px;
+      background: #74B29B;
     }
 
-    .tienda-notify:hover { color: var(--accent); }
+    .tienda-merch-card:hover .tienda-merch-cta,
+    .tienda-merch-shop:hover { filter: brightness(1.06); }
 
     @media (max-width: 420px) {
       .tienda-grid { grid-template-columns: 1fr; }
@@ -895,18 +910,12 @@
       .tienda-grid .tienda-release-top { grid-template-columns: 72px minmax(0, 1fr); }
       .tienda-grid .tienda-cover { width: 72px; height: 72px; }
       .tienda-grid .tienda-title { font-size: 26px; }
-      .tienda-merch-card { flex-basis: calc((100% - 20px) / 3); min-width: 0; }
-      .tienda-merch-art { max-height: 88px; }
-      .tienda-merch-art svg { width: 50px; height: 50px; }
-      .tienda-notify { font-size: 11px; }
+      .tienda-merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tienda-merch-name { font-size: 28px; }
     }
 
     @media (min-width: 1100px) {
       .tienda-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tienda-merch-row { scroll-behavior: auto; }
     }
 
     /* Footer */
@@ -2057,43 +2066,28 @@
           <div class="tienda-head">
             <p class="section-label" id="tienda-merch-label">Merch</p>
           </div>
-          <div class="tienda-merch-row" id="tienda-merch">
-            <article class="tienda-merch-card">
-              <div class="tienda-merch-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 30c2-12 10-18 18-18s16 6 18 18"/>
-                  <path d="M10 34h44c0 8-8 12-22 12S10 42 10 34z"/>
-                  <path d="M32 12v6"/>
-                </svg>
+          <p class="tienda-merch-intro">Camisetas boxy de algodón orgánico, impresas bajo demanda.</p>
+          <div class="tienda-merch-grid" id="tienda-merch">
+            <a class="tienda-merch-card" href="https://sermusic.myspreadshop.es/ser+sigo+ahi+camiseta+boxy-A32c6f663e8fd8dea" target="_blank" rel="noopener">
+              <img class="tienda-merch-photo" src="photos/merch-sigo-ahi.jpg" alt="Camiseta boxy SER · Sigo ahí, negra y blanca, frente y espalda" width="1000" height="935" />
+              <div class="tienda-merch-body">
+                <h3 class="tienda-merch-name">SER · Sigo ahí</h3>
+                <p class="tienda-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
+                <p class="tienda-merch-price">40&nbsp;€</p>
+                <span class="tienda-merch-cta">Ver camiseta</span>
               </div>
-              <h3 class="tienda-merch-name">Gorra</h3>
-              <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
-            </article>
-            <article class="tienda-merch-card">
-              <div class="tienda-merch-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 14l10 6 10-6 8 8-6 4v24H20V26l-6-4 8-8z"/>
-                  <path d="M32 20v30"/>
-                  <path d="M26 28h4M34 28h4M26 36h4M34 36h4"/>
-                </svg>
+            </a>
+            <a class="tienda-merch-card" href="https://sermusic.myspreadshop.es/ser+que+quieres+de+mi+camiseta+boxy-A32c6f8f06d5e9cba" target="_blank" rel="noopener">
+              <img class="tienda-merch-photo" src="photos/merch-que-quieres.jpg" alt="Camiseta boxy SER · ¿Qué quieres de mí?, negra y blanca, frente y espalda" width="1000" height="935" />
+              <div class="tienda-merch-body">
+                <h3 class="tienda-merch-name">SER · ¿Qué quieres de mí?</h3>
+                <p class="tienda-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
+                <p class="tienda-merch-price">40&nbsp;€</p>
+                <span class="tienda-merch-cta">Ver camiseta</span>
               </div>
-              <h3 class="tienda-merch-name">Camisa</h3>
-              <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
-            </article>
-            <article class="tienda-merch-card">
-              <div class="tienda-merch-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 16l8 6h8l8-6 8 8-6 5v23H18V29l-6-5 8-8z"/>
-                  <path d="M24 16c2 5 6 8 8 8s6-3 8-8"/>
-                </svg>
-              </div>
-              <h3 class="tienda-merch-name">Franela</h3>
-              <span class="tienda-soon">Próximamente</span>
-              <a class="tienda-notify" href="#somos">Avísame cuando salga</a>
-            </article>
+            </a>
           </div>
+          <a class="tienda-merch-shop" href="https://sermusic.myspreadshop.es" target="_blank" rel="noopener">Ver tienda</a>
         </section>
       </div>
     </div>
