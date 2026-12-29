@@ -1,0 +1,131 @@
+/* Merch Spreadshop — bloque autónomo, independiente de la cuadrícula de lanzamientos. */
+
+.ser-merch {
+  width: 100%;
+  margin-top: 18px;
+  text-shadow: none;
+}
+
+.ser-merch-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 1), 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+
+.ser-merch-label::before,
+.ser-merch-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ser-merch-intro {
+  margin: -2px 0 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(245, 232, 200, 0.78);
+}
+
+.ser-merch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 2px 2px 4px;
+}
+
+.ser-merch-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #F0DFCB;
+  border: 1px solid rgba(22, 21, 19, 0.12);
+  color: #161513;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.ser-merch-card:hover { filter: brightness(1.03); }
+
+.ser-merch-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #E6E0D6;
+}
+
+.ser-merch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 14px;
+}
+
+.ser-merch-name {
+  margin: 0;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 0.95;
+  color: #161513;
+}
+
+.ser-merch-meta {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: rgba(22, 21, 19, 0.72);
+}
+
+.ser-merch-price {
+  margin: 2px 0 0;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1;
+  color: #161513;
+}
+
+.ser-merch-cta,
+.ser-merch-shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #ED6126;
+  color: #161513;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.ser-merch-shop {
+  margin-top: 12px;
+  background: #74B29B;
+}
+
+.ser-merch-card:hover .ser-merch-cta,
+.ser-merch-shop:hover { filter: brightness(1.06); }
+
+@media (min-width: 768px) {
+  .ser-merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ser-merch-name { font-size: 28px; }
+}

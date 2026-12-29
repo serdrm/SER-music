@@ -643,20 +643,6 @@
       margin-bottom: 0;
     }
 
-    .tienda-merch-intro {
-      font-size: 12px;
-      line-height: 1.45;
-      color: rgba(245,232,200,0.78);
-      margin: -2px 0 12px;
-    }
-
-    .tienda-merch-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 2px 2px 4px;
-    }
-
     .tienda-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -819,82 +805,6 @@
     .tienda-tracks .feat { color: rgba(245,232,200,0.58); font-weight: 300; }
     .tienda-tracks .t { font-size: 10px; color: rgba(245,232,200,0.45); font-variant-numeric: tabular-nums; }
 
-    .tienda-merch-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #F0DFCB;
-      border: 1px solid rgba(22,21,19,0.12);
-      color: #161513;
-      text-decoration: none;
-      text-shadow: none;
-    }
-
-    .tienda-merch-card:hover { filter: brightness(1.03); }
-
-    .tienda-merch-photo {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #E6E0D6;
-    }
-
-    .tienda-merch-body {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 12px 12px 14px;
-    }
-
-    .tienda-merch-name {
-      font-family: 'Big Shoulders Display', sans-serif;
-      font-weight: 900;
-      font-size: 26px;
-      line-height: 0.95;
-      color: #161513;
-    }
-
-    .tienda-merch-meta {
-      font-size: 12px;
-      line-height: 1.4;
-      color: rgba(22,21,19,0.72);
-    }
-
-    .tienda-merch-price {
-      font-family: 'Big Shoulders Display', sans-serif;
-      font-weight: 900;
-      font-size: 24px;
-      line-height: 1;
-      color: #161513;
-      margin-top: 2px;
-    }
-
-    .tienda-merch-cta,
-    .tienda-merch-shop {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: #ED6126;
-      color: #161513;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-      text-shadow: none;
-    }
-
-    .tienda-merch-shop {
-      margin-top: 12px;
-      background: #74B29B;
-    }
-
-    .tienda-merch-card:hover .tienda-merch-cta,
-    .tienda-merch-shop:hover { filter: brightness(1.06); }
-
     @media (max-width: 420px) {
       .tienda-grid { grid-template-columns: 1fr; }
       .tienda-grid .tienda-release-top {
@@ -910,8 +820,6 @@
       .tienda-grid .tienda-release-top { grid-template-columns: 72px minmax(0, 1fr); }
       .tienda-grid .tienda-cover { width: 72px; height: 72px; }
       .tienda-grid .tienda-title { font-size: 26px; }
-      .tienda-merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tienda-merch-name { font-size: 28px; }
     }
 
     @media (min-width: 1100px) {
@@ -1324,6 +1232,7 @@
   })();
   </script>
   <link rel="stylesheet" href="assets/liquid-glass.css" />
+  <link rel="stylesheet" href="assets/merch.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2062,32 +1971,30 @@
           </div>
         </section>
 
-        <section class="tienda-block" aria-labelledby="tienda-merch-label">
-          <div class="tienda-head">
-            <p class="section-label" id="tienda-merch-label">Merch</p>
-          </div>
-          <p class="tienda-merch-intro">Camisetas boxy de algodón orgánico, impresas bajo demanda.</p>
-          <div class="tienda-merch-grid" id="tienda-merch">
-            <a class="tienda-merch-card" href="https://sermusic.myspreadshop.es/ser+sigo+ahi+camiseta+boxy-A32c6f663e8fd8dea" target="_blank" rel="noopener">
-              <img class="tienda-merch-photo" src="photos/merch-sigo-ahi.jpg" alt="Camiseta boxy SER · Sigo ahí, negra y blanca, frente y espalda" width="1000" height="935" />
-              <div class="tienda-merch-body">
-                <h3 class="tienda-merch-name">SER · Sigo ahí</h3>
-                <p class="tienda-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
-                <p class="tienda-merch-price">40&nbsp;€</p>
-                <span class="tienda-merch-cta">Ver camiseta</span>
+        <section class="ser-merch" id="merch" aria-labelledby="merch-label">
+          <p class="ser-merch-label" id="merch-label">Merch</p>
+          <p class="ser-merch-intro">Camisetas boxy de algodón orgánico, impresas bajo demanda.</p>
+          <div class="ser-merch-grid">
+            <a class="ser-merch-card" href="https://sermusic.myspreadshop.es/ser+sigo+ahi+camiseta+boxy-A32c6f663e8fd8dea" target="_blank" rel="noopener">
+              <img class="ser-merch-photo" src="photos/merch-sigo-ahi.jpg" alt="Camiseta boxy SER · Sigo ahí, negra y blanca, frente y espalda" width="1000" height="935" />
+              <div class="ser-merch-body">
+                <h3 class="ser-merch-name">SER · Sigo ahí</h3>
+                <p class="ser-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
+                <p class="ser-merch-price">40&nbsp;€</p>
+                <span class="ser-merch-cta">Ver camiseta</span>
               </div>
             </a>
-            <a class="tienda-merch-card" href="https://sermusic.myspreadshop.es/ser+que+quieres+de+mi+camiseta+boxy-A32c6f8f06d5e9cba" target="_blank" rel="noopener">
-              <img class="tienda-merch-photo" src="photos/merch-que-quieres.jpg" alt="Camiseta boxy SER · ¿Qué quieres de mí?, negra y blanca, frente y espalda" width="1000" height="935" />
-              <div class="tienda-merch-body">
-                <h3 class="tienda-merch-name">SER · ¿Qué quieres de mí?</h3>
-                <p class="tienda-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
-                <p class="tienda-merch-price">40&nbsp;€</p>
-                <span class="tienda-merch-cta">Ver camiseta</span>
+            <a class="ser-merch-card" href="https://sermusic.myspreadshop.es/ser+que+quieres+de+mi+camiseta+boxy-A32c6f8f06d5e9cba" target="_blank" rel="noopener">
+              <img class="ser-merch-photo" src="photos/merch-que-quieres.jpg" alt="Camiseta boxy SER · ¿Qué quieres de mí?, negra y blanca, frente y espalda" width="1000" height="935" />
+              <div class="ser-merch-body">
+                <h3 class="ser-merch-name">SER · ¿Qué quieres de mí?</h3>
+                <p class="ser-merch-meta">Camiseta boxy · negra o blanca · frente y espalda</p>
+                <p class="ser-merch-price">40&nbsp;€</p>
+                <span class="ser-merch-cta">Ver camiseta</span>
               </div>
             </a>
           </div>
-          <a class="tienda-merch-shop" href="https://sermusic.myspreadshop.es" target="_blank" rel="noopener">Ver tienda</a>
+          <a class="ser-merch-shop" href="https://sermusic.myspreadshop.es" target="_blank" rel="noopener">Ver tienda</a>
         </section>
       </div>
     </div>
