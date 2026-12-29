@@ -39,9 +39,7 @@
       "source": "/tienda/",
       "destination": "/#tienda",
       "permanent": true
-    }
-  ],
-  "redirects": [
+    },
     {
       "source": "/avisame",
       "destination": "/somos",

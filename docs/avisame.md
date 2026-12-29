@@ -9,13 +9,16 @@ La lista vive en `public.suscriptores` del proyecto Supabase `ser-music`. RLS es
 - Página: `somos/index.html` → `https://www.ser-music.com/somos`
 - `/avisame` redirige a `/somos` (la query se conserva)
 - API: `POST /api/avisame` (`api/avisame.js`, runtime edge)
+- Desde la portada, la llamada **Únete a SOMOS** bajo el menú, el pie y la sección `#somos` llevan a `/somos`
+- El formulario de la portada usa el mismo `POST /api/avisame`
 - Desde `/ciclos` hay un enlace a `/somos?origen=ciclos`
+- En `/somos`, SER y «Volver a ser-music.com» regresan a `/`
 
 El formulario pide el correo (obligatorio) y la ciudad (opcional). El servidor:
 
 - recorta el correo y lo guarda en minúsculas
 - recorta la ciudad y guarda `null` si viene vacía
-- acepta `origen` `somos`, `avisame` o `ciclos`; cualquier otro valor se guarda como `somos`
+- acepta `origen` `somos`, `avisame`, `ciclos` o `web`; cualquier otro valor se guarda como `somos`
 - si el campo oculto `website` trae texto, responde como si hubiera entrado y no escribe nada
 - si el correo ya está (`23505` o HTTP 409), responde 200 con un mensaje de que ya estaba en la lista, sin devolver el correo ni la ciudad guardados y sin cambiar la ciudad que ya tenía
 
