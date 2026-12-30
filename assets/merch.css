@@ -173,3 +173,168 @@
   .ser-merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ser-merch-name { font-size: 28px; }
 }
+
+/* Página /merch: tienda Spreadshop embebida */
+.merch-page {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #F5E8C8;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  background: #020C12;
+}
+
+.merch-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 48% at 50% 18%, rgba(2, 12, 18, 0.72), rgba(2, 12, 18, 0.58) 46%, rgba(2, 12, 18, 0.9) 74%, rgba(1, 8, 12, 0.96) 100%),
+    url('/photos/fondo.jpg') center 18% / cover no-repeat;
+}
+
+.merch-page-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.merch-page-main {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(36px + env(safe-area-inset-bottom, 0px));
+}
+
+.merch-page-brand {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: clamp(48px, 12vw, 68px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
+.merch-page-kicker {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.merch-page h1 {
+  margin: 14px auto 0;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 8vw, 56px);
+  line-height: 0.95;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+
+.merch-page-lead {
+  margin: 12px auto 0;
+  max-width: 38ch;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.9), 0 2px 16px rgba(0, 0, 0, 0.95);
+}
+
+.merch-page-back-wrap {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.merch-page-back-wrap-bottom {
+  margin-top: 22px;
+}
+
+.merch-page-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #74B29B;
+  color: #161513;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.merch-page-back:hover { filter: brightness(1.06); }
+
+.merch-shop-shell {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #F7F1E8;
+  border: 1px solid rgba(22, 21, 19, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  color: #161513;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  color-scheme: light;
+}
+
+#ser-spreadshop {
+  min-height: 70vh;
+  padding: 18px 12px 24px;
+  color: #161513;
+  background: #F7F1E8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+html[data-spreadshop="failed"] #ser-spreadshop {
+  min-height: 0;
+}
+
+.merch-shop-fallback {
+  margin: 0;
+  padding: 16px;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+  background: #F0DFCB;
+  color: #161513;
+  text-align: center;
+}
+
+.merch-shop-fallback p { margin: 0 0 10px; }
+.merch-shop-fallback p:last-child { margin-bottom: 0; }
+
+.merch-shop-fallback a {
+  color: #161513;
+  font-weight: 500;
+}
+
+.merch-shop-fallback-products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+@media (min-width: 768px) {
+  .merch-page-main { padding-left: 24px; padding-right: 24px; }
+  #ser-spreadshop { padding: 24px 20px 32px; }
+}
