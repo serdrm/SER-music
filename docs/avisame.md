@@ -16,7 +16,8 @@ El formulario pide el correo (obligatorio) y la ciudad (opcional). El servidor:
 - recorta el correo y lo guarda en minúsculas
 - recorta la ciudad y guarda `null` si viene vacía
 - acepta `origen` `somos`, `avisame` o `ciclos`; cualquier otro valor se guarda como `somos`
-- si el campo oculto `website` trae texto, responde como si hubiera entrado y no escribe nada
+- si el campo oculto `website` trae texto, responde como si hubiera entrado y no escribe en `suscriptores`; si el correo es válido, deja constancia en `correos_spam`
+- si el correo o su dominio están en `correos_spam` o `dominios_spam`, registra el intento y responde éxito sin dar de alta
 - si el correo ya está (`23505` o HTTP 409), responde 200 con un mensaje de que ya estaba en la lista, sin devolver el correo ni la ciudad guardados y sin cambiar la ciudad que ya tenía
 
 ## Variables de entorno

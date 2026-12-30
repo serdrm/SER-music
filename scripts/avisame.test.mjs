@@ -56,7 +56,7 @@ test('rechaza correos inválidos y ciudades largas', () => {
 });
 
 test('el honeypot no escribe en la base', async () => {
-  let llamadas = 0;
+  const urls = [];
   const res = await manejarAvisame(
     new Request('https://ser-music.com/api/avisame', {
       method: 'POST',
@@ -65,14 +65,19 @@ test('el honeypot no escribe en la base', async () => {
     }),
     {
       env: { SUPABASE_URL: 'https://ejemplo.supabase.co', SUPABASE_SERVICE_KEY: 'secreta' },
-      fetchImpl: async () => {
-        llamadas += 1;
-        throw new Error('no debía llamar');
+      fetchImpl: async (url) => {
+        urls.push(String(url));
+        if (String(url).includes('/suscriptores')) throw new Error('no debía guardar el alta');
+        if (String(url).includes('/correos_spam') && !String(url).includes('email=eq.')) {
+          return jsonRespuesta(201, '');
+        }
+        return jsonRespuesta(200, []);
       },
     }
   );
   assert.equal(res.status, 200);
-  assert.equal(llamadas, 0);
+  assert.equal(urls.some((url) => url.includes('/suscriptores')), false);
+  assert.equal(urls.some((url) => url.includes('/correos_spam')), true);
   const cuerpo = await res.json();
   assert.equal(cuerpo.ok, true);
   assert.equal(cuerpo.email, undefined);
@@ -81,9 +86,14 @@ test('el honeypot no escribe en la base', async () => {
 test('un alta nueva y un correo repetido responden sin filtrar datos', async () => {
   const env = { SUPABASE_URL: 'https://ejemplo.supabase.co/', SUPABASE_SERVICE_ROLE_KEY: 'rol' };
   const peticiones = [];
+  let altas = 0;
   const fetchImpl = async (url, init) => {
     peticiones.push({ url, init });
-    if (peticiones.length === 1) return jsonRespuesta(201, '');
+    if (String(url).includes('/correos_spam') || String(url).includes('/dominios_spam')) {
+      return jsonRespuesta(200, []);
+    }
+    altas += 1;
+    if (altas === 1) return jsonRespuesta(201, '');
     return jsonRespuesta(409, { code: '23505', message: 'duplicate key' });
   };
 
@@ -110,11 +120,13 @@ test('un alta nueva y un correo repetido responden sin filtrar datos', async () 
   assert.equal(json.mensaje, MENSAJE_YA);
   assert.equal(json.email, undefined);
 
-  const guardado = JSON.parse(peticiones[0].init.body);
+  const altaNueva = peticiones.find((p) => String(p.url).includes('/suscriptores') && p.init.method === 'POST');
+  const guardado = JSON.parse(altaNueva.init.body);
   assert.deepEqual(guardado, { email: 'ana@correo.com', ciudad: 'Madrid', origen: 'avisame' });
-  assert.equal(peticiones[0].init.headers.apikey, 'rol');
-  assert.match(peticiones[0].url, /\/rest\/v1\/suscriptores$/);
-  assert.equal(JSON.parse(peticiones[1].init.body).ciudad, null);
+  assert.equal(altaNueva.init.headers.apikey, 'rol');
+  assert.match(altaNueva.url, /\/rest\/v1\/suscriptores$/);
+  const repetidaAlta = peticiones.filter((p) => String(p.url).includes('/suscriptores') && p.init.method === 'POST')[1];
+  assert.equal(JSON.parse(repetidaAlta.init.body).ciudad, null);
 });
 
 test('sin claves no llama a Supabase y no las menciona', async () => {
@@ -210,6 +222,7 @@ test('la página, el enlace de ciclos y la doc no nombran lo prohibido ni claves
     'docs/avisame.md',
     'api/avisame.js',
     'api/_lib/avisame.mjs',
+    'api/_lib/spam.mjs',
     'scripts/export-suscriptores-csv.mjs',
     'vercel.json',
   ];
@@ -223,6 +236,7 @@ test('la página, el enlace de ciclos y la doc no nombran lo prohibido ni claves
   }
   const pagina = readFileSync(new URL('../somos/index.html', import.meta.url), 'utf8');
   assert.match(pagina, /name="website"/);
+  assert.match(pagina, /aria-hidden="true"/);
   assert.match(pagina, /Madrid, Barcelona, Caracas\.\.\./);
   assert.match(pagina, /\/api\/avisame/);
   assert.match(pagina, /<h1>Forma parte de SOMOS<\/h1>/);

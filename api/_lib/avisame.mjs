@@ -1,6 +1,8 @@
 // Alta de /avisame. La clave de servicio no sale de este módulo:
 // el HTML solo habla con /api/avisame.
 
+import { bloquearSiSpam, honeypotRelleno, registrarIntentoSpam } from './spam.mjs';
+
 export const MENSAJE_NUEVO =
   'Listo. Ya eres de SOMOS. Te escribo cuando salga algo nuevo, o si toco por tu ciudad.';
 export const MENSAJE_YA =
@@ -32,7 +34,7 @@ export function claveServicio(env) {
 // Un honeypot con texto se trata como éxito vacío: el bot no aprende nada.
 export function prepararAlta(raw) {
   const entrada = raw && typeof raw === 'object' ? raw : {};
-  if (texto(entrada.website) || texto(entrada.company)) return { honeypot: true };
+  if (honeypotRelleno(entrada)) return { honeypot: true };
 
   const email = texto(entrada.email).toLowerCase();
   if (!email) return { error: 'Falta el correo.', status: 400 };
@@ -141,14 +143,34 @@ export async function manejarAvisame(req, deps = {}) {
 
   const alta = prepararAlta(leido.raw);
   if (alta.error) return json({ error: alta.error }, alta.status);
-  if (alta.honeypot) return json({ ok: true, nuevo: true, mensaje: MENSAJE_NUEVO });
 
   const env = deps.env || process.env;
-  const guardado = await guardarSuscriptor(alta.fila, {
+  const spamDeps = {
     url: String(env.SUPABASE_URL || '').trim(),
     key: claveServicio(env),
     fetchImpl: deps.fetchImpl || fetch,
-  });
+  };
+
+  if (alta.honeypot) {
+    const email = texto(leido.raw && leido.raw.email).toLowerCase();
+    if (EMAIL.test(email) && email.length <= 254) {
+      await registrarIntentoSpam(
+        {
+          email,
+          motivo: 'honeypot',
+          origen: texto(leido.raw && leido.raw.origen) || 'somos',
+          ciudad: texto(leido.raw && leido.raw.ciudad) || null,
+        },
+        spamDeps
+      );
+    }
+    return json({ ok: true, nuevo: true, mensaje: MENSAJE_NUEVO });
+  }
+
+  const spam = await bloquearSiSpam(alta.fila.email, alta.fila, spamDeps);
+  if (spam.bloqueado) return json({ ok: true, nuevo: true, mensaje: MENSAJE_NUEVO });
+
+  const guardado = await guardarSuscriptor(alta.fila, spamDeps);
 
   if (!guardado.ok) return json({ error: guardado.error }, guardado.status);
   return json({ ok: true, nuevo: guardado.nuevo, mensaje: guardado.mensaje });
