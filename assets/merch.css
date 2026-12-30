@@ -60,11 +60,54 @@
 
 .ser-merch-card:hover { filter: brightness(1.03); }
 
+.ser-merch-photos {
+  position: relative;
+  display: block;
+  background: #F0DFCB;
+}
+
+.ser-merch-photos picture {
+  display: block;
+}
+
 .ser-merch-photo {
   display: block;
   width: 100%;
   height: auto;
-  background: #E6E0D6;
+  background: #F0DFCB;
+}
+
+.ser-merch-photos picture:last-child {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34%;
+  overflow: hidden;
+  border: 1px solid rgba(22, 21, 19, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(22, 21, 19, 0.16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ser-merch-card:hover .ser-merch-photos picture:first-child {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34%;
+    overflow: hidden;
+    border: 1px solid rgba(22, 21, 19, 0.14);
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(22, 21, 19, 0.16);
+    z-index: 1;
+  }
+
+  .ser-merch-card:hover .ser-merch-photos picture:last-child {
+    position: static;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 .ser-merch-body {
